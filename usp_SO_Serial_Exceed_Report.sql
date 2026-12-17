@@ -69,7 +69,7 @@ BEGIN
     SELECT d.SALDET_PREVIOUS_FYCODE                                     AS SoFy,
            d.SALDET_PREVIOUS_DOCNO                                      AS SoNo,
            d.SALDET_PREVIOUS_DOCSRNO                                    AS SoSrNo,
-           d.SALDET_SUPERVISOR_DOCNO                                    AS SerialNo,
+           d.SALDET_COST_DOCNO                                          AS SerialNo,
            d.SALDET_DOCNO                                               AS SiNo,
            h.SAL_DOCDATE                                                AS SiDate,
            d.SALDET_QTY                                                 AS Qty,
@@ -114,8 +114,8 @@ BEGIN
            sd.SALDET_STOCK_DOCNO                                        AS ItemCode,
            sd.SALDET_STOCK_DESC                                         AS ItemDescription,
            sd.SALDET_UNIT_DOCNO                                         AS Unit,
-           i.SerialNo                                                   AS SerialNo,
-           fa.FAMST_DESC                                                AS AssetDescription,
+           MAX(i.SerialNo)                                              AS SerialNo,
+           CAST(NULL AS NVARCHAR(500))                                  AS AssetDescription,
            sd.SALDET_QTY                                                AS SoQty,
            sd.SALDET_RATE                                               AS SoRate,
            ISNULL(sd.SALDET_AMOUNT,0) + ISNULL(sd.SALDET_VAT_AMOUNT,0)  AS SoLineValue,
@@ -144,7 +144,6 @@ BEGIN
     INNER JOIN SALES_DETAILS sd WITH (NOLOCK) ON sd.SALDET_FYCODE = so.SAL_FYCODE AND sd.SALDET_DOCTYPE = so.SAL_DOCTYPE AND sd.SALDET_DOCNO = so.SAL_DOCNO
     INNER JOIN #sotot t ON t.SoFy = so.SAL_FYCODE AND t.SoNo = so.SAL_DOCNO
     LEFT  JOIN #inv i ON i.SoFy = sd.SALDET_FYCODE AND i.SoNo = sd.SALDET_DOCNO AND i.SoSrNo = sd.SALDET_DOCSRNO
-    LEFT  JOIN FA_MASTER fa WITH (NOLOCK) ON fa.FAMST_DET_NO1 = i.SerialNo
     WHERE  so.SAL_DOCTYPE = @strSoDocType
       AND  so.SAL_FYCODE  = @strFyCode
       AND  (@dtFm IS NULL OR so.SAL_DOCDATE >= @dtFm)
@@ -168,10 +167,14 @@ BEGIN
              sd.SALDET_RATE,
              sd.SALDET_AMOUNT,
              sd.SALDET_VAT_AMOUNT,
-             i.SerialNo,
-             fa.FAMST_DESC,
              t.SoTotal,
              t.SoInvoicedTotal
+
+    -- Asset description of the (max) serial number
+    UPDATE r
+    SET    r.AssetDescription = fa.FAMST_DESC
+    FROM   #result r
+    INNER JOIN FA_MASTER fa WITH (NOLOCK) ON fa.FAMST_DET_NO1 = r.SerialNo
 
     -------------------------------------------------------------------------------------------------------------------
     -- Final list
