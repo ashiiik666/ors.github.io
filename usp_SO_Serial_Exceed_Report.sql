@@ -73,6 +73,7 @@ BEGIN
            d.SALDET_DOCNO                                               AS SiNo,
            h.SAL_DOCDATE                                                AS SiDate,
            d.SALDET_QTY                                                 AS Qty,
+           d.SALDET_RATE                                                AS Rate,
            ISNULL(d.SALDET_AMOUNT,0) + ISNULL(d.SALDET_VAT_AMOUNT,0)    AS LineValue
     INTO   #inv
     FROM   SALES_DETAILS d WITH (NOLOCK)
@@ -110,6 +111,7 @@ BEGIN
            COALESCE(NULLIF(so.SAL_CUSTOMER_NAME,''), NULLIF(so.SAL_BILL_ADDRESS,''), so.SAL_SHIP_ADDRESS) AS CustomerName,
            COALESCE(NULLIF(so.SAL_REFNO,''), NULLIF(so.SAL_REF1,''))     AS PoNo,
            sd.SALDET_LOCATION_DOCNO                                     AS Branch,
+           CAST(NULL AS NVARCHAR(200))                                  AS BranchDesc,
            sd.SALDET_DOCSRNO                                            AS SrNo,
            sd.SALDET_STOCK_DOCNO                                        AS ItemCode,
            sd.SALDET_STOCK_DESC                                         AS ItemDescription,
@@ -120,6 +122,7 @@ BEGIN
            sd.SALDET_RATE                                               AS SoRate,
            ISNULL(sd.SALDET_AMOUNT,0) + ISNULL(sd.SALDET_VAT_AMOUNT,0)  AS SoLineValue,
            ISNULL(SUM(i.Qty),0)                                         AS InvoicedQty,
+           MAX(i.Rate)                                                  AS InvoiceRate,
            CAST(ISNULL(SUM(i.LineValue),0) AS NUMERIC(18,3))            AS InvoicedValue,
            sd.SALDET_QTY - ISNULL(SUM(i.Qty),0)                         AS BalanceQty,
            ISNULL(sd.SALDET_AMOUNT,0) + ISNULL(sd.SALDET_VAT_AMOUNT,0) - ISNULL(SUM(i.LineValue),0) AS BalanceValue,
@@ -170,6 +173,12 @@ BEGIN
              t.SoTotal,
              t.SoInvoicedTotal
 
+    -- Branch description
+    UPDATE r
+    SET    r.BranchDesc = cm.COMMON_DESC
+    FROM   #result r
+    INNER JOIN COMMON_MASTER cm WITH (NOLOCK) ON cm.COMMON_DOCTYPE = 'BRDS' AND cm.COMMON_DOCNO = r.Branch
+
     -- Asset description of the (max) serial number
     UPDATE r
     SET    r.AssetDescription = fa.FAMST_DESC
@@ -190,6 +199,7 @@ BEGIN
                r.CustomerName         AS CUSTOMERNAME,
                r.PoNo                 AS PONO,
                r.Branch               AS BRANCH,
+               r.BranchDesc           AS BRANCHDESC,
                r.SrNo                 AS SRNO,
                r.ItemCode             AS ITEMCODE,
                r.ItemDescription      AS ITEMDESCRIPTION,
@@ -200,6 +210,7 @@ BEGIN
                r.SoRate               AS SORATE,
                r.SoLineValue          AS SOLINEVALUE,
                r.InvoicedQty          AS INVOICEDQTY,
+               r.InvoiceRate          AS INVOICERATE,
                r.InvoicedValue        AS INVOICEDVALUE,
                r.BalanceQty           AS BALANCEQTY,
                r.BalanceValue         AS BALANCEVALUE,
