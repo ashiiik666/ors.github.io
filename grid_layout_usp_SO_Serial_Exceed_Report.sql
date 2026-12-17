@@ -1,7 +1,7 @@
 declare @intLastno  nvarchar(20) 
 select @intLastno = LASTNO_LASTNO from LASTNO_MASTER  where LASTNO_DOCTYPE ='DML'
 DELETE FROM DOCUMENT_LAYOUT WHERE DML_DOC_DOCTYPE = 'SI21' AND DML_MODULE_NAME = 'usp_SO_Serial_Exceed_Report' AND DML_GRID_NAME = 'gridSearch'
-INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYPE, DML_MODULE_NAME, DML_KEY, DML_DESCRIPTION, DML_IS_DEFAULT, DML_CREATED_BY, DML_CREATED_TS, DML_GRID_NAME, DML_GRIDLINES, DML_ROWHEIGHT, DML_USER_DOCNOS, DML_ROLE_DOCNOS, DML_IS_LIST, DML_FIRST_IN_GROUP, DML_SHOW_MODE, DML_LOCAL_ONLY, DML_ROW_FILTERING, DML_OTHER_OPTIONS, DML_OTHER_OPTIONS1, DML_OTHER_OPTIONS2, DML_UD_LABLE1, DML_UD_LABLE2, DML_UD_LABLE3, DML_UD_LABLE4, DML_UD_LABLE5, DML_DESCRIPTION_AR, DML_HEADER_HEIGHT, DML_ENABLE_ALTERNATE_ROW_COLOR, DML_HEADER_ROW_BGCOLOR, DML_ALTERNATE_ROW_BGCOLOR1, DML_ALTERNATE_ROW_BGCOLOR2, DML_GRID_THEME, DML_APPREANCE_XML, DML_LAST_FOLLOWUP_TEXT, DML_NEXT_FOLLOWUP_TS, DML_LAST_FOLLOWUP_DONE_TS, DML_FOLLOWUP_COUNT, DML_ATTACHMENT_COUNT, DML_ATTACHMENT_TS, DML_GRID_SETTINGS, DML_GLOBAL_CHANGE_APPLIED, DML_TABLE_NAME, DML_TABLE_PREFIX, DML_LAYOUT_JSON, DML_HEADER_ROW_BGCOLOR1, DMLDET_MORE_OPTIONS, DML_COL3, DML_COL4, DMLDET_HEADER_FORMATTING, DML_MORE_OPTIONS)   VALUES ('DML', @intLastno +1, 'Dec 17 2026  3:51PM', 'SI21', 'usp_SO_Serial_Exceed_Report', '518C8F6A-2D92-4D31-BAA9-9B96CD706285', 'DEFAULT', 0, 'ashwin.facts', 'Dec 17 2026  3:52PM', 'gridSearch', 0, 22, NULL, NULL, 1, 0, 1, 1, 0, 0, 1, 8327, '', 'False', '', '', '', NULL, 25, NULL, '-986896', '-1', '-657931', '', '<XtraSerializer version="1.0" application="View">
+INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYPE, DML_MODULE_NAME, DML_KEY, DML_DESCRIPTION, DML_IS_DEFAULT, DML_CREATED_BY, DML_CREATED_TS, DML_GRID_NAME, DML_GRIDLINES, DML_ROWHEIGHT, DML_USER_DOCNOS, DML_ROLE_DOCNOS, DML_IS_LIST, DML_FIRST_IN_GROUP, DML_SHOW_MODE, DML_LOCAL_ONLY, DML_ROW_FILTERING, DML_OTHER_OPTIONS, DML_OTHER_OPTIONS1, DML_OTHER_OPTIONS2, DML_UD_LABLE1, DML_UD_LABLE2, DML_UD_LABLE3, DML_UD_LABLE4, DML_UD_LABLE5, DML_DESCRIPTION_AR, DML_HEADER_HEIGHT, DML_ENABLE_ALTERNATE_ROW_COLOR, DML_HEADER_ROW_BGCOLOR, DML_ALTERNATE_ROW_BGCOLOR1, DML_ALTERNATE_ROW_BGCOLOR2, DML_GRID_THEME, DML_APPREANCE_XML, DML_LAST_FOLLOWUP_TEXT, DML_NEXT_FOLLOWUP_TS, DML_LAST_FOLLOWUP_DONE_TS, DML_FOLLOWUP_COUNT, DML_ATTACHMENT_COUNT, DML_ATTACHMENT_TS, DML_GRID_SETTINGS, DML_GLOBAL_CHANGE_APPLIED, DML_TABLE_NAME, DML_TABLE_PREFIX, DML_LAYOUT_JSON, DML_HEADER_ROW_BGCOLOR1, DMLDET_MORE_OPTIONS, DML_COL3, DML_COL4, DMLDET_HEADER_FORMATTING, DML_MORE_OPTIONS)   VALUES ('DML', @intLastno +1, 'Dec 17 2026  3:51PM', 'SI21', 'usp_SO_Serial_Exceed_Report', 'CF16575E-AA5A-4549-9F4E-F00D03D6601E', 'DEFAULT', 0, 'ashwin.facts', 'Dec 17 2026  3:52PM', 'gridSearch', 0, 22, NULL, NULL, 1, 0, 1, 1, 0, 0, 1, 8327, '', 'False', '', '', '', NULL, 25, NULL, '-986896', '-1', '-657931', '', '<XtraSerializer version="1.0" application="View">
   <property name="#LayoutVersion" />
   <property name="#LayoutScaleFactor">@1,Width=1@1,Height=1</property>
   <property name="ConditionalRowLockingEnabled">false</property>
@@ -149,6 +149,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -201,6 +202,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -253,6 +255,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -305,6 +308,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -361,6 +365,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -413,6 +418,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -465,6 +471,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -517,6 +524,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -569,6 +577,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -625,6 +634,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -677,6 +687,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -729,6 +740,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -781,6 +793,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -833,6 +846,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -885,6 +899,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -950,6 +965,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -1006,6 +1022,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -1071,6 +1088,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -1136,6 +1154,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -1201,6 +1220,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -1266,6 +1286,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -1331,6 +1352,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -1396,6 +1418,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -1461,6 +1484,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -1513,6 +1537,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -1569,6 +1594,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -1625,6 +1651,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -1681,6 +1708,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -1733,6 +1761,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -1789,6 +1818,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -1841,6 +1871,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
@@ -1897,6 +1928,7 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AllowGroup">True</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
+        <property name="FixedWidth">false</property>
       </property>
       <property name="OptionsFilter" isnull="true" iskey="true">
         <property name="AutoFilterCondition">Contains</property>
