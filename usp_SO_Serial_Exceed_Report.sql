@@ -74,7 +74,7 @@ BEGIN
                 so.SAL_SUBLEDGER_DOCNO               AS CustomerCode,
                 so.SAL_CUSTOMER_NAME                 AS CustomerName,
                 so.SAL_REF1                          AS PoNo,
-                sd.SALDET_DOCSRNO                    AS LineNo,
+                sd.SALDET_DOCSRNO                    AS SoLineNo,
                 sd.SALDET_STOCK_DOCNO                AS ItemCode,
                 sd.SALDET_STOCK_DESC                 AS ItemDescription,
                 sd.SALDET_LOCATION_DOCNO             AS Branch,
@@ -108,7 +108,7 @@ BEGIN
                  i.SerialNo, fa.FAMST_DESC, t.SoTotal, t.SoInvoicedTotal
     )
     SELECT  x.SoNo, x.SoDate, x.CustomerCode, x.CustomerName, x.PoNo, x.Branch,
-            x.LineNo, x.ItemCode, x.ItemDescription, x.Unit,
+            x.SoLineNo, x.ItemCode, x.ItemDescription, x.Unit,
             x.SerialNo, x.AssetDescription,
             x.SoQty, x.SoRate, x.SoLineValue,
             ISNULL(x.InvQty,0)                          AS InvoicedQty,
@@ -129,6 +129,6 @@ BEGIN
     FROM    x
     WHERE   @bExceedOnly = 0
          OR x.InvValue > x.SoLineValue OR x.InvQty > x.SoQty OR x.SoInvoicedTotal > x.SoTotal
-    ORDER BY x.SoDate DESC, x.SoNo, x.LineNo, x.SerialNo;
+    ORDER BY x.SoDate DESC, x.SoNo, x.SoLineNo, x.SerialNo;
 END
 GO
