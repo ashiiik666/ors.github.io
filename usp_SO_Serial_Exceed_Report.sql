@@ -13,9 +13,9 @@ Purpose : Sales Order (SO21) vs Sales Invoice (SI21) tagged by Fixed Asset seria
             @bExceedOnly= 0              -- 1 = only SOs that exceed
 
 ASSUMPTIONS - please verify (names taken from the sample data you pasted):
-  1. Header table  = dbo.sales            (SAL_* columns)
-     Detail table  = dbo.sales_details    (SALDET_* columns)
-     Fixed assets  = dbo.fixed_asset_master (FAMST_* columns)
+  1. Header table  = dbo.SALES_HEADER            (SAL_* columns)
+     Detail table  = dbo.SALES_DETAILS    (SALDET_* columns)
+     Fixed assets  = dbo.FA_MASTER (FAMST_* columns)
      -> If your physical table names differ, change them in the 3 places marked [TABLE].
   2. The serial number on the invoice line is stored in SALDET_SUPERVISOR_DOCNO
      (in your sample, 'AB1135N/2025' sits in that column position). Change @SerialCol below if it is another column.
@@ -54,8 +54,8 @@ BEGIN
             h.SAL_DOCDATE                                    AS SiDate,
             ISNULL(d.SALDET_AMOUNT,0) + ISNULL(d.SALDET_VAT_AMOUNT,0) AS LineValue
     INTO    #inv
-    FROM    dbo.sales_details d WITH (NOLOCK)                                  -- [TABLE]
-    JOIN    dbo.sales         h WITH (NOLOCK)                                  -- [TABLE]
+    FROM    dbo.SALES_DETAILS d WITH (NOLOCK)                                  -- [TABLE]
+    JOIN    dbo.SALES_HEADER         h WITH (NOLOCK)                                  -- [TABLE]
             ON  h.SAL_FYCODE  = d.SALDET_FYCODE
             AND h.SAL_DOCTYPE = d.SALDET_DOCTYPE
             AND h.SAL_DOCNO   = d.SALDET_DOCNO
@@ -79,7 +79,7 @@ BEGIN
             CAST(so.SAL_NET_AMOUNT AS NUMERIC(18,3))        AS SoValue,
             CAST(ISNULL(SUM(i.LineValue),0) AS NUMERIC(18,3)) AS InvoicedValue
     INTO    #so
-    FROM    dbo.sales so WITH (NOLOCK)                                         -- [TABLE]
+    FROM    dbo.SALES_HEADER so WITH (NOLOCK)                                         -- [TABLE]
     LEFT JOIN #inv i
             ON  i.SoFy = so.SAL_FYCODE AND i.SoType = so.SAL_DOCTYPE AND i.SoNo = so.SAL_DOCNO
     WHERE   so.SAL_DOCTYPE = 'SO21'
@@ -115,7 +115,7 @@ BEGIN
             CASE WHEN s.InvoicedValue > s.SoValue THEN 'EXCEEDED' ELSE 'WITHIN LIMIT' END AS SoStatus
     FROM    #inv i
     JOIN    #so  s  ON s.SoNo = i.SoNo AND s.SoFy = i.SoFy
-    LEFT JOIN dbo.fixed_asset_master fa WITH (NOLOCK)                          -- [TABLE]
+    LEFT JOIN dbo.FA_MASTER fa WITH (NOLOCK)                          -- [TABLE]
             ON  fa.FAMST_DET_NO1 = i.SerialNo                                  -- serial no on asset master
     WHERE   (@strSerial IS NULL OR i.SerialNo = @strSerial)
       AND   (@bExceedOnly = 0 OR s.InvoicedValue > s.SoValue)
