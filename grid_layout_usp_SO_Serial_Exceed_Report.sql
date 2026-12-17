@@ -1,11 +1,8 @@
 declare @intLastno  nvarchar(20) 
 select @intLastno = LASTNO_LASTNO from LASTNO_MASTER  where LASTNO_DOCTYPE ='DML'
 DELETE FROM DOCUMENT_LAYOUT WHERE DML_DOC_DOCTYPE = 'SI21' AND DML_MODULE_NAME = 'usp_SO_Serial_Exceed_Report' AND DML_GRID_NAME = 'gridSearch'
-INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYPE, DML_MODULE_NAME, DML_KEY, DML_DESCRIPTION, DML_IS_DEFAULT, DML_CREATED_BY, DML_CREATED_TS, DML_GRID_NAME, DML_GRIDLINES, DML_ROWHEIGHT, DML_USER_DOCNOS, DML_ROLE_DOCNOS, DML_IS_LIST, DML_FIRST_IN_GROUP, DML_SHOW_MODE, DML_LOCAL_ONLY, DML_ROW_FILTERING, DML_OTHER_OPTIONS, DML_OTHER_OPTIONS1, DML_OTHER_OPTIONS2, DML_UD_LABLE1, DML_UD_LABLE2, DML_UD_LABLE3, DML_UD_LABLE4, DML_UD_LABLE5, DML_DESCRIPTION_AR, DML_HEADER_HEIGHT, DML_ENABLE_ALTERNATE_ROW_COLOR, DML_HEADER_ROW_BGCOLOR, DML_ALTERNATE_ROW_BGCOLOR1, DML_ALTERNATE_ROW_BGCOLOR2, DML_GRID_THEME, DML_APPREANCE_XML, DML_LAST_FOLLOWUP_TEXT, DML_NEXT_FOLLOWUP_TS, DML_LAST_FOLLOWUP_DONE_TS, DML_FOLLOWUP_COUNT, DML_ATTACHMENT_COUNT, DML_ATTACHMENT_TS, DML_GRID_SETTINGS, DML_GLOBAL_CHANGE_APPLIED, DML_TABLE_NAME, DML_TABLE_PREFIX, DML_LAYOUT_JSON, DML_HEADER_ROW_BGCOLOR1, DMLDET_MORE_OPTIONS, DML_COL3, DML_COL4, DMLDET_HEADER_FORMATTING, DML_MORE_OPTIONS)   VALUES ('DML', @intLastno +1, 'Dec 17 2026  3:51PM', 'SI21', 'usp_SO_Serial_Exceed_Report', '4A99311A-8243-4448-BC93-5241480C6945', 'DEFAULT', 0, 'ashwin.facts', 'Dec 17 2026  3:52PM', 'gridSearch', 0, 22, NULL, NULL, 1, 0, 1, 1, 0, 0, 1, 8327, '', 'False', '', '', '', NULL, 25, NULL, '-986896', '-1', '-657931', '', '<XtraSerializer version="1.0" application="View">
+INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYPE, DML_MODULE_NAME, DML_KEY, DML_DESCRIPTION, DML_IS_DEFAULT, DML_CREATED_BY, DML_CREATED_TS, DML_GRID_NAME, DML_GRIDLINES, DML_ROWHEIGHT, DML_USER_DOCNOS, DML_ROLE_DOCNOS, DML_IS_LIST, DML_FIRST_IN_GROUP, DML_SHOW_MODE, DML_LOCAL_ONLY, DML_ROW_FILTERING, DML_OTHER_OPTIONS, DML_OTHER_OPTIONS1, DML_OTHER_OPTIONS2, DML_UD_LABLE1, DML_UD_LABLE2, DML_UD_LABLE3, DML_UD_LABLE4, DML_UD_LABLE5, DML_DESCRIPTION_AR, DML_HEADER_HEIGHT, DML_ENABLE_ALTERNATE_ROW_COLOR, DML_HEADER_ROW_BGCOLOR, DML_ALTERNATE_ROW_BGCOLOR1, DML_ALTERNATE_ROW_BGCOLOR2, DML_GRID_THEME, DML_APPREANCE_XML, DML_LAST_FOLLOWUP_TEXT, DML_NEXT_FOLLOWUP_TS, DML_LAST_FOLLOWUP_DONE_TS, DML_FOLLOWUP_COUNT, DML_ATTACHMENT_COUNT, DML_ATTACHMENT_TS, DML_GRID_SETTINGS, DML_GLOBAL_CHANGE_APPLIED, DML_TABLE_NAME, DML_TABLE_PREFIX, DML_LAYOUT_JSON, DML_HEADER_ROW_BGCOLOR1, DMLDET_MORE_OPTIONS, DML_COL3, DML_COL4, DMLDET_HEADER_FORMATTING, DML_MORE_OPTIONS)   VALUES ('DML', @intLastno +1, 'Dec 17 2026  3:51PM', 'SI21', 'usp_SO_Serial_Exceed_Report', '97BD992E-AE81-4D5E-B03F-9211C9EF6E21', 'DEFAULT', 0, 'ashwin.facts', 'Dec 17 2026  3:52PM', 'gridSearch', 0, 22, NULL, NULL, 1, 0, 1, 0, 0, 0, 1, 8327, '', 'False', '', '', '', NULL, 25, NULL, '-986896', '-1', '-657931', '', '<XtraSerializer version="1.0" application="View">
   <property name="#LayoutVersion" />
-  <property name="#LayoutScaleFactor">@1,Width=1@1,Height=1</property>
-  <property name="ConditionalRowLockingEnabled">false</property>
-  <property name="ConditionalRowLockingColumnName" />
   <property name="GroupFormat">{0}: [#image]{1} {2}</property>
   <property name="Appearance" isnull="true" iskey="true">
     <property name="OddRow" iskey="true" value="OddRow">
@@ -28,7 +25,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
     </property>
   </property>
   <property name="OptionsBehavior" isnull="true" iskey="true">
-    <property name="EditingMode">EditFormInplace</property>
     <property name="AllowDeleteRows">False</property>
     <property name="AllowAddRows">False</property>
   </property>
@@ -37,16 +33,10 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
     <property name="ShowAutoFilterRow">true</property>
     <property name="ShowGroupedColumns">true</property>
     <property name="ShowFooter">true</property>
-    <property name="BestFitMaxRowCount">-1</property>
-    <property name="BestFitMode">Default</property>
     <property name="ShowHorizontalLines">True</property>
     <property name="ShowVerticalLines">True</property>
     <property name="ShowIndicator">false</property>
     <property name="EnableAppearanceOddRow">true</property>
-  </property>
-  <property name="OptionsMenu" isnull="true" iskey="true">
-    <property name="EnableColumnMenu">True</property>
-    <property name="ShowAutoFilterRowItem">True</property>
   </property>
   <property name="OptionsFilter" isnull="true" iskey="true">
     <property name="AllowAutoFilterConditionChange">True</property>
@@ -90,8 +80,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">true</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">false</property>
       </property>
@@ -99,8 +87,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption"> </property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">SELECTION</property>
       <property name="ColumnEditName">repositoryItemCheckEdit1</property>
       <property name="VisibleIndex">0</property>
@@ -157,8 +143,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -166,8 +150,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">FY</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">FYCODE</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">1</property>
@@ -211,8 +193,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -220,8 +200,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Doc Type</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">DOCTYPE</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">2</property>
@@ -265,8 +243,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -274,8 +250,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">SO No</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">DOCNO</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">3</property>
@@ -319,8 +293,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -328,8 +300,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">SO Date</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">DOCDATE</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">4</property>
@@ -377,8 +347,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -386,8 +354,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Party Code</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">CUSTOMERCODE</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">5</property>
@@ -431,8 +397,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -440,8 +404,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Party Name</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">CUSTOMERNAME</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">6</property>
@@ -485,8 +447,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -494,8 +454,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">PO No</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">PONO</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">7</property>
@@ -539,8 +497,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -548,8 +504,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Branch</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">BRANCH</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">8</property>
@@ -593,8 +547,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -602,8 +554,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Sr</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">SRNO</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">9</property>
@@ -651,8 +601,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -660,8 +608,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Item Code</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">ITEMCODE</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">10</property>
@@ -705,8 +651,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -714,8 +658,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Item Description</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">ITEMDESCRIPTION</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">11</property>
@@ -759,8 +701,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -768,8 +708,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Unit</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">UNIT</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">12</property>
@@ -813,8 +751,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -822,8 +758,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Serial No</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">SERIALNO</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">13</property>
@@ -867,8 +801,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -876,8 +808,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Asset Description</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">ASSETDESCRIPTION</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">14</property>
@@ -921,8 +851,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -930,8 +858,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">SO Qty</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">SOQTY</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">15</property>
@@ -988,8 +914,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -997,8 +921,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">SO Rate</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">SORATE</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">16</property>
@@ -1046,8 +968,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -1055,8 +975,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">SO Line Value</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">SOLINEVALUE</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">17</property>
@@ -1113,8 +1031,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -1122,8 +1038,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Invoiced Qty</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">INVOICEDQTY</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">18</property>
@@ -1180,8 +1094,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -1189,8 +1101,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Invoiced Value</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">INVOICEDVALUE</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">19</property>
@@ -1247,8 +1157,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -1256,8 +1164,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Balance Qty</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">BALANCEQTY</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">20</property>
@@ -1314,8 +1220,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -1323,8 +1227,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Balance Value</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">BALANCEVALUE</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">21</property>
@@ -1381,8 +1283,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -1390,8 +1290,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Excess Qty</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">EXCESSQTY</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">22</property>
@@ -1448,8 +1346,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -1457,8 +1353,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Excess Value</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">EXCESSVALUE</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">23</property>
@@ -1515,8 +1409,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -1524,8 +1416,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Line Status</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">LINESTATUS</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">24</property>
@@ -1569,8 +1459,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -1578,8 +1466,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">SO Total Value</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">SOTOTALVALUE</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">25</property>
@@ -1627,8 +1513,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -1636,8 +1520,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">SO Total Invoiced</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">SOTOTALINVOICED</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">26</property>
@@ -1685,8 +1567,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -1694,8 +1574,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">SO Balance</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">SOBALANCE</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">27</property>
@@ -1743,8 +1621,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -1752,8 +1628,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">SO Status</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">SOSTATUS</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">28</property>
@@ -1797,8 +1671,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -1806,8 +1678,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Invoice Count</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">INVOICECOUNT</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">29</property>
@@ -1855,8 +1725,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -1864,8 +1732,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Invoice Nos</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">INVOICENOS</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">30</property>
@@ -1909,8 +1775,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -1918,8 +1782,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">First Invoice Date</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">FIRSTINVOICEDATE</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">31</property>
@@ -1967,8 +1829,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
       <property name="OptionsColumn" isnull="true" iskey="true">
         <property name="AllowEdit">false</property>
         <property name="AllowGroup">True</property>
-        <property name="AllowSize">True</property>
-        <property name="FixedWidth">false</property>
         <property name="AllowSort">True</property>
         <property name="ReadOnly">true</property>
       </property>
@@ -1976,8 +1836,6 @@ INSERT INTO DOCUMENT_LAYOUT (DML_DOCTYPE, DML_DOCNO, DML_DOCDATE, DML_DOC_DOCTYP
         <property name="AutoFilterCondition">Contains</property>
       </property>
       <property name="Caption">Serial No.</property>
-      <property name="ImageAlignment">Near</property>
-      <property name="ImageIndex">-1</property>
       <property name="FieldName">SERIAL_NO</property>
       <property name="ColumnEditName"></property>
       <property name="VisibleIndex">-1</property>
