@@ -11,7 +11,7 @@ Purpose : Item wise comparison of Sales Order (SO21) vs Sales Invoices (SI21) ta
 -----------------------------------------------------------------------------------------------------------------------
     EXEC usp_SO_Serial_Exceed_Report
             @strFyCode          = N'CFY',
-            @strDocType         = N'SO21',
+            @strDocType         = N'SI21',
             @strLoginId         = N'saneesh.a',
             @nMaxRows           = 100000,
             @strModuleName      = N'usp_SO_Serial_Exceed_Report',
@@ -46,12 +46,15 @@ BEGIN
     SET NOCOUNT ON;
 
     DECLARE @strSQLString NVARCHAR(MAX),
+            @strSoDocType NVARCHAR(6),
             @strRowCount  NVARCHAR(20),
             @dtFm         DATETIME,
             @dtTo         DATETIME
 
     SET @dtFm = CASE WHEN ISDATE(@strFmDate) = 1 THEN CONVERT(DATETIME, @strFmDate) END
     SET @dtTo = CASE WHEN ISDATE(@strToDate) = 1 THEN CONVERT(DATETIME, @strToDate) END
+
+    SET @strSoDocType       = N'SO21'
 
     SET @strRowCount        = LTRIM(@nMaxRows)
     SET @strFilterCondition = NULLIF(ISNULL(@strFilterCondition,''),'')
@@ -75,7 +78,7 @@ BEGIN
     FROM   SALES_DETAILS d WITH (NOLOCK)
     INNER JOIN SALES_HEADER h WITH (NOLOCK) ON h.SAL_FYCODE = d.SALDET_FYCODE AND h.SAL_DOCTYPE = d.SALDET_DOCTYPE AND h.SAL_DOCNO = d.SALDET_DOCNO
     WHERE  d.SALDET_DOCTYPE          = 'SI21'
-      AND  d.SALDET_PREVIOUS_DOCTYPE = @strDocType
+      AND  d.SALDET_PREVIOUS_DOCTYPE = @strSoDocType
 
     -------------------------------------------------------------------------------------------------------------------
     -- Sales Order total vs total invoiced
@@ -91,7 +94,7 @@ BEGIN
                           AND  i.SoNo = so.SAL_DOCNO),0) AS NUMERIC(18,3)) AS SoInvoicedTotal
     INTO   #sotot
     FROM   SALES_HEADER so WITH (NOLOCK)
-    WHERE  so.SAL_DOCTYPE = @strDocType
+    WHERE  so.SAL_DOCTYPE = @strSoDocType
       AND  so.SAL_FYCODE  = @strFyCode
 
     -------------------------------------------------------------------------------------------------------------------
@@ -142,7 +145,7 @@ BEGIN
     INNER JOIN #sotot t ON t.SoFy = so.SAL_FYCODE AND t.SoNo = so.SAL_DOCNO
     LEFT  JOIN #inv i ON i.SoFy = sd.SALDET_FYCODE AND i.SoNo = sd.SALDET_DOCNO AND i.SoSrNo = sd.SALDET_DOCSRNO
     LEFT  JOIN FA_MASTER fa WITH (NOLOCK) ON fa.FAMST_DET_NO1 = i.SerialNo
-    WHERE  so.SAL_DOCTYPE = @strDocType
+    WHERE  so.SAL_DOCTYPE = @strSoDocType
       AND  so.SAL_FYCODE  = @strFyCode
       AND  (@dtFm IS NULL OR so.SAL_DOCDATE >= @dtFm)
       AND  (@dtTo IS NULL OR so.SAL_DOCDATE <  DATEADD(DAY,1,@dtTo))
@@ -173,37 +176,37 @@ BEGIN
     SET @strSQLString = '
         SELECT TOP(' + @strRowCount + ')
                0                                   AS SELECTION,
-               r.FyCode,
-               r.DocType,
-               r.DocNo,
-               r.DocDate,
-               r.CustomerCode,
-               r.CustomerName,
-               r.PoNo,
-               r.Branch,
-               r.SrNo,
-               r.ItemCode,
-               r.ItemDescription,
-               r.Unit,
-               r.SerialNo,
-               r.AssetDescription,
-               r.SoQty,
-               r.SoRate,
-               r.SoLineValue,
-               r.InvoicedQty,
-               r.InvoicedValue,
-               r.BalanceQty,
-               r.BalanceValue,
-               r.ExcessQty,
-               r.ExcessValue,
-               r.LineStatus,
-               r.SoTotalValue,
-               r.SoTotalInvoiced,
-               r.SoBalance,
-               r.SoStatus,
-               r.InvoiceCount,
-               r.InvoiceNos,
-               r.FirstInvoiceDate,
+               r.FyCode               AS FYCODE,
+               r.DocType              AS DOCTYPE,
+               r.DocNo                AS DOCNO,
+               r.DocDate              AS DOCDATE,
+               r.CustomerCode         AS CUSTOMERCODE,
+               r.CustomerName         AS CUSTOMERNAME,
+               r.PoNo                 AS PONO,
+               r.Branch               AS BRANCH,
+               r.SrNo                 AS SRNO,
+               r.ItemCode             AS ITEMCODE,
+               r.ItemDescription      AS ITEMDESCRIPTION,
+               r.Unit                 AS UNIT,
+               r.SerialNo             AS SERIALNO,
+               r.AssetDescription     AS ASSETDESCRIPTION,
+               r.SoQty                AS SOQTY,
+               r.SoRate               AS SORATE,
+               r.SoLineValue          AS SOLINEVALUE,
+               r.InvoicedQty          AS INVOICEDQTY,
+               r.InvoicedValue        AS INVOICEDVALUE,
+               r.BalanceQty           AS BALANCEQTY,
+               r.BalanceValue         AS BALANCEVALUE,
+               r.ExcessQty            AS EXCESSQTY,
+               r.ExcessValue          AS EXCESSVALUE,
+               r.LineStatus           AS LINESTATUS,
+               r.SoTotalValue         AS SOTOTALVALUE,
+               r.SoTotalInvoiced      AS SOTOTALINVOICED,
+               r.SoBalance            AS SOBALANCE,
+               r.SoStatus             AS SOSTATUS,
+               r.InvoiceCount         AS INVOICECOUNT,
+               r.InvoiceNos           AS INVOICENOS,
+               r.FirstInvoiceDate     AS FIRSTINVOICEDATE,
                0                                   AS SERIAL_NO
         FROM   #result r
         WHERE  1 = 1'
