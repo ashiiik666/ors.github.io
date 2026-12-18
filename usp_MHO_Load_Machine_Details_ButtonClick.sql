@@ -16,15 +16,15 @@ GO
         1. From Person blank                      -> error
         2. From Person not found in user master   -> error
         3. User has no salesman tagged            -> error
-        4. Machines = FA_MASTER rows whose FAMST_GRP3 (salesman code) = salesman of the From Person
+        4. Machines = FA_MASTER rows whose FAMST_GRP3 (salesman code) = salesman code of the From Person (USER_MASTER.USER_EMP_DOCNO)
         5. No machines                            -> error
         6. Grid (replaced) :  PROCDET_ITEM_DESC   = machine code only
                               PROCDET_REASON      = assigned user code
                               PROCDET_REMARKS     = assigned user name
 
     ==== NAMES TO CONFIRM (assumed, adjust to your schema) ====
-      User master : USER_MASTER (USER_DOCNO, USER_LOGINID, USER_EMP_DOCNO, USER_NAME, USER_DEFAULT_SMAN_DOCNO)
-                    From Person is matched on any of USER_DOCNO / USER_LOGINID / USER_EMP_DOCNO
+      User master : USER_MASTER (USER_DOCNO, USER_LOGINID, USER_EMP_DOCNO, USER_NAME, USER_EMP_DOCNO)
+                    From Person is matched on USER_DOCNO / USER_LOGINID; salesman code = USER_EMP_DOCNO
       Fixed asset : FA_MASTER    (FAMST_DOCNO, FAMST_GRP3, FAMST_ACTIVE_STATUS)
 */
 ALTER PROCEDURE [dbo].[usp_MHO_Load_Machine_Details_ButtonClick]
@@ -63,11 +63,10 @@ BEGIN
             @intFound    = 1,
             @strUserCode = u.USER_DOCNO,
             @strUserName = u.USER_NAME,
-            @strSman     = NULLIF(LTRIM(RTRIM(u.USER_DEFAULT_SMAN_DOCNO)), N'')
+            @strSman     = NULLIF(LTRIM(RTRIM(CAST(u.USER_EMP_DOCNO AS NVARCHAR(100)))), N'')
     FROM    USER_MASTER u
     WHERE   CAST(u.USER_DOCNO AS NVARCHAR(100)) = @strFromPerson
        OR   u.USER_LOGINID = @strFromPerson
-       OR   CAST(u.USER_EMP_DOCNO AS NVARCHAR(100)) = @strFromPerson
 
     IF @intFound = 0
     BEGIN
@@ -77,7 +76,7 @@ BEGIN
 
     IF @strSman IS NULL
     BEGIN
-        RAISERROR('No salesman is tagged to From Person %s in the user master.', 16, 1, @strFromPerson)
+        RAISERROR('No salesman code (employee) is tagged to From Person %s in the user master.', 16, 1, @strFromPerson)
         RETURN
     END
 
