@@ -6,19 +6,26 @@ SET QUOTED_IDENTIFIER ON
 GO
 /*
     usp_MHO_Load_Machine_Details_ButtonClick
-    Load machines (fixed assets) of the salesman into the grid.
+    "Load Corresponding Machines" button.
 
-    Salesman rule
-      1. Salesman tagged on the logged-in user (user master USER_DEFAULT_SMAN_DOCNO) -> always used,
-         the header value is ignored so a user can only load his own machines.
-      2. User not tagged -> header DFES_MODE (salesman code) if given.
-      3. Neither -> all machines that have a salesman.
+    Header fields (from @strHeaderFormParameter)
+        PROC_EMP_DOCNO       From Person (user code)  -> required
+        PROC_OPERATOR_DOCNO  To Person   (user code)  -> not used for loading
+
+    Logic
+        1. From Person blank                      -> error
+        2. From Person not found in user master   -> error
+        3. User has no salesman tagged            -> error
+        4. Machines = FA_MASTER rows whose FAMST_GRP3 (salesman code) = salesman of the From Person
+        5. No machines                            -> error
+        6. Grid (replaced) :  PROCDET_ITEM_DESC   = machine code only
+                              PROCDET_REASON      = assigned user code
+                              PROCDET_REMARKS     = assigned user name
 
     ==== NAMES TO CONFIRM (assumed, adjust to your schema) ====
-      User master      : USER_MASTER        (USER_LOGINID, USER_DEFAULT_SMAN_DOCNO)
-      Fixed asset      : FA_MASTER           (FAMST_DOCNO, FAMST_DESC, FAMST_GRP3, FAMST_ACTIVE_STATUS)
-      Salesman master  : SALESMAN_MASTER    (SMAN_DOCNO, SMAN_DESC)
-    The grid output columns / REPLACE_SOURCE are unchanged from the old procedure.
+      User master : USER_MASTER (USER_DOCNO, USER_LOGINID, USER_EMP_DOCNO, USER_NAME, USER_DEFAULT_SMAN_DOCNO)
+                    From Person is matched on any of USER_DOCNO / USER_LOGINID / USER_EMP_DOCNO
+      Fixed asset : FA_MASTER    (FAMST_DOCNO, FAMST_GRP3, FAMST_ACTIVE_STATUS)
 */
 ALTER PROCEDURE [dbo].[usp_MHO_Load_Machine_Details_ButtonClick]
     @strFyCode              NVARCHAR(6),
@@ -32,67 +39,87 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    DECLARE @strHeaderSman NVARCHAR(100),
-            @strUserSman   NVARCHAR(100),
-            @strSman       NVARCHAR(100)
+    DECLARE @strFromPerson  NVARCHAR(100),
+            @strUserCode    NVARCHAR(100),
+            @strUserName    NVARCHAR(MAX),
+            @strSman        NVARCHAR(100),
+            @intFound       INT = 0
 
-    -- header salesman (optional)
     IF ISNULL(@strHeaderFormParameter, '') = ''
         SET @strHeaderFormParameter = '<FACTS><PARAMETERS /></FACTS>'
 
-    SELECT  @strHeaderSman = NULLIF(LTRIM(RTRIM(x.p.value('(DFES_MODE)[1]', 'NVARCHAR(100)'))), N'')
+    SELECT  @strFromPerson = NULLIF(LTRIM(RTRIM(x.p.value('(PROC_EMP_DOCNO)[1]', 'NVARCHAR(100)'))), N'')
     FROM    (SELECT CAST(@strHeaderFormParameter AS XML) AS xm) h
     CROSS APPLY h.xm.nodes('/FACTS/PARAMETERS') AS x(p)
 
-    -- salesman tagged on the user master
-    SELECT  @strUserSman = NULLIF(LTRIM(RTRIM(u.USER_DEFAULT_SMAN_DOCNO)), N'')
+    --=========================== VALIDATION ===========================--
+    IF @strFromPerson IS NULL
+    BEGIN
+        RAISERROR('From Person is required to load the machines.', 16, 1)
+        RETURN
+    END
+
+    SELECT TOP 1
+            @intFound    = 1,
+            @strUserCode = u.USER_DOCNO,
+            @strUserName = u.USER_NAME,
+            @strSman     = NULLIF(LTRIM(RTRIM(u.USER_DEFAULT_SMAN_DOCNO)), N'')
     FROM    USER_MASTER u
-    WHERE   u.USER_LOGINID = @strLoginId
+    WHERE   CAST(u.USER_DOCNO AS NVARCHAR(100)) = @strFromPerson
+       OR   u.USER_LOGINID = @strFromPerson
+       OR   CAST(u.USER_EMP_DOCNO AS NVARCHAR(100)) = @strFromPerson
 
-    SET @strSman = ISNULL(@strUserSman, @strHeaderSman)
+    IF @intFound = 0
+    BEGIN
+        RAISERROR('From Person %s was not found in the user master.', 16, 1, @strFromPerson)
+        RETURN
+    END
 
+    IF @strSman IS NULL
+    BEGIN
+        RAISERROR('No salesman is tagged to From Person %s in the user master.', 16, 1, @strFromPerson)
+        RETURN
+    END
+
+    --=========================== MACHINES ===========================--
     DECLARE @tempTable AS TABLE
     (
-        CCLDET_FYCODE           NVARCHAR(6),
-        CCLDET_DOCTYPE          NVARCHAR(6),
-        CCLDET_DOCNO            NVARCHAR(20),
-        CCLDET_DOCSRNO          INT,
-        CCLDET_DOCDATE          DATETIME,
-        CCLDET_SALESMAN_CODE    NVARCHAR(100),
-        CCLDET_SALESMAN_NAME    NVARCHAR(MAX),
-        CCLDET_MACHINE_CODE     NVARCHAR(100),
-        CCLDET_MACHINE_NAME     NVARCHAR(MAX)
+        PROCDET_FYCODE      NVARCHAR(6),
+        PROCDET_DOCTYPE     NVARCHAR(6),
+        PROCDET_DOCNO       NVARCHAR(20),
+        PROCDET_DOCSRNO     INT,
+        PROCDET_ITEM_CODE   NVARCHAR(100),
+        PROCDET_ITEM_DESC   NVARCHAR(100),
+        PROCDET_REASON      NVARCHAR(100),
+        PROCDET_REMARKS     NVARCHAR(MAX)
     )
 
     INSERT INTO @tempTable
     SELECT  @strFyCode,
             @strDocType,
             @strDocNo,
-            ROW_NUMBER() OVER (ORDER BY fa.FAMST_GRP3, fa.FAMST_DOCNO),
-            GETDATE(),
-            fa.FAMST_GRP3,
-            sm.SMAN_DESC,
+            ROW_NUMBER() OVER (ORDER BY fa.FAMST_DOCNO),
             fa.FAMST_DOCNO,
-            fa.FAMST_DESC
+            fa.FAMST_DOCNO,                 -- machine column : machine code only
+            ISNULL(@strUserCode, @strFromPerson),
+            @strUserName
     FROM    FA_MASTER fa
-    LEFT OUTER JOIN SALESMAN_MASTER sm ON sm.SMAN_DOCNO = fa.FAMST_GRP3
-    WHERE   fa.FAMST_GRP3 IS NOT NULL
-    AND     (@strSman IS NULL OR fa.FAMST_GRP3 = @strSman)
+    WHERE   fa.FAMST_GRP3 = @strSman
     AND     ISNULL(fa.FAMST_ACTIVE_STATUS, 0) = 0       -- confirm active-status convention
 
     IF NOT EXISTS (SELECT 1 FROM @tempTable)
     BEGIN
-        RAISERROR('No machines (fixed assets) found for the salesman', 16, 1)
+        RAISERROR('No machines found in the fixed asset master for salesman %s (From Person %s).', 16, 1, @strSman, @strFromPerson)
         RETURN
     END
 
     SELECT 0 AS UPDATE_SOURCE
 
-    SELECT  CCLDET_FYCODE, CCLDET_DOCTYPE, CCLDET_DOCNO, CCLDET_DOCSRNO, CCLDET_DOCDATE,
-            CCLDET_SALESMAN_CODE, CCLDET_SALESMAN_NAME, CCLDET_MACHINE_CODE, CCLDET_MACHINE_NAME,
+    SELECT  PROCDET_FYCODE, PROCDET_DOCTYPE, PROCDET_DOCNO, PROCDET_DOCSRNO,
+            PROCDET_ITEM_CODE, PROCDET_ITEM_DESC, PROCDET_REASON, PROCDET_REMARKS,
             0 AS IsError,
             1 AS REPLACE_SOURCE
     FROM    @tempTable
-    ORDER BY CCLDET_DOCSRNO
+    ORDER BY PROCDET_DOCSRNO
 END
 GO
