@@ -1,0 +1,58 @@
+USE [FACTSERPMODERNVENDING]
+GO
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+/*
+-----------------------------------------------------------------------------------------------------------------------
+Purpose : Allocation details (invoices settled by a receipt/payment) - sub report of PWARWADocPrint.repx
+Usage   : usp_PWARWA_DocPrint_Alloc @strFyCode = 'CFY', @strDocType = 'BRV', @strDocNo = '352'
+-----------------------------------------------------------------------------------------------------------------------
+*/
+
+CREATE OR ALTER PROCEDURE [dbo].[usp_PWARWA_DocPrint_Alloc]
+(
+    @strFyCode   NVARCHAR(6),
+    @strDocType  NVARCHAR(6),
+    @strDocNo    NVARCHAR(20)
+)
+AS
+BEGIN
+    SET NOCOUNT ON
+
+    -- Invoice date / reference column names differ between FACTS builds, so they are resolved at run time.
+    DECLARE @strDateExpr NVARCHAR(100) = 'NULL'
+    DECLARE @strRefExpr  NVARCHAR(200) = 'at.actrn_doctype + ''-'' + CAST(at.actrn_docno AS NVARCHAR(30))'
+    DECLARE @strSQL      NVARCHAR(MAX)
+
+    IF COL_LENGTH('account_transaction','actrn_docdate') IS NOT NULL
+        SET @strDateExpr = 'at.actrn_docdate'
+
+    IF COL_LENGTH('account_transaction','actrn_refno') IS NOT NULL
+        SET @strRefExpr  = 'COALESCE(NULLIF(at.actrn_refno,''''), at.actrn_doctype + ''-'' + CAST(at.actrn_docno AS NVARCHAR(30)))'
+
+    SET @strSQL = N'
+        SELECT a.rpadet_fycode                                      AS rpadet_fycode,
+               a.rpadet_doctype                                     AS rpadet_doctype,
+               a.rpadet_docno                                       AS rpadet_docno,
+               ' + @strDateExpr + N'                                AS invoicedate,
+               ' + @strRefExpr  + N'                                AS reference,
+               a.rpadet_fcamount                                    AS allocatedamount,
+               ISNULL(a.rpadet_discount_fcamount,0)                 AS discountamount
+        FROM   rpa_details a WITH (NOLOCK)
+        INNER JOIN account_transaction at WITH (NOLOCK) ON at.actrn_fycode  = a.rpadet_before_fycode
+                                                       AND at.actrn_doctype = a.rpadet_before_doctype
+                                                       AND at.actrn_docno   = a.rpadet_before_docno
+                                                       AND at.actrn_docsrno = a.rpadet_before_docsrno
+        WHERE  a.rpadet_fycode  = @strFyCode
+          AND  a.rpadet_doctype = @strDocType
+          AND  a.rpadet_docno   = @strDocNo
+        ORDER BY at.actrn_docno'
+
+    EXEC sp_executesql @strSQL,
+         N'@strFyCode NVARCHAR(6), @strDocType NVARCHAR(6), @strDocNo NVARCHAR(20)',
+         @strFyCode, @strDocType, @strDocNo
+END
+GO
