@@ -25,14 +25,14 @@ BEGIN
 
     -- Invoice date / reference column names differ between FACTS builds, so they are resolved at run time.
     DECLARE @strDateExpr NVARCHAR(100) = 'NULL'
-    DECLARE @strRefExpr  NVARCHAR(200) = 'at.actrn_doctype + ''-'' + CAST(at.actrn_docno AS NVARCHAR(30))'
+    DECLARE @strRefExpr  NVARCHAR(200) = 'trn.actrn_doctype + ''-'' + CAST(trn.actrn_docno AS NVARCHAR(30))'
     DECLARE @strSQL      NVARCHAR(MAX)
 
     IF COL_LENGTH('account_transaction','actrn_docdate') IS NOT NULL
-        SET @strDateExpr = 'at.actrn_docdate'
+        SET @strDateExpr = 'trn.actrn_docdate'
 
     IF COL_LENGTH('account_transaction','actrn_refno') IS NOT NULL
-        SET @strRefExpr  = 'COALESCE(NULLIF(at.actrn_refno,''''), at.actrn_doctype + ''-'' + CAST(at.actrn_docno AS NVARCHAR(30)))'
+        SET @strRefExpr  = 'COALESCE(NULLIF(trn.actrn_refno,''''), trn.actrn_doctype + ''-'' + CAST(trn.actrn_docno AS NVARCHAR(30)))'
 
     SET @strSQL = N'
         SELECT a.rpadet_fycode                                      AS rpadet_fycode,
@@ -43,14 +43,14 @@ BEGIN
                a.rpadet_fcamount                                    AS allocatedamount,
                ISNULL(a.rpadet_discount_fcamount,0)                 AS discountamount
         FROM   rpa_details a WITH (NOLOCK)
-        INNER JOIN account_transaction at WITH (NOLOCK) ON at.actrn_fycode  = a.rpadet_before_fycode
-                                                       AND at.actrn_doctype = a.rpadet_before_doctype
-                                                       AND at.actrn_docno   = a.rpadet_before_docno
-                                                       AND at.actrn_docsrno = a.rpadet_before_docsrno
+        INNER JOIN account_transaction trn WITH (NOLOCK) ON trn.actrn_fycode  = a.rpadet_before_fycode
+                                                       AND trn.actrn_doctype = a.rpadet_before_doctype
+                                                       AND trn.actrn_docno   = a.rpadet_before_docno
+                                                       AND trn.actrn_docsrno = a.rpadet_before_docsrno
         WHERE  (@strFyCode  IS NULL OR a.rpadet_fycode  = @strFyCode)
           AND  (@strDocType IS NULL OR a.rpadet_doctype = @strDocType)
           AND  (@strDocNo   IS NULL OR a.rpadet_docno   = @strDocNo)
-        ORDER BY at.actrn_docno'
+        ORDER BY trn.actrn_docno'
 
     EXEC sp_executesql @strSQL,
          N'@strFyCode NVARCHAR(6), @strDocType NVARCHAR(6), @strDocNo NVARCHAR(20)',
