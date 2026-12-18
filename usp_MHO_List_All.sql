@@ -64,10 +64,14 @@ BEGIN
                c.CSM_DOCDATE                    AS CSM_DOCDATE,
                c.CSM_DIVN_DOCNO                 AS CSM_DIVN_DOCNO,
                p.PROC_EMP_DOCNO                 AS PROC_EMP_DOCNO,
+               fu.USER_NAME                         AS PROC_EMP_NAME,
                p.PROC_OPERATOR_DOCNO            AS PROC_OPERATOR_DOCNO,
+               tu.USER_NAME                         AS PROC_OPERATOR_NAME,
                0 AS SERIAL_NO
         FROM   process_header p WITH (NOLOCK)
         LEFT OUTER JOIN cosmo_header c WITH (NOLOCK) ON c.CSM_FYCODE = p.PROC_FYCODE AND c.CSM_DOCTYPE = p.PROC_DOCTYPE AND c.CSM_DOCNO = p.PROC_DOCNO
+        OUTER APPLY (SELECT TOP 1 u.USER_NAME FROM USER_MASTER u WITH (NOLOCK) WHERE CAST(u.USER_DOCNO AS NVARCHAR(100)) = p.PROC_EMP_DOCNO OR u.USER_LOGINID = p.PROC_EMP_DOCNO) fu
+        OUTER APPLY (SELECT TOP 1 u.USER_NAME FROM USER_MASTER u WITH (NOLOCK) WHERE CAST(u.USER_DOCNO AS NVARCHAR(100)) = p.PROC_OPERATOR_DOCNO OR u.USER_LOGINID = p.PROC_OPERATOR_DOCNO) tu
         WHERE  p.PROC_DOCTYPE = @strDocType
           AND  (@dtFm IS NULL OR c.CSM_DOCDATE >= @dtFm)
           AND  (@dtTo IS NULL OR c.CSM_DOCDATE <  DATEADD(DAY, 1, @dtTo))'

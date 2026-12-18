@@ -64,15 +64,19 @@ BEGIN
                c.CSM_DOCDATE                    AS CSM_DOCDATE,
                c.CSM_DIVN_DOCNO                 AS CSM_DIVN_DOCNO,
                p.PROC_EMP_DOCNO                 AS PROC_EMP_DOCNO,
+               fu.USER_NAME                         AS PROC_EMP_NAME,
                p.PROC_OPERATOR_DOCNO            AS PROC_OPERATOR_DOCNO,
+               tu.USER_NAME                         AS PROC_OPERATOR_NAME,
                d.PROCDET_DOCSRNO                AS PROCDET_DOCSRNO,
-               d.PROCDET_ITEM_DESC              AS PROCDET_ITEM_DESC,
-               d.PROCDET_REASON                 AS PROCDET_REASON,
-               d.PROCDET_REMARKS                AS PROCDET_REMARKS,
+               d.PROCDET_ITEM_CODE              AS PROCDET_ITEM_CODE,
+               fm.FAMST_DESC                        AS PROCDET_MACHINE_NAME,
                0 AS SERIAL_NO
         FROM   process_header p WITH (NOLOCK)
         LEFT OUTER JOIN cosmo_header c WITH (NOLOCK) ON c.CSM_FYCODE = p.PROC_FYCODE AND c.CSM_DOCTYPE = p.PROC_DOCTYPE AND c.CSM_DOCNO = p.PROC_DOCNO
+        OUTER APPLY (SELECT TOP 1 u.USER_NAME FROM USER_MASTER u WITH (NOLOCK) WHERE CAST(u.USER_DOCNO AS NVARCHAR(100)) = p.PROC_EMP_DOCNO OR u.USER_LOGINID = p.PROC_EMP_DOCNO) fu
+        OUTER APPLY (SELECT TOP 1 u.USER_NAME FROM USER_MASTER u WITH (NOLOCK) WHERE CAST(u.USER_DOCNO AS NVARCHAR(100)) = p.PROC_OPERATOR_DOCNO OR u.USER_LOGINID = p.PROC_OPERATOR_DOCNO) tu
         INNER JOIN process_details d WITH (NOLOCK) ON d.PROCDET_FYCODE = p.PROC_FYCODE AND d.PROCDET_DOCTYPE = p.PROC_DOCTYPE AND d.PROCDET_DOCNO = p.PROC_DOCNO
+        OUTER APPLY (SELECT TOP 1 m.FAMST_DESC FROM FA_MASTER m WITH (NOLOCK) WHERE m.FAMST_DOCNO = d.PROCDET_ITEM_CODE) fm
         WHERE  p.PROC_DOCTYPE = @strDocType
           AND  (@dtFm IS NULL OR c.CSM_DOCDATE >= @dtFm)
           AND  (@dtTo IS NULL OR c.CSM_DOCDATE <  DATEADD(DAY, 1, @dtTo))'
