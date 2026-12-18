@@ -16,7 +16,7 @@ GO
 
     ==== NAMES TO CONFIRM (assumed, adjust to your schema) ====
       User master      : USER_MASTER        (USER_LOGINID, USER_DEFAULT_SMAN_DOCNO)
-      Fixed asset      : FIXED_ASSET_MASTER (FAMST_DOCNO, FAMST_DESC, FAMST_GRP3, FAMST_ACTIVE_STATUS)
+      Fixed asset      : FA_MASTER           (FAMST_DOCNO, FAMST_DESC, FAMST_GRP3, FAMST_ACTIVE_STATUS)
       Salesman master  : SALESMAN_MASTER    (SMAN_DOCNO, SMAN_DESC)
     The grid output columns / REPLACE_SOURCE are unchanged from the old procedure.
 */
@@ -74,7 +74,7 @@ BEGIN
             sm.SMAN_DESC,
             fa.FAMST_DOCNO,
             fa.FAMST_DESC
-    FROM    FIXED_ASSET_MASTER fa
+    FROM    FA_MASTER fa
     LEFT OUTER JOIN SALESMAN_MASTER sm ON sm.SMAN_DOCNO = fa.FAMST_GRP3
     WHERE   fa.FAMST_GRP3 IS NOT NULL
     AND     (@strSman IS NULL OR fa.FAMST_GRP3 = @strSman)
