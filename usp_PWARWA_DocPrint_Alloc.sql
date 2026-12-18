@@ -8,15 +8,16 @@ GO
 /*
 -----------------------------------------------------------------------------------------------------------------------
 Purpose : Allocation details (invoices settled by a receipt/payment) - sub report of PWARWADocPrint.repx
-Usage   : usp_PWARWA_DocPrint_Alloc @strFyCode = 'CFY', @strDocType = 'BRV', @strDocNo = '352'
+Usage   : usp_PWARWA_DocPrint_Alloc @strFyCode = 'CFY', @strDocType = 'BPV', @strDocNo = '352'
+          (no parameters = all receipts; the report's sub report filters by document on the client side)
 -----------------------------------------------------------------------------------------------------------------------
 */
 
 CREATE OR ALTER PROCEDURE [dbo].[usp_PWARWA_DocPrint_Alloc]
 (
-    @strFyCode   NVARCHAR(6),
-    @strDocType  NVARCHAR(6),
-    @strDocNo    NVARCHAR(20)
+    @strFyCode   NVARCHAR(6)  = NULL,
+    @strDocType  NVARCHAR(6)  = NULL,
+    @strDocNo    NVARCHAR(20) = NULL
 )
 AS
 BEGIN
@@ -46,9 +47,9 @@ BEGIN
                                                        AND at.actrn_doctype = a.rpadet_before_doctype
                                                        AND at.actrn_docno   = a.rpadet_before_docno
                                                        AND at.actrn_docsrno = a.rpadet_before_docsrno
-        WHERE  a.rpadet_fycode  = @strFyCode
-          AND  a.rpadet_doctype = @strDocType
-          AND  a.rpadet_docno   = @strDocNo
+        WHERE  (@strFyCode  IS NULL OR a.rpadet_fycode  = @strFyCode)
+          AND  (@strDocType IS NULL OR a.rpadet_doctype = @strDocType)
+          AND  (@strDocNo   IS NULL OR a.rpadet_docno   = @strDocNo)
         ORDER BY at.actrn_docno'
 
     EXEC sp_executesql @strSQL,
