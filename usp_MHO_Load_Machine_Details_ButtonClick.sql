@@ -16,7 +16,7 @@ GO
 
     ==== NAMES TO CONFIRM (assumed, adjust to your schema) ====
       User master      : USER_MASTER        (USER_LOGINID, USER_DEFAULT_SMAN_DOCNO)
-      Fixed asset      : FIXED_ASSET_MASTER (FAMST_DOCNO, FAMST_DESC, FAMST_SMAN_DOCNO, FAMST_ACTIVE_STATUS)
+      Fixed asset      : FIXED_ASSET_MASTER (FAMST_DOCNO, FAMST_DESC, FAMST_GRP3, FAMST_ACTIVE_STATUS)
       Salesman master  : SALESMAN_MASTER    (SMAN_DOCNO, SMAN_DESC)
     The grid output columns / REPLACE_SOURCE are unchanged from the old procedure.
 */
@@ -68,16 +68,16 @@ BEGIN
     SELECT  @strFyCode,
             @strDocType,
             @strDocNo,
-            ROW_NUMBER() OVER (ORDER BY fa.FAMST_SMAN_DOCNO, fa.FAMST_DOCNO),
+            ROW_NUMBER() OVER (ORDER BY fa.FAMST_GRP3, fa.FAMST_DOCNO),
             GETDATE(),
-            fa.FAMST_SMAN_DOCNO,
+            fa.FAMST_GRP3,
             sm.SMAN_DESC,
             fa.FAMST_DOCNO,
             fa.FAMST_DESC
     FROM    FIXED_ASSET_MASTER fa
-    LEFT OUTER JOIN SALESMAN_MASTER sm ON sm.SMAN_DOCNO = fa.FAMST_SMAN_DOCNO
-    WHERE   fa.FAMST_SMAN_DOCNO IS NOT NULL
-    AND     (@strSman IS NULL OR fa.FAMST_SMAN_DOCNO = @strSman)
+    LEFT OUTER JOIN SALESMAN_MASTER sm ON sm.SMAN_DOCNO = fa.FAMST_GRP3
+    WHERE   fa.FAMST_GRP3 IS NOT NULL
+    AND     (@strSman IS NULL OR fa.FAMST_GRP3 = @strSman)
     AND     ISNULL(fa.FAMST_ACTIVE_STATUS, 0) = 0       -- confirm active-status convention
 
     IF NOT EXISTS (SELECT 1 FROM @tempTable)
