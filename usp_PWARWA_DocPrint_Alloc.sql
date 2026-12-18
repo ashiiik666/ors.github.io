@@ -31,8 +31,8 @@ BEGIN
     IF COL_LENGTH('account_transaction','actrn_docdate') IS NOT NULL
         SET @strDateExpr = 'trn.actrn_docdate'
 
-    IF COL_LENGTH('account_transaction','actrn_refno') IS NOT NULL
-        SET @strRefExpr  = 'COALESCE(NULLIF(trn.actrn_refno,''''), trn.actrn_doctype + ''-'' + CAST(trn.actrn_docno AS NVARCHAR(30)))'
+    IF COL_LENGTH('account_transaction','actrn_ref_no') IS NOT NULL
+        SET @strRefExpr  = 'trn.actrn_doctype + ''-'' + CAST(trn.actrn_docno AS NVARCHAR(30)) + COALESCE('' - '' + NULLIF(trn.actrn_ref_no,''''), '''')'
 
     SET @strSQL = N'
         SELECT CAST(a.rpadet_fycode AS NVARCHAR(6))                 AS rpadet_fycode,
