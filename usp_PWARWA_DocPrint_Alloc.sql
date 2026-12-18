@@ -35,9 +35,9 @@ BEGIN
         SET @strRefExpr  = 'COALESCE(NULLIF(trn.actrn_refno,''''), trn.actrn_doctype + ''-'' + CAST(trn.actrn_docno AS NVARCHAR(30)))'
 
     SET @strSQL = N'
-        SELECT a.rpadet_fycode                                      AS rpadet_fycode,
-               a.rpadet_doctype                                     AS rpadet_doctype,
-               a.rpadet_docno                                       AS rpadet_docno,
+        SELECT CAST(a.rpadet_fycode AS NVARCHAR(6))                 AS rpadet_fycode,
+               CAST(a.rpadet_doctype AS NVARCHAR(6))                AS rpadet_doctype,
+               CAST(a.rpadet_docno AS NVARCHAR(20))                 AS rpadet_docno,
                ' + @strDateExpr + N'                                AS invoicedate,
                ' + @strRefExpr  + N'                                AS reference,
                a.rpadet_fcamount                                    AS allocatedamount,
@@ -49,7 +49,7 @@ BEGIN
                                                        AND trn.actrn_docsrno = a.rpadet_before_docsrno
         WHERE  (@strFyCode  IS NULL OR a.rpadet_fycode  = @strFyCode)
           AND  (@strDocType IS NULL OR a.rpadet_doctype = @strDocType)
-          AND  (@strDocNo   IS NULL OR a.rpadet_docno   = @strDocNo)
+          AND  (@strDocNo   IS NULL OR CAST(a.rpadet_docno AS NVARCHAR(20)) = @strDocNo)
         ORDER BY trn.actrn_docno'
 
     EXEC sp_executesql @strSQL,
