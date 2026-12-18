@@ -15,8 +15,8 @@ GO
     Logic
         1. From Person blank                      -> error
         2. From Person not found in user master   -> error
-        3. User has no salesman tagged            -> error
-        4. Machines = FA_MASTER rows whose FAMST_GRP3 (salesman code) = salesman code of the From Person (USER_MASTER.USER_EMP_DOCNO)
+        3. User has no employee code (USER_EMP_DOCNO)            -> error
+        4. Machines = FA_MASTER rows whose FAMST_GRP3 (employee code) = employee code of the From Person (USER_MASTER.USER_EMP_DOCNO)
         5. No machines                            -> error
         6. Grid (replaced) :  PROCDET_ITEM_DESC   = machine code only
                               PROCDET_REASON      = assigned user code
@@ -24,7 +24,7 @@ GO
 
     ==== NAMES TO CONFIRM (assumed, adjust to your schema) ====
       User master : USER_MASTER (USER_DOCNO, USER_LOGINID, USER_EMP_DOCNO, USER_NAME, USER_EMP_DOCNO)
-                    From Person is matched on USER_DOCNO / USER_LOGINID; salesman code = USER_EMP_DOCNO
+                    From Person is matched on USER_DOCNO / USER_LOGINID; employee code = USER_EMP_DOCNO
       Fixed asset : FA_MASTER    (FAMST_DOCNO, FAMST_GRP3, FAMST_ACTIVE_STATUS)
 */
 ALTER PROCEDURE [dbo].[usp_MHO_Load_Machine_Details_ButtonClick]
@@ -42,7 +42,7 @@ BEGIN
     DECLARE @strFromPerson  NVARCHAR(100),
             @strUserCode    NVARCHAR(100),
             @strUserName    NVARCHAR(MAX),
-            @strSman        NVARCHAR(100),
+            @strEmpCode        NVARCHAR(100),
             @intFound       INT = 0
 
     IF ISNULL(@strHeaderFormParameter, '') = ''
@@ -63,7 +63,7 @@ BEGIN
             @intFound    = 1,
             @strUserCode = u.USER_DOCNO,
             @strUserName = u.USER_NAME,
-            @strSman     = NULLIF(LTRIM(RTRIM(CAST(u.USER_EMP_DOCNO AS NVARCHAR(100)))), N'')
+            @strEmpCode     = NULLIF(LTRIM(RTRIM(CAST(u.USER_EMP_DOCNO AS NVARCHAR(100)))), N'')
     FROM    USER_MASTER u
     WHERE   CAST(u.USER_DOCNO AS NVARCHAR(100)) = @strFromPerson
        OR   u.USER_LOGINID = @strFromPerson
@@ -74,9 +74,9 @@ BEGIN
         RETURN
     END
 
-    IF @strSman IS NULL
+    IF @strEmpCode IS NULL
     BEGIN
-        RAISERROR('No salesman code (employee) is tagged to From Person %s in the user master.', 16, 1, @strFromPerson)
+        RAISERROR('No employee code is tagged to From Person %s in the user master.', 16, 1, @strFromPerson)
         RETURN
     END
 
@@ -103,12 +103,12 @@ BEGIN
             ISNULL(@strUserCode, @strFromPerson),
             @strUserName
     FROM    FA_MASTER fa
-    WHERE   fa.FAMST_GRP3 = @strSman
+    WHERE   fa.FAMST_GRP3 = @strEmpCode
     AND     ISNULL(fa.FAMST_ACTIVE_STATUS, 0) = 0       -- confirm active-status convention
 
     IF NOT EXISTS (SELECT 1 FROM @tempTable)
     BEGIN
-        RAISERROR('No machines found in the fixed asset master for salesman %s (From Person %s).', 16, 1, @strSman, @strFromPerson)
+        RAISERROR('No machines found in the fixed asset master for employee code %s (From Person %s).', 16, 1, @strEmpCode, @strFromPerson)
         RETURN
     END
 
