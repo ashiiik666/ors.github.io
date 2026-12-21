@@ -16,7 +16,7 @@ GO
 	EXEC usp_MHO_APPR_Posting
 		@strFyCode = N'CFY', @strDocType = N'MHO',
 		@strXmlDocDetails = N'<FACTS><PARAMETERS><COLUMN1>MHO</COLUMN1><COLUMN2>1</COLUMN2></PARAMETERS></FACTS>',
-		@strLoginID = N'ashwin.facts', @strUniqueKey = N'TEST1'
+		@strLoginID = N'ashwin.facts', @strUniqueKey = N'5D9EF407-2F4D-4051-8ECC-F188306357BC'
 */
 ALTER PROCEDURE [dbo].[usp_MHO_APPR_Posting]
 		@strFyCode				NVARCHAR(6),
@@ -32,7 +32,8 @@ BEGIN
 			@strLCCurrency		NVARCHAR(20),
 			@intLCRate			INT = 1,
 			@strSourceDocType	NVARCHAR(20),
-			@strMsg				NVARCHAR(500)
+			@strMsg				NVARCHAR(500),
+			@gUniqueKey			UNIQUEIDENTIFIER = NEWID()
 
 	DECLARE @tblDocuments AS TABLE
 	(
@@ -92,6 +93,9 @@ BEGIN
 		)
 
 	EXEC sp_xml_removedocument @idoc
+
+	-- The stock trigger needs a GUID as the history tracking id
+	SET @gUniqueKey = ISNULL(TRY_CONVERT(UNIQUEIDENTIFIER, @strUniqueKey), NEWID())
 
 	SELECT	@strSourceDocType = dm_source_doctype
 	FROM	document_master
@@ -230,7 +234,7 @@ BEGIN
 			b.qty * -1, s.stkmst_unit_docno, b.cost_value / b.qty, b.cost_value * -1,
 			b.cost_value * -1, b.cost_value / b.qty,
 			NULL, b.stock_docno, b.from_loc, @strSourceDocType, NULL,
-			@strUniqueKey, b.batch_docno
+			@gUniqueKey, b.batch_docno
 	FROM	@tblBal b
 	INNER JOIN stock_master s WITH (NOLOCK)
 			ON s.stkmst_docno = b.stock_docno
@@ -250,7 +254,7 @@ BEGIN
 			b.qty, s.stkmst_unit_docno, b.cost_value / b.qty, b.cost_value,
 			b.cost_value, b.cost_value / b.qty,
 			NULL, b.stock_docno, b.to_loc, @strSourceDocType, NULL,
-			@strUniqueKey, b.batch_docno
+			@gUniqueKey, b.batch_docno
 	FROM	@tblBal b
 	INNER JOIN stock_master s WITH (NOLOCK)
 			ON s.stkmst_docno = b.stock_docno
