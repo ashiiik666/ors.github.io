@@ -57,11 +57,15 @@ BEGIN
 		to_emp		NVARCHAR(100)
 	)
 
-	-- Machine lines (used for the fixed asset re-tag)
+	-- Machine lines: each line carries its own assigned user (PROCDET_REASON = user, PROCDET_REMARKS = user name)
 	DECLARE @tblLines AS TABLE
 	(
 		docno			NVARCHAR(20),
-		machine_code	NVARCHAR(100)
+		docsrno			INT,
+		machine_code	NVARCHAR(100),
+		line_user		NVARCHAR(100),
+		line_user2		NVARCHAR(100),
+		line_emp		NVARCHAR(100)
 	)
 
 	-- Stock balance to transfer
@@ -144,14 +148,35 @@ BEGIN
 					ORDER BY CASE WHEN CAST(u.USER_DOCNO AS NVARCHAR(100)) = d.to_user THEN 0
 					              WHEN CAST(u.USER_LOGINID AS NVARCHAR(100)) = d.to_user THEN 1 ELSE 2 END) tu
 
-	INSERT INTO @tblLines (docno, machine_code)
-	SELECT	d.docno, CAST(x.PROCDET_ITEM_CODE AS NVARCHAR(100))
+	INSERT INTO @tblLines (docno, docsrno, machine_code, line_user, line_user2)
+	SELECT	d.docno, x.PROCDET_DOCSRNO, CAST(x.PROCDET_ITEM_CODE AS NVARCHAR(100)),
+			NULLIF(LTRIM(RTRIM(CAST(x.PROCDET_REASON AS NVARCHAR(100)))), ''),
+			NULLIF(LTRIM(RTRIM(CAST(x.PROCDET_REMARKS AS NVARCHAR(100)))), '')
 	FROM	@tblDocs d
 	INNER JOIN process_details x
 			ON	x.PROCDET_FYCODE  = d.fycode
 			AND	x.PROCDET_DOCTYPE = d.doctype
 			AND	x.PROCDET_DOCNO   = d.docno
 	WHERE	ISNULL(CAST(x.PROCDET_ITEM_CODE AS NVARCHAR(100)), '') <> ''
+
+	-- Employee code of each line's assigned user (user code / login id / name; REASON first, then REMARKS)
+	UPDATE	l
+	SET		line_emp = ISNULL(lu1.emp, lu2.emp)
+	FROM	@tblLines l
+	OUTER APPLY (	SELECT TOP 1 NULLIF(CAST(u.USER_EMP_DOCNO AS NVARCHAR(100)), '') AS emp
+					FROM USER_MASTER u
+					WHERE CAST(u.USER_DOCNO AS NVARCHAR(100)) = l.line_user
+					   OR CAST(u.USER_LOGINID AS NVARCHAR(100)) = l.line_user
+					   OR CAST(u.USER_NAME AS NVARCHAR(200)) = l.line_user
+					ORDER BY CASE WHEN CAST(u.USER_DOCNO AS NVARCHAR(100)) = l.line_user THEN 0
+					              WHEN CAST(u.USER_LOGINID AS NVARCHAR(100)) = l.line_user THEN 1 ELSE 2 END) lu1
+	OUTER APPLY (	SELECT TOP 1 NULLIF(CAST(u.USER_EMP_DOCNO AS NVARCHAR(100)), '') AS emp
+					FROM USER_MASTER u
+					WHERE CAST(u.USER_DOCNO AS NVARCHAR(100)) = l.line_user2
+					   OR CAST(u.USER_LOGINID AS NVARCHAR(100)) = l.line_user2
+					   OR CAST(u.USER_NAME AS NVARCHAR(200)) = l.line_user2
+					ORDER BY CASE WHEN CAST(u.USER_DOCNO AS NVARCHAR(100)) = l.line_user2 THEN 0
+					              WHEN CAST(u.USER_LOGINID AS NVARCHAR(100)) = l.line_user2 THEN 1 ELSE 2 END) lu2
 
 	-- Validations
 	IF NOT EXISTS (SELECT 1 FROM @tblDocs)
@@ -253,10 +278,10 @@ BEGIN
 			ON s.stkmst_docno = b.stock_docno
 
 	-------------------------------------------------------------------------------------------
-	-- 2. Fixed asset master: re-tag the document's machines from the FROM person to the TO person
+	-- 2. Fixed asset master: re-tag each machine from the FROM person to its line user (To person if no line user)
 	-------------------------------------------------------------------------------------------
 	UPDATE	f
-	SET		FAMST_GRP3 = d.to_emp
+	SET		FAMST_GRP3 = ISNULL(l.line_emp, d.to_emp)
 	FROM	FA_MASTER f
 	INNER JOIN @tblLines l
 			ON CAST(f.FAMST_DOCNO AS NVARCHAR(100)) = l.machine_code
@@ -264,4 +289,159 @@ BEGIN
 			ON d.docno = l.docno
 	WHERE	CAST(f.FAMST_GRP3 AS NVARCHAR(100)) = d.from_emp
 	  AND	ISNULL(f.FAMST_ACTIVE_STATUS, 0) = 0
+
+	-------------------------------------------------------------------------------------------
+	-- 3. Service call log: one call per machine, assigned to the line user's employee code
+	-------------------------------------------------------------------------------------------
+	DECLARE @tblSclSrc AS TABLE
+	(
+		srno			INT IDENTITY(1,1),
+		scl_doctype		NVARCHAR(10),
+		machine_code	NVARCHAR(100),
+		line_emp		NVARCHAR(100),
+		doc_ref			NVARCHAR(40),
+		c_fycode		NVARCHAR(6),
+		c_doctype		NVARCHAR(6),
+		c_docno		NVARCHAR(20)
+	)
+
+	-- machine -> running agreement (FA_MASTER job code = agreement job); latest agreement wins
+	INSERT INTO @tblSclSrc (scl_doctype, machine_code, line_emp, doc_ref, c_fycode, c_doctype, c_docno)
+	SELECT	CASE WHEN c.SRR_DOCTYPE IN ('CA11') THEN 'SCL11'
+	             WHEN c.SRR_DOCTYPE IN ('CA21') THEN 'SCL21'
+	             WHEN c.SRR_DOCTYPE IN ('CA31') THEN 'SCL31'
+	             WHEN c.SRR_DOCTYPE IN ('CA41') THEN 'SCL41' END,
+			l.machine_code, ISNULL(l.line_emp, d.to_emp), d.doctype + '-' + d.docno,
+			c.SRR_FYCODE, c.SRR_DOCTYPE, c.SRR_DOCNO
+	FROM	@tblLines l
+	INNER JOIN @tblDocs d
+			ON d.docno = l.docno
+	INNER JOIN FA_MASTER fa
+			ON CAST(fa.FAMST_DOCNO AS NVARCHAR(100)) = l.machine_code
+	OUTER APPLY (	SELECT TOP 1 h.SRR_FYCODE, h.SRR_DOCTYPE, h.SRR_DOCNO
+					FROM SPACE_RENTAL_RATE_HEADER h
+					WHERE CAST(h.SRR_JOB_DOCNO AS NVARCHAR(100)) = CAST(fa.FAMST_GRP4 AS NVARCHAR(100))
+					  AND h.SRR_DOCTYPE IN ('CA11','CA21','CA31','CA41')
+					ORDER BY h.SRR_DOCDATE DESC) c
+	WHERE	c.SRR_DOCNO IS NOT NULL
+	  AND	NOT EXISTS (SELECT 1 FROM SERVICE_CALL_LOG s		-- already created for this machine on this document
+						WHERE s.SCL_REF1 = d.doctype + '-' + d.docno
+						  AND s.SCL_REF2 = l.machine_code)
+
+      Insert into  SERVICE_CALL_LOG
+      (
+            SCL_FYCODE, 
+            SCL_DOCTYPE, 
+            SCL_DOCNO, 
+            SCL_AC_DOCNO, 
+            SCL_SUBLEDGER_DOCNO, 
+            SCL_SUBLEDGER_DESC,
+            SCL_CUSTOMER_NAME,
+
+            SCL_DOCDATE, 
+            SCL_DIVN_DOCNO, 
+            SCL_DEPT_DOCNO, 
+            SCL_NARRATION, 
+
+            SCL_REF1, 
+            SCL_REF2, 
+
+            SCL_CREATED_BY, 
+            SCL_CREATED_TS,
+            SCL_CURR_DOCNO, 
+            SCL_CURR_RATE, 
+            SCL_CR_DAYS, 
+
+            SCL_SMAN_DOCNO, 
+
+            SCL_CLIENT_LOCATION, 
+
+            SCL_PREVIOUS_DOCNO, 
+            SCL_PREVIOUS_DOCTYPE, 
+            SCL_PREVIOUS_FYCODE, 
+
+            SCL_BILL_CONTACT_DOCNO, 
+            SCL_BILL_CONTACT_NAME,
+
+            SCL_TELEPHONE, 
+            SCL_FAX, 
+            SCL_MOBILE, 
+            SCL_EMAIL, 
+            SCL_ADDRESS, 
+
+            SCL_PRIORITY_DOCNO,
+            SCL_SERVICE_TYPE,
+            SCL_OTHER_REQ,
+
+            SCL_SGRP1,
+            SCL_ASSIGNED_DOCNO
+      )
+
+      select
+            SRR_FYCODE, 
+            t.scl_doctype,
+            CAST(ISNULL(LASTNO_LASTNO, 0) + ROW_NUMBER() OVER (PARTITION BY t.scl_doctype ORDER BY t.srno) AS NVARCHAR(20)),
+            SRR_AC_DOCNO,
+            SRR_SUBLEDGER_DOCNO, 
+            PARTYMST_DESC,
+            PARTYMST_DESC,
+
+            SRR_DOCDATE, 
+
+            SRR_DIVN_DOCNO, 
+            SRR_DEPT_DOCNO, 
+            t.machine_code, 
+
+            t.doc_ref, 
+            t.machine_code, 
+
+            SRR_CREATED_BY, 
+            SRR_CREATED_TS, 
+            SRR_CURR_DOCNO, 
+            SRR_CURR_RATE, 
+            NULL, 
+
+            SRR_SMAN_DOCNO, 
+
+            NULL, 
+
+            SRR_DOCNO, 
+            SRR_DOCTYPE, 
+            SRR_FYCODE, 
+
+            NULL, 
+            NULL, 
+
+            NULL,   
+
+            NULL,
+            NULL,
+            NULL,
+            NULL,
+
+            'NORMAL',
+            'OTH',
+              0,
+             '117',
+            t.line_emp
+    from  @tblSclSrc t
+    Inner join  SPACE_RENTAL_RATE_HEADER On
+      SRR_FYCODE  = t.c_fycode And
+      SRR_DOCTYPE = t.c_doctype And
+      SRR_DOCNO   = t.c_docno 
+    LEFT JOIN PARTY_MASTER  ON
+       PARTYMST_DOCTYPE = SRR_AC_DOCNO AND
+       PARTYMST_DOCNO   = SRR_SUBLEDGER_DOCNO
+    LEFT JOIN LASTNO_MASTER ON
+       LASTNO_DOCTYPE = t.scl_doctype
+
+	-- Move the document counter of each service call doc type forward
+	UPDATE	LASTNO_MASTER
+	SET		LASTNO_LASTNO = aa.LastNo
+	FROM	(	SELECT	SCL_DOCTYPE, MAX(CAST(SCL_DOCNO AS INT)) AS LastNo
+				FROM	SERVICE_CALL_LOG
+				WHERE	ISNUMERIC(SCL_DOCNO) = 1
+				  AND	SCL_DOCTYPE IN (SELECT DISTINCT scl_doctype FROM @tblSclSrc)
+				GROUP BY SCL_DOCTYPE) aa
+	WHERE	LASTNO_DOCTYPE = aa.SCL_DOCTYPE
 END
