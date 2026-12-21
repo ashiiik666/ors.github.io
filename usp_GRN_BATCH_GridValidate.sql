@@ -75,6 +75,13 @@ BEGIN
 	EXEC sp_xml_removedocument @idoc
 	EXEC sp_xml_removedocument @idoc1
 
+	-- Line item quantity must not be zero
+	IF EXISTS (SELECT 1 FROM @tempTable WHERE ISNULL(SRRDET_QTY,0) = 0)
+	BEGIN
+		RAISERROR ('Line item quantity cannot be zero. Enter the quantity before assigning batch details.',16,1)
+		RETURN
+	END
+
 	SELECT @strProdQty = SRRDET_QTY FROM @tempTable
 	SELECT @strAssigndQty = SUM(ASSIGNEDQTY) FROM @tempTable1
 
