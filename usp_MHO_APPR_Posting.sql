@@ -192,12 +192,40 @@ BEGIN
 		RETURN
 	END
 
+	-- Employee code must be available in the user master for the From person, the To person and every line user
+	IF EXISTS (SELECT 1 FROM @tblDocs WHERE ISNULL(from_emp, '') = '')
+	BEGIN
+		SELECT TOP 1
+				@strMsg = 'Employee code is missing in the user master for From Person ' + from_user + '.'
+		FROM	@tblDocs
+		WHERE	ISNULL(from_emp, '') = ''
+
+		RAISERROR (@strMsg, 16, 1)
+		RETURN
+	END
+
 	IF EXISTS (SELECT 1 FROM @tblDocs WHERE ISNULL(to_emp, '') = '')
 	BEGIN
 		SELECT TOP 1
-				@strMsg = 'No employee code is tagged to To Person ' + to_user + ' in the user master.'
+				@strMsg = 'Employee code is missing in the user master for To Person ' + to_user + '.'
 		FROM	@tblDocs
 		WHERE	ISNULL(to_emp, '') = ''
+
+		RAISERROR (@strMsg, 16, 1)
+		RETURN
+	END
+
+	IF EXISTS (SELECT 1 FROM @tblLines WHERE ISNULL(line_emp, '') = '' AND ISNULL(line_user, ISNULL(line_user2, '')) <> '')
+	BEGIN
+		SET @strMsg = ''
+
+		SELECT	@strMsg = @strMsg + CASE WHEN @strMsg = '' THEN '' ELSE ', ' END
+						+ ISNULL(line_user, line_user2) + ' (machine ' + machine_code + ')'
+		FROM	@tblLines
+		WHERE	ISNULL(line_emp, '') = ''
+		  AND	ISNULL(line_user, ISNULL(line_user2, '')) <> ''
+
+		SET @strMsg = 'Employee code is missing in the user master for line user(s): ' + @strMsg + '.'
 
 		RAISERROR (@strMsg, 16, 1)
 		RETURN
