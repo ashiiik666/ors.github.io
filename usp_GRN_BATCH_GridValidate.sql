@@ -85,27 +85,17 @@ BEGIN
 	END
 
 	SELECT @strProdQty = SRRDET_QTY FROM @tempTable
-	-- only ticked batch rows count
-	SELECT @strAssigndQty = SUM(ASSIGNEDQTY) FROM @tempTable1 WHERE ISNULL(SELECTION,0) <> 0
 
 	DECLARE @nBatchRows	INT
 	SELECT @nBatchRows = COUNT(*) FROM @tempTable1 WHERE ISNULL(SELECTION,0) <> 0
 
 	DECLARE @strProdTxt NVARCHAR(30) = CONVERT(NVARCHAR(30),ISNULL(@strProdQty,0)),
-			@strAssgnTxt NVARCHAR(30) = CONVERT(NVARCHAR(30),ISNULL(@strAssigndQty,0)),
 			@strRowsTxt NVARCHAR(30) = CONVERT(NVARCHAR(30),@nBatchRows)
-
-	-- Batch qty may be less than or equal to the line item qty, never greater
-	IF ISNULL(@strAssigndQty,0) > ISNULL(@strProdQty,0)
-	BEGIN
-		RAISERROR ('Batch qty (%s) cannot be greater than line item qty (%s).',16,1,@strAssgnTxt,@strProdTxt)
-		RETURN
-	END
 
 	-- Number of batch line items may be less than or equal to the line item qty, never greater
 	IF @nBatchRows > ISNULL(@strProdQty,0)
 	BEGIN
-		RAISERROR ('Number of batch line items (%s) cannot be greater than line item qty (%s).',16,1,@strRowsTxt,@strProdTxt)
+		RAISERROR ('Batch details lines (%s) cannot be more than the line item qty (%s).',16,1,@strRowsTxt,@strProdTxt)
 		RETURN
 	END
 END
