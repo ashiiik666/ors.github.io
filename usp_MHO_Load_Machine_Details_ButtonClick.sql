@@ -10,7 +10,7 @@ GO
 
     Header fields (from @strHeaderFormParameter)
         PROC_EMP_DOCNO       From Person (user code)  -> required
-        PROC_OPERATOR_DOCNO  To Person   (user code)  -> not used for loading
+        PROC_TROLLEY_DOCNO   To Person   (user code)  -> not used for loading
 
     Logic
         1. From Person blank                      -> error
