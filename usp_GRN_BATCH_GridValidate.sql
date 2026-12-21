@@ -98,4 +98,8 @@ BEGIN
 		RAISERROR ('Batch details lines (%s) cannot be more than the line item qty (%s).',16,1,@strRowsTxt,@strProdTxt)
 		RETURN
 	END
+	-- Keep the line item qty as originally entered (batch rows must not overwrite it)
+	SELECT	SRRDET_DOCSRNO,
+			ISNULL(NULLIF(@dblQty,0), SRRDET_QTY) AS SRRDET_QTY
+	FROM	@tempTable
 END
