@@ -183,22 +183,17 @@ BEGIN
 		RETURN
 	END
 
-	-- A document that already has stock rows is not posted again
-	IF EXISTS (SELECT 1 FROM @tblDocs d
-			   INNER JOIN stock_transaction x WITH (NOLOCK)
-					   ON x.sttrn_fycode = d.fycode AND x.sttrn_doctype = d.doctype AND x.sttrn_docno = d.docno)
-	BEGIN
-		SELECT TOP 1 @strMsg = 'Stock for document ' + d.doctype + '-' + d.docno + ' is already posted.'
-		FROM @tblDocs d
-		INNER JOIN stock_transaction x WITH (NOLOCK)
-				ON x.sttrn_fycode = d.fycode AND x.sttrn_doctype = d.doctype AND x.sttrn_docno = d.docno
-		RAISERROR (@strMsg, 16, 1)
-		RETURN
-	END
+	-- Re-posting: remove this document's earlier stock rows (only this document), then post afresh
+	DELETE	st
+	FROM	stock_transaction st
+	INNER JOIN @tblDocs d
+			ON	st.sttrn_fycode  = d.fycode
+			AND	st.sttrn_doctype = d.doctype
+			AND	st.sttrn_docno   = d.docno
 
 	-------------------------------------------------------------------------------------------
 	-- 1. Stock balance of the FROM location as on the document date (item + batch wise)
-	--    The document's own rows are excluded and a document already posted is skipped.
+	--    The document's own earlier rows were deleted above, so they never count.
 	-------------------------------------------------------------------------------------------
 	INSERT INTO @tblBal (fycode, doctype, docno, docdate, stock_docno, stock_doctype, batch_docno, qty, cost_value, from_loc, to_loc)
 	SELECT	d.fycode, d.doctype, d.docno, d.docdate,
@@ -213,8 +208,6 @@ BEGIN
 			ON	st.sttrn_location_docno = d.from_loc
 			AND	st.sttrn_docdate < DATEADD(DAY, 1, CAST(d.docdate AS DATE))
 			AND	NOT (st.sttrn_fycode = d.fycode AND st.sttrn_doctype = d.doctype AND st.sttrn_docno = d.docno)
-	WHERE	NOT EXISTS (SELECT 1 FROM stock_transaction x WITH (NOLOCK)
-						WHERE x.sttrn_fycode = d.fycode AND x.sttrn_doctype = d.doctype AND x.sttrn_docno = d.docno)
 	GROUP BY d.fycode, d.doctype, d.docno, d.docdate, d.from_loc, d.to_loc,
 			st.sttrn_stock_docno, st.STTRN_BATCH_DOCNO
 	HAVING	SUM(st.sttrn_qty) > 0
