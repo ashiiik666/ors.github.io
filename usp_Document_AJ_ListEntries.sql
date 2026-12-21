@@ -69,7 +69,7 @@ BEGIN
     BEGIN
         -- Nothing saved yet: one row per unit of each machine line item (qty 10 -> 10 rows),
         -- carrying the line's item code. The location column is left blank for free-text entry.
-        DECLARE @strItemCol sysname, @strCols nvarchar(max);
+        DECLARE @strItemCol sysname, @strDescCol sysname, @strCols nvarchar(max);
 
         SELECT TOP 1 @strItemCol = c.name
         FROM sys.columns c
@@ -79,6 +79,14 @@ BEGIN
                OR c.name LIKE @strPrefix + '%STOCK%DOCNO%'
                OR c.name LIKE @strPrefix + '%MACHINE%')
         ORDER BY c.column_id;
+
+        -- Description column: first column with DESC in its name (item/line item description)
+        SELECT TOP 1 @strDescCol = c.name
+        FROM sys.columns c
+        WHERE c.object_id = OBJECT_ID(@strTableName)
+          AND c.name LIKE @strPrefix + '%DESC%'
+          AND c.name <> ISNULL(@strItemCol, '')
+        ORDER BY CASE WHEN c.name LIKE @strPrefix + '%ITEM%DESC%' THEN 0 ELSE 1 END, c.column_id;
 
         -- Every column of the table is returned, in table order and with its own data type
         SET @strCols = STUFF((
@@ -90,6 +98,7 @@ BEGIN
                         WHEN c.name = @strPrefix + 'AJ_DOCNO'  THEN N'@aj'
                         WHEN c.name = @strPrefix + 'DOCSRNO'   THEN N'x.RowSr'
                         WHEN c.name = @strItemCol              THEN N'x.ItemCode'
+                        WHEN c.name = @strDescCol              THEN N'x.ItemDesc'
                         ELSE N'CAST(NULL AS ' +
                              CASE
                                 WHEN t.name IN ('char','varchar','binary','varbinary')
@@ -110,6 +119,7 @@ BEGIN
         SET @strSQL = N'SELECT ' + @strCols + N'
         FROM (
             SELECT  d.SRRDET_STOCK_DOCNO AS ItemCode,
+                    d.SRRDET_STOCK_DESC  AS ItemDesc,
                     ROW_NUMBER() OVER (ORDER BY d.SRRDET_DOCSRNO, n.n) AS RowSr
             FROM    SPACE_RENTAL_RATE_DETAILS d
             INNER JOIN (SELECT TOP (5000) ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS n
