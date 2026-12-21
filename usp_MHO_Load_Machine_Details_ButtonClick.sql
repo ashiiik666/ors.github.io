@@ -67,6 +67,9 @@ BEGIN
     FROM    USER_MASTER u
     WHERE   CAST(u.USER_DOCNO AS NVARCHAR(100)) = @strFromPerson
        OR   u.USER_LOGINID = @strFromPerson
+       OR   CAST(u.USER_NAME AS NVARCHAR(200)) = @strFromPerson
+    ORDER BY CASE WHEN CAST(u.USER_DOCNO AS NVARCHAR(100)) = @strFromPerson THEN 0
+                  WHEN u.USER_LOGINID = @strFromPerson THEN 1 ELSE 2 END
 
     IF @intFound = 0
     BEGIN
