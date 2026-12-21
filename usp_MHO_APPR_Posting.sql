@@ -135,8 +135,14 @@ BEGIN
 			CAST(p.PROC_EMP_DOCNO AS NVARCHAR(100)),
 			CAST(p.PROC_TROLLEY_DOCNO AS NVARCHAR(100))
 	FROM	@tblDocuments t
-	INNER JOIN process_header p ON p.PROC_FYCODE = t.fycode AND p.PROC_DOCTYPE = t.doctype AND p.PROC_DOCNO = t.docno
-	LEFT OUTER JOIN cosmo_header c ON c.CSM_FYCODE = p.PROC_FYCODE AND c.CSM_DOCTYPE = p.PROC_DOCTYPE AND c.CSM_DOCNO = p.PROC_DOCNO
+	INNER JOIN process_header p ON
+				p.PROC_FYCODE = t.fycode AND
+				p.PROC_DOCTYPE = t.doctype AND
+				p.PROC_DOCNO = t.docno
+	LEFT OUTER JOIN cosmo_header c ON
+				c.CSM_FYCODE = p.PROC_FYCODE AND
+				c.CSM_DOCTYPE = p.PROC_DOCTYPE AND
+				c.CSM_DOCNO = p.PROC_DOCNO
 
 	-- Default location and employee code of both persons
 	UPDATE	d
@@ -180,7 +186,10 @@ BEGIN
 			NULLIF(LTRIM(RTRIM(CAST(x.PROCDET_REASON AS NVARCHAR(100)))), ''),
 			NULLIF(LTRIM(RTRIM(CAST(x.PROCDET_REMARKS AS NVARCHAR(100)))), '')
 	FROM	@tblDocs d
-	INNER JOIN process_details x ON x.PROCDET_FYCODE = d.fycode AND x.PROCDET_DOCTYPE = d.doctype AND x.PROCDET_DOCNO = d.docno
+	INNER JOIN process_details x ON
+				x.PROCDET_FYCODE = d.fycode AND
+				x.PROCDET_DOCTYPE = d.doctype AND
+				x.PROCDET_DOCNO = d.docno
 	WHERE	ISNULL(CAST(x.PROCDET_ITEM_CODE AS NVARCHAR(100)), '') <> ''
 
 	-- Employee code of each line's assigned user (user code / login id / name; REASON first, then REMARKS)
@@ -247,7 +256,10 @@ BEGIN
 	-- Re-posting: remove this document's earlier stock rows (only this document), then post afresh
 	DELETE	st
 	FROM	stock_transaction st
-	INNER JOIN @tblDocs d ON st.sttrn_fycode = d.fycode AND st.sttrn_doctype = d.doctype AND st.sttrn_docno = d.docno
+	INNER JOIN @tblDocs d ON
+				st.sttrn_fycode = d.fycode AND
+				st.sttrn_doctype = d.doctype AND
+				st.sttrn_docno = d.docno
 
 	-------------------------------------------------------------------------------------------
 	-- 1. Stock balance of the FROM location as on the document date (item + batch wise)
@@ -279,7 +291,9 @@ BEGIN
 			d.from_loc,
 			d.to_loc
 	FROM	@tblDocs d
-	INNER JOIN stock_transaction st WITH (NOLOCK) ON st.sttrn_location_docno = d.from_loc AND st.sttrn_docdate < DATEADD(DAY, 1, CAST(d.docdate AS DATE))
+	INNER JOIN stock_transaction st WITH (NOLOCK) ON
+				st.sttrn_location_docno = d.from_loc AND
+				st.sttrn_docdate < DATEADD(DAY, 1, CAST(d.docdate AS DATE))
 	GROUP BY	d.fycode,
 				d.doctype,
 				d.docno,
@@ -343,7 +357,8 @@ BEGIN
 			@gUniqueKey,
 			b.batch_docno
 	FROM	@tblBal b
-	INNER JOIN stock_master s WITH (NOLOCK) ON s.stkmst_docno = b.stock_docno
+	INNER JOIN stock_master s WITH (NOLOCK) ON
+				s.stkmst_docno = b.stock_docno
 
 	-- Plus at the TO location
 	INSERT INTO stock_transaction
@@ -398,7 +413,8 @@ BEGIN
 			@gUniqueKey,
 			b.batch_docno
 	FROM	@tblBal b
-	INNER JOIN stock_master s WITH (NOLOCK) ON s.stkmst_docno = b.stock_docno
+	INNER JOIN stock_master s WITH (NOLOCK) ON
+				s.stkmst_docno = b.stock_docno
 
 	-------------------------------------------------------------------------------------------
 	-- 2. Fixed asset master: re-tag each machine from the FROM person to its line user (To person if no line user)
@@ -406,8 +422,10 @@ BEGIN
 	UPDATE	f
 	SET		FAMST_GRP3 = ISNULL(l.line_emp, d.to_emp)
 	FROM	FA_MASTER f
-	INNER JOIN @tblLines l ON CAST(f.FAMST_DOCNO AS NVARCHAR(100)) = l.machine_code
-	INNER JOIN @tblDocs d ON d.docno = l.docno
+	INNER JOIN @tblLines l ON
+				CAST(f.FAMST_DOCNO AS NVARCHAR(100)) = l.machine_code
+	INNER JOIN @tblDocs d ON
+				d.docno = l.docno
 	WHERE	CAST(f.FAMST_GRP3 AS NVARCHAR(100)) = d.from_emp
 	  AND	ISNULL(f.FAMST_ACTIVE_STATUS, 0) = 0
 
@@ -456,8 +474,10 @@ BEGIN
 			c.SRR_DOCTYPE,
 			c.SRR_DOCNO
 	FROM	@tblLines l
-	INNER JOIN @tblDocs d ON d.docno = l.docno
-	LEFT OUTER JOIN FA_MASTER fa ON CAST(fa.FAMST_DOCNO AS NVARCHAR(100)) = l.machine_code
+	INNER JOIN @tblDocs d ON
+				d.docno = l.docno
+	LEFT OUTER JOIN FA_MASTER fa ON
+				CAST(fa.FAMST_DOCNO AS NVARCHAR(100)) = l.machine_code
 	OUTER APPLY (	SELECT TOP 1
 							h.SRR_FYCODE,
 							h.SRR_DOCTYPE,
@@ -568,9 +588,15 @@ BEGIN
              '117',
             t.line_emp
     from  @tblSclSrc t
-    LEFT JOIN SPACE_RENTAL_RATE_HEADER ON SRR_FYCODE = t.c_fycode AND SRR_DOCTYPE = t.c_doctype AND SRR_DOCNO = t.c_docno
-    LEFT JOIN PARTY_MASTER ON PARTYMST_DOCTYPE = SRR_AC_DOCNO AND PARTYMST_DOCNO = SRR_SUBLEDGER_DOCNO
-    LEFT JOIN LASTNO_MASTER ON LASTNO_DOCTYPE = t.scl_doctype
+    LEFT JOIN SPACE_RENTAL_RATE_HEADER ON
+    			SRR_FYCODE = t.c_fycode AND
+    			SRR_DOCTYPE = t.c_doctype AND
+    			SRR_DOCNO = t.c_docno
+    LEFT JOIN PARTY_MASTER ON
+    			PARTYMST_DOCTYPE = SRR_AC_DOCNO AND
+    			PARTYMST_DOCNO = SRR_SUBLEDGER_DOCNO
+    LEFT JOIN LASTNO_MASTER ON
+    			LASTNO_DOCTYPE = t.scl_doctype
 
 	-- Move the document counter of each service call doc type forward
 	UPDATE	LASTNO_MASTER
