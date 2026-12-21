@@ -179,6 +179,19 @@ BEGIN
 		RETURN
 	END
 
+	-- A document that already has stock rows is not posted again
+	IF EXISTS (SELECT 1 FROM @tblDocs d
+			   INNER JOIN stock_transaction x WITH (NOLOCK)
+					   ON x.sttrn_fycode = d.fycode AND x.sttrn_doctype = d.doctype AND x.sttrn_docno = d.docno)
+	BEGIN
+		SELECT TOP 1 @strMsg = 'Stock for document ' + d.doctype + '-' + d.docno + ' is already posted.'
+		FROM @tblDocs d
+		INNER JOIN stock_transaction x WITH (NOLOCK)
+				ON x.sttrn_fycode = d.fycode AND x.sttrn_doctype = d.doctype AND x.sttrn_docno = d.docno
+		RAISERROR (@strMsg, 16, 1)
+		RETURN
+	END
+
 	-------------------------------------------------------------------------------------------
 	-- 1. Stock balance of the FROM location as on the document date (item + batch wise)
 	--    The document's own rows are excluded and a document already posted is skipped.
