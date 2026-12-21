@@ -49,93 +49,55 @@ BEGIN
     WHERE o.name = @strTableName AND c.name LIKE '%FYCODE'
     ORDER BY c.column_id ASC;
 
-    DECLARE @nSaved int = 0;
-
     IF @strTableName = 'AJ_CONTRACT_AGREEMENT_LOCATION'
     BEGIN
-        -- Already saved rows for this annexure?
-        SET @strSQL = N'SELECT @cnt = COUNT(*) FROM ' + QUOTENAME(@strTableName) + N'
-            WHERE ' + QUOTENAME(@strPrefix + 'FYCODE')   + N' = @fy  AND '
-                    + QUOTENAME(@strPrefix + 'DOCTYPE')  + N' = @dt  AND '
-                    + QUOTENAME(@strPrefix + 'DOCNO')    + N' = @dn  AND '
-                    + QUOTENAME(@strPrefix + 'AJ_DOCNO') + N' = @aj';
-
-        EXEC sp_executesql @strSQL,
-             N'@fy nvarchar(6), @dt nvarchar(6), @dn nvarchar(20), @aj nvarchar(20), @cnt int OUTPUT',
-             @fy = @strFyCode, @dt = @strDocType, @dn = @strDocNo, @aj = @strAJDocNo, @cnt = @nSaved OUTPUT;
-    END
-
-    IF @strTableName = 'AJ_CONTRACT_AGREEMENT_LOCATION' AND @nSaved = 0
-    BEGIN
-        -- Nothing saved yet: one row per unit of each machine line item (qty 10 -> 10 rows),
-        -- carrying the line's item code. The location column is left blank for free-text entry.
-        DECLARE @strItemCol sysname, @strDescCol sysname, @strCols nvarchar(max);
-
-        SELECT TOP 1 @strItemCol = c.name
-        FROM sys.columns c
-        WHERE c.object_id = OBJECT_ID(@strTableName)
-          AND (   c.name LIKE @strPrefix + '%ITEM%CODE%'
-               OR c.name LIKE @strPrefix + '%ITEM%DOCNO%'
-               OR c.name LIKE @strPrefix + '%STOCK%DOCNO%'
-               OR c.name LIKE @strPrefix + '%MACHINE%')
-        ORDER BY c.column_id;
-
-        -- Description column: first column with DESC in its name (item/line item description)
-        SELECT TOP 1 @strDescCol = c.name
-        FROM sys.columns c
-        WHERE c.object_id = OBJECT_ID(@strTableName)
-          AND c.name LIKE @strPrefix + '%DESC%'
-          AND c.name <> ISNULL(@strItemCol, '')
-        ORDER BY CASE WHEN c.name LIKE @strPrefix + '%ITEM%DESC%' THEN 0 ELSE 1 END, c.column_id;
-
-        -- Every column of the table is returned, in table order and with its own data type
-        SET @strCols = STUFF((
-            SELECT  N', ' +
-                    CASE
-                        WHEN c.name = @strPrefix + 'FYCODE'    THEN N'@fy'
-                        WHEN c.name = @strPrefix + 'DOCTYPE'   THEN N'@dt'
-                        WHEN c.name = @strPrefix + 'DOCNO'     THEN N'@dn'
-                        WHEN c.name = @strPrefix + 'AJ_DOCNO'  THEN N'@aj'
-                        WHEN c.name = @strPrefix + 'DOCSRNO'   THEN N'x.RowSr'
-                        WHEN c.name = @strItemCol              THEN N'x.ItemCode'
-                        WHEN c.name = @strDescCol              THEN N'x.ItemDesc'
-                        ELSE N'CAST(NULL AS ' +
-                             CASE
-                                WHEN t.name IN ('char','varchar','binary','varbinary')
-                                     THEN t.name + '(' + CASE WHEN c.max_length = -1 THEN 'max' ELSE CAST(c.max_length AS varchar(10)) END + ')'
-                                WHEN t.name IN ('nchar','nvarchar')
-                                     THEN t.name + '(' + CASE WHEN c.max_length = -1 THEN 'max' ELSE CAST(c.max_length / 2 AS varchar(10)) END + ')'
-                                WHEN t.name IN ('decimal','numeric')
-                                     THEN t.name + '(' + CAST(c.precision AS varchar(5)) + ',' + CAST(c.scale AS varchar(5)) + ')'
-                                ELSE t.name
-                             END + N')'
-                    END + N' AS ' + QUOTENAME(c.name)
-            FROM sys.columns c
-            JOIN sys.types t ON t.user_type_id = c.user_type_id
-            WHERE c.object_id = OBJECT_ID(@strTableName)
-            ORDER BY c.column_id
-            FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '');
-
-        SET @strSQL = N'SELECT ' + @strCols + N'
-        FROM (
-            SELECT  d.SRRDET_STOCK_DOCNO AS ItemCode,
-                    d.SRRDET_STOCK_DESC  AS ItemDesc,
-                    ROW_NUMBER() OVER (ORDER BY d.SRRDET_DOCSRNO, n.n) AS RowSr
-            FROM    SPACE_RENTAL_RATE_DETAILS d
-            INNER JOIN (SELECT TOP (5000) ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS n
-                        FROM sys.all_objects a CROSS JOIN sys.all_objects b) n
-                    ON n.n <= CAST(ISNULL(d.SRRDET_QTY, 0) AS int)
-            WHERE   d.SRRDET_FYCODE  = @fy
-              AND   d.SRRDET_DOCTYPE = @dt
-              AND   d.SRRDET_DOCNO   = @dn
-              AND   d.SRRDET_STOCK_DOCTYPE = ''MM''          -- machine lines only
-              AND   ISNULL(d.SRRDET_STOCK_DOCNO, '''') <> ''''
-        ) x
-        ORDER BY x.RowSr';
-
-        EXEC sp_executesql @strSQL,
-             N'@fy nvarchar(6), @dt nvarchar(6), @dn nvarchar(20), @aj nvarchar(20)',
-             @fy = @strFyCode, @dt = @strDocType, @dn = @strDocNo, @aj = @strAJDocNo;
+        IF EXISTS (SELECT 1 FROM dbo.AJ_CONTRACT_AGREEMENT_LOCATION
+                   WHERE AJCA_FYCODE   = @strFyCode
+                     AND AJCA_DOCTYPE  = @strDocType
+                     AND AJCA_DOCNO    = @strDocNo
+                     AND AJCA_AJ_DOCNO = @strAJDocNo
+                     AND ISNULL(AJCA_MACHINE_CODE, '') <> '')
+        BEGIN
+            -- Already saved with machine details: return what the user saved
+            SELECT *
+            FROM   dbo.AJ_CONTRACT_AGREEMENT_LOCATION
+            WHERE  AJCA_FYCODE   = @strFyCode
+              AND  AJCA_DOCTYPE  = @strDocType
+              AND  AJCA_DOCNO    = @strDocNo
+              AND  AJCA_AJ_DOCNO = @strAJDocNo
+            ORDER BY AJCA_DOCSRNO;
+        END
+        ELSE
+        BEGIN
+            -- One row per unit of each machine line item (qty 10 -> 10 rows) with its code and name.
+            -- AJCA_LOCATION_NAME stays blank for free-text entry.
+            SELECT  @strFyCode                     AS AJCA_FYCODE,
+                    @strDocType                    AS AJCA_DOCTYPE,
+                    @strDocNo                      AS AJCA_DOCNO,
+                    @strAJDocNo                    AS AJCA_AJ_DOCNO,
+                    x.RowSr                        AS AJCA_DOCSRNO,
+                    GETDATE()                      AS AJCA_DOCDATE,
+                    CAST(NULL AS nvarchar(20))     AS AJCA_CREATED_BY,
+                    CAST(NULL AS datetime)         AS AJCA_CREATED_TS,
+                    CAST(NULL AS nvarchar(200))    AS AJCA_LOCATION_NAME,
+                    x.ItemCode                     AS AJCA_MACHINE_CODE,
+                    x.ItemDesc                     AS AJCA_MACHINE_NAME
+            FROM (
+                SELECT  d.SRRDET_STOCK_DOCNO AS ItemCode,
+                        d.SRRDET_STOCK_DESC  AS ItemDesc,
+                        ROW_NUMBER() OVER (ORDER BY d.SRRDET_DOCSRNO, n.n) AS RowSr
+                FROM    SPACE_RENTAL_RATE_DETAILS d
+                INNER JOIN (SELECT TOP (5000) ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS n
+                            FROM sys.all_objects a CROSS JOIN sys.all_objects b) n
+                        ON n.n <= CAST(ISNULL(d.SRRDET_QTY, 0) AS int)
+                WHERE   d.SRRDET_FYCODE  = @strFyCode
+                  AND   d.SRRDET_DOCTYPE = @strDocType
+                  AND   d.SRRDET_DOCNO   = @strDocNo
+                  AND   d.SRRDET_STOCK_DOCTYPE = 'MM'          -- machine lines only
+                  AND   ISNULL(d.SRRDET_STOCK_DOCNO, '') <> ''
+            ) x
+            ORDER BY x.RowSr;
+        END
     END
     ELSE
     BEGIN
