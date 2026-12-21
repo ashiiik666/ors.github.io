@@ -417,6 +417,8 @@ BEGIN
 	DECLARE @tblSclSrc AS TABLE
 	(
 		srno			INT IDENTITY(1,1),
+		fycode			NVARCHAR(6),
+		docdate			DATETIME,
 		scl_doctype		NVARCHAR(10),
 		machine_code	NVARCHAR(100),
 		line_emp		NVARCHAR(100),
@@ -426,9 +428,12 @@ BEGIN
 		c_docno			NVARCHAR(20)
 	)
 
+	-- one row per machine line (5 lines = 5 calls); agreement details are added when the machine has a running agreement
 	-- machine -> running agreement (FA_MASTER job code = agreement job); latest agreement wins
 	INSERT INTO @tblSclSrc
 	(
+		fycode,
+		docdate,
 		scl_doctype,
 		machine_code,
 		line_emp,
@@ -437,10 +442,13 @@ BEGIN
 		c_doctype,
 		c_docno
 	)
-	SELECT	CASE	WHEN c.SRR_DOCTYPE IN ('CA11') THEN 'SCL11'
+	SELECT	d.fycode,
+			d.docdate,
+			CASE	WHEN c.SRR_DOCTYPE IN ('CA11') THEN 'SCL11'
 					WHEN c.SRR_DOCTYPE IN ('CA21') THEN 'SCL21'
 					WHEN c.SRR_DOCTYPE IN ('CA31') THEN 'SCL31'
-					WHEN c.SRR_DOCTYPE IN ('CA41') THEN 'SCL41' END,
+					WHEN c.SRR_DOCTYPE IN ('CA41') THEN 'SCL41'
+					ELSE 'SCL21' END,
 			l.machine_code,
 			ISNULL(l.line_emp, d.to_emp),
 			d.doctype + '-' + d.docno,
@@ -449,7 +457,7 @@ BEGIN
 			c.SRR_DOCNO
 	FROM	@tblLines l
 	INNER JOIN @tblDocs d ON d.docno = l.docno
-	INNER JOIN FA_MASTER fa ON CAST(fa.FAMST_DOCNO AS NVARCHAR(100)) = l.machine_code
+	LEFT OUTER JOIN FA_MASTER fa ON CAST(fa.FAMST_DOCNO AS NVARCHAR(100)) = l.machine_code
 	OUTER APPLY (	SELECT TOP 1
 							h.SRR_FYCODE,
 							h.SRR_DOCTYPE,
@@ -458,8 +466,7 @@ BEGIN
 					WHERE	CAST(h.SRR_JOB_DOCNO AS NVARCHAR(100)) = CAST(fa.FAMST_GRP4 AS NVARCHAR(100))
 					  AND	h.SRR_DOCTYPE IN ('CA11','CA21','CA31','CA41')
 					ORDER BY h.SRR_DOCDATE DESC) c
-	WHERE	c.SRR_DOCNO IS NOT NULL
-	  AND	NOT EXISTS (	SELECT	1
+	WHERE	NOT EXISTS (	SELECT	1
 							FROM	SERVICE_CALL_LOG s
 							WHERE	s.SCL_REF1 = d.doctype + '-' + d.docno
 							  AND	s.SCL_REF2 = l.machine_code)
@@ -514,7 +521,7 @@ BEGIN
       )
 
       select
-            SRR_FYCODE,
+            ISNULL(SRR_FYCODE, t.fycode),
             t.scl_doctype,
             CAST(ISNULL(LASTNO_LASTNO, 0) + ROW_NUMBER() OVER (PARTITION BY t.scl_doctype ORDER BY t.srno) AS NVARCHAR(20)),
             SRR_AC_DOCNO,
@@ -522,7 +529,7 @@ BEGIN
             PARTYMST_DESC,
             PARTYMST_DESC,
 
-            SRR_DOCDATE,
+            ISNULL(SRR_DOCDATE, t.docdate),
 
             SRR_DIVN_DOCNO,
             SRR_DEPT_DOCNO,
@@ -531,10 +538,10 @@ BEGIN
             t.doc_ref,
             t.machine_code,
 
-            SRR_CREATED_BY,
-            SRR_CREATED_TS,
-            SRR_CURR_DOCNO,
-            SRR_CURR_RATE,
+            ISNULL(SRR_CREATED_BY, @strLoginID),
+            ISNULL(SRR_CREATED_TS, GETDATE()),
+            ISNULL(SRR_CURR_DOCNO, @strLCCurrency),
+            ISNULL(SRR_CURR_RATE, @intLCRate),
             NULL,
 
             SRR_SMAN_DOCNO,
@@ -561,7 +568,7 @@ BEGIN
              '117',
             t.line_emp
     from  @tblSclSrc t
-    Inner join  SPACE_RENTAL_RATE_HEADER On SRR_FYCODE = t.c_fycode And SRR_DOCTYPE = t.c_doctype And SRR_DOCNO = t.c_docno
+    LEFT JOIN SPACE_RENTAL_RATE_HEADER ON SRR_FYCODE = t.c_fycode AND SRR_DOCTYPE = t.c_doctype AND SRR_DOCNO = t.c_docno
     LEFT JOIN PARTY_MASTER ON PARTYMST_DOCTYPE = SRR_AC_DOCNO AND PARTYMST_DOCNO = SRR_SUBLEDGER_DOCNO
     LEFT JOIN LASTNO_MASTER ON LASTNO_DOCTYPE = t.scl_doctype
 
