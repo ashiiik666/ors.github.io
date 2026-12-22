@@ -47,7 +47,7 @@
 /// MTcsICdzZXZlbnRlZW4nLCAoKFtOV19HVV0gJSAxMDApICUgMTApID0gMTgsICdlaWdodGVlbicsICduaW5ldGVlbicpLCAnJykpKQGfAklpZihbc2FsX2N1cnJfZG9jbm9dID0gJ0FFRCcsIFtOV19Xb3Jkc10gKyAnIERpcmhhbXMnICsgSWlmKFtOV19GcmFjXSA+IDAsICcgYW5kICcgKyBbTldfV0ZdICsgJyBGaWxzJywgJycpICsgJyBvbmx5JywgW3NhbF9jdXJyX2RvY25vXSArICcgJyArIFtOV19Xb3Jkc10gKyBJaWYoW05XX0ZyYWNdID4gMCwgJyBhbmQgJyArIFBhZExlZnQoVG9TdHIoW05XX0ZyYWNdKSwgW05XX0RlY10sICcwJykgKyAnIC8gJyArIFRvU3RyKFRvTG9uZyhQb3dlcigxMCwgW05XX0RlY10pKSksICcnKSArICcgb25seScpAYsGJzxiPicg
 /// KyBJaWYoSXNOdWxsT3JFbXB0eShUcmltKFtpbnZ0b19uYW1lXSkpLCBbYWNtc3RfaGVhZGluZ10sIFRyaW0oW2ludnRvX25hbWVdKSkgKyAnPC9iPicgKyBJaWYoSXNOdWxsT3JFbXB0eShUcmltKFtpbnZ0b19zdHJlZXRdKSksICcnLCAnPGJyPicgKyBUcmltKFtpbnZ0b19zdHJlZXRdKSkgKyBJaWYoSXNOdWxsT3JFbXB0eShUcmltKFtpbnZ0b19jaXR5X2xpbmVdKSksICcnLCAnPGJyPicgKyBUcmltKFtpbnZ0b19jaXR5X2xpbmVdKSkgKyBJaWYoSXNOdWxsT3JFbXB0eShUcmltKFtpbnZ0b190ZWwxXSkpLCAnJywgJzxicj48Yj5UZWwuPC9iPjogJyArIFRyaW0oW2ludnRvX3RlbDFdKSkgKyBJaWYoSXNOdWxsT3JFbXB0eShUcmltKFtpbnZ0b190ZWwyXSkp
 /// LCAnJywgJzxicj48Yj5UZWwuPC9iPjogJyArIFRyaW0oW2ludnRvX3RlbDJdKSkgKyBJaWYoSXNOdWxsT3JFbXB0eShUcmltKFtpbnZ0b19mYXhdKSksICcnLCAnPGJyPjxiPkZheDwvYj46ICcgKyBUcmltKFtpbnZ0b19mYXhdKSkgKyBJaWYoSXNOdWxsT3JFbXB0eShUcmltKFtpbnZ0b19tb2JpbGVdKSksICcnLCAnPGJyPjxiPk1vYmlsZTwvYj46ICcgKyBUcmltKFtpbnZ0b19tb2JpbGVdKSkgKyBJaWYoSXNOdWxsT3JFbXB0eShUcmltKFtpbnZ0b19lbWFpbF0pKSwgJycsICc8YnI+PGI+RW1haWw8L2I+OiAnICsgVHJpbShbaW52dG9fZW1haWxdKSkgKyBJaWYoSXNOdWxsT3JFbXB0eShUcmltKFtpbnZ0b190cm5dKSksICcnLCAnPGJyPjxiPlRSTjwvYj46
-/// ICcgKyBUcmltKFtpbnZ0b190cm5dKSkBiEhQRVJoZEdGVFpYUWdUbUZ0WlQwaWMzRnNSR0YwWVZOdmRYSmpaVEVpUGp4V2FXVjNJRTVoYldVOUluVnpjRjlUU1Y5RWIyTlFjbWx1ZENJK1BFWnBaV3hrSUU1aGJXVTlJbk5oYkY5bWVXTnZaR1VpSUZSNWNHVTlJbE4wY21sdVp5SWdMejQ4Um1sbGJHUWdUbUZ0WlQwaWMyRnNYMlJ2WTNSNWNHVWlJRlI1Y0dVOUlsTjBjbWx1WnlJZ0x6NDhSbWxsYkdRZ1RtRnRaVDBpYzJGc1gyUnZZMjV2SWlCVWVYQmxQU0pUZEhKcGJtY2lJQzgrUEVacFpXeGtJRTVoYldVOUluTmhiRjlrYjJOa1lYUmxJaUJVZVhCbFBTSkVZWFJsVkdsdFpTSWdMejQ4Um1sbGJHUWdUbUZ0WlQwaWMyRnNaR1YwWDJSdlkzTnlibThpSUZSNWNHVTlJ
+/// ICcgKyBUcmltKFtpbnZ0b190cm5dKSkB1EpQRVJoZEdGVFpYUWdUbUZ0WlQwaWMzRnNSR0YwWVZOdmRYSmpaVEVpUGp4V2FXVjNJRTVoYldVOUluVnpjRjlUU1Y5RWIyTlFjbWx1ZENJK1BFWnBaV3hrSUU1aGJXVTlJbk5oYkY5bWVXTnZaR1VpSUZSNWNHVTlJbE4wY21sdVp5SWdMejQ4Um1sbGJHUWdUbUZ0WlQwaWMyRnNYMlJ2WTNSNWNHVWlJRlI1Y0dVOUlsTjBjbWx1WnlJZ0x6NDhSbWxsYkdRZ1RtRnRaVDBpYzJGc1gyUnZZMjV2SWlCVWVYQmxQU0pUZEhKcGJtY2lJQzgrUEVacFpXeGtJRTVoYldVOUluTmhiRjlrYjJOa1lYUmxJaUJVZVhCbFBTSkVZWFJsVkdsdFpTSWdMejQ4Um1sbGJHUWdUbUZ0WlQwaWMyRnNaR1YwWDJSdlkzTnlibThpSUZSNWNHVTlJ
 /// a2x1ZERNeUlpQXZQanhHYVdWc1pDQk9ZVzFsUFNKellXeGtaWFJmYzNSdlkydGZaRzlqYm04aUlGUjVjR1U5SWxOMGNtbHVaeUlnTHo0OFJtbGxiR1FnVG1GdFpUMGlaR2wyYmw5a2IyTnVieUlnVkhsd1pUMGlVM1J5YVc1bklpQXZQanhHYVdWc1pDQk9ZVzFsUFNKellXeGtaWFJmY1hSNUlpQlVlWEJsUFNKRVpXTnBiV0ZzSWlBdlBqeEdhV1ZzWkNCT1lXMWxQU0p6WVd4a1pYUmZjbUYwWlNJZ1ZIbHdaVDBpUkdWamFXMWhiQ0lnTHo0OFJtbGxiR1FnVG1GdFpUMGljMkZzWkdWMFgyZHliM056WDJGdGIzVnVkQ0lnVkhsd1pUMGlSR1ZqYVcxaGJDSWdMejQ4Um1sbGJHUWdUbUZ0WlQwaWMyRnNaR1YwWDJScGMyTnZkVzUwWDJGdGIzVnVkQ0lnVkhsd1pUMGlSR1Zq
 /// YVcxaGJDSWdMejQ4Um1sbGJHUWdUbUZ0WlQwaWMyRnNaR1YwWDJGdGIzVnVkQ0lnVkhsd1pUMGlSR1ZqYVcxaGJDSWdMejQ4Um1sbGJHUWdUbUZ0WlQwaWMyRnNaR1YwWDJOaGRGOXlaV1lpSUZSNWNHVTlJbE4wY21sdVp5SWdMejQ4Um1sbGJHUWdUbUZ0WlQwaWMyRnNYMmR5YjNOelgyRnRiM1Z1ZENJZ1ZIbHdaVDBpUkdWamFXMWhiQ0lnTHo0OFJtbGxiR1FnVG1GdFpUMGljMkZzWDJScGMyTnZkVzUwWDJGdGIzVnVkQ0lnVkhsd1pUMGlSR1ZqYVcxaGJDSWdMejQ4Um1sbGJHUWdUbUZ0WlQwaWMyRnNYMjkwYUdWeVgyRnRiM1Z1ZENJZ1ZIbHdaVDBpUkdWamFXMWhiQ0lnTHo0OFJtbGxiR1FnVG1GdFpUMGljMkZzWDNOdFlXNWZaRzlqYm04aUlGUjVjR1U5SWxO
 /// MGNtbHVaeUlnTHo0OFJtbGxiR1FnVG1GdFpUMGljMkZzWDJOMWNuSmZaRzlqYm04aUlGUjVjR1U5SWxOMGNtbHVaeUlnTHo0OFJtbGxiR1FnVG1GdFpUMGljMkZzWDJOMWNuSmZjbUYwWlNJZ1ZIbHdaVDBpUkdWamFXMWhiQ0lnTHo0OFJtbGxiR1FnVG1GdFpUMGljMkZzWDNWa1gyeGhZbVZzTVNJZ1ZIbHdaVDBpVTNSeWFXNW5JaUF2UGp4R2FXVnNaQ0JPWVcxbFBTSnpZV3hmZFdSZmJHRmlaV3d5SWlCVWVYQmxQU0pUZEhKcGJtY2lJQzgrUEVacFpXeGtJRTVoYldVOUluTmhiRjkxWkY5c1lXSmxiRE1pSUZSNWNHVTlJbE4wY21sdVp5SWdMejQ4Um1sbGJHUWdUbUZ0WlQwaWMyRnNYM1ZrWDJ4aFltVnNOQ0lnVkhsd1pUMGlVM1J5YVc1bklpQXZQanhHYVdWc1pD
@@ -71,7 +71,8 @@
 /// WFZ6WlhKdVlXMWxJaUJVZVhCbFBTSlRkSEpwYm1jaUlDOCtQRVpwWld4a0lFNWhiV1U5SW1OeVpXRjBaV1JpZVdSbGMybG5ibUYwYVc5dUlpQlVlWEJsUFNKVGRISnBibWNpSUM4K1BFWnBaV3hrSUU1aGJXVTlJbU55WldGMFpXUmllWE5vYjNKMGJtRnRaU0lnVkhsd1pUMGlVM1J5YVc1bklpQXZQanhHYVdWc1pDQk9ZVzFsUFNKd2IzTjBaV1JpZVhWelpYSnVZVzFsSWlCVWVYQmxQU0pUZEhKcGJtY2lJQzgrUEVacFpXeGtJRTVoYldVOUluQnZjM1JsWkdKNVpHVnphV2R1WVhScGIyNGlJRlI1Y0dVOUlsTjBjbWx1WnlJZ0x6NDhSbWxsYkdRZ1RtRnRaVDBpY0c5emRHVmtZbmx6YUc5eWRHNWhiV1VpSUZSNWNHVTlJbE4wY21sdVp5SWdMejQ4Um1sbGJHUWdUbUZ0
 /// WlQwaWJHVm1kSEJoYm1Wc1kyRndkR2x2YmlJZ1ZIbHdaVDBpVTNSeWFXNW5JaUF2UGp4R2FXVnNaQ0JPWVcxbFBTSnlhV2RvZEhCaGJtVnNZMkZ3ZEdsdmJpSWdWSGx3WlQwaVUzUnlhVzVuSWlBdlBqeEdhV1ZzWkNCT1lXMWxQU0pOZFd4MGFYQnNaVWR5YjNWd0lpQlVlWEJsUFNKVGRISnBibWNpSUM4K1BFWnBaV3hrSUU1aGJXVTlJazExYkhScGNHeGxSM0p2ZFhCRGIyeDFiVzRpSUZSNWNHVTlJbE4wY21sdVp5SWdMejQ4Um1sbGJHUWdUbUZ0WlQwaVJYaHdjakV4TXpVaUlGUjVjR1U5SWtsdWRETXlJaUF2UGp4R2FXVnNaQ0JPWVcxbFBTSlRRVXhmVmtGVVgwRk5UMVZPVkNJZ1ZIbHdaVDBpUkdWamFXMWhiQ0lnTHo0OFJtbGxiR1FnVG1GdFpUMGlVRUZaVkZK
 /// TlgwUkZVME1pSUZSNWNHVTlJbE4wY21sdVp5SWdMejQ4Um1sbGJHUWdUbUZ0WlQwaVUwRk1YMU5JU1ZCZlZFOWZRVVJFVWtWVFV5SWdWSGx3WlQwaVUzUnlhVzVuSWlBdlBqeEdhV1ZzWkNCT1lXMWxQU0pwYm5aMGIxOXVZVzFsSWlCVWVYQmxQU0pUZEhKcGJtY2lJQzgrUEVacFpXeGtJRTVoYldVOUltbHVkblJ2WDNOMGNtVmxkQ0lnVkhsd1pUMGlVM1J5YVc1bklpQXZQanhHYVdWc1pDQk9ZVzFsUFNKcGJuWjBiMTlqYVhSNVgyeHBibVVpSUZSNWNHVTlJbE4wY21sdVp5SWdMejQ4Um1sbGJHUWdUbUZ0WlQwaWFXNTJkRzlmZEdWc01TSWdWSGx3WlQwaVUzUnlhVzVuSWlBdlBqeEdhV1ZzWkNCT1lXMWxQU0pwYm5aMGIxOTBaV3d5SWlCVWVYQmxQU0pUZEhKcGJt
-/// Y2lJQzgrUEVacFpXeGtJRTVoYldVOUltbHVkblJ2WDJaaGVDSWdWSGx3WlQwaVUzUnlhVzVuSWlBdlBqeEdhV1ZzWkNCT1lXMWxQU0pwYm5aMGIxOXRiMkpwYkdVaUlGUjVjR1U5SWxOMGNtbHVaeUlnTHo0OFJtbGxiR1FnVG1GdFpUMGlhVzUyZEc5ZlpXMWhhV3dpSUZSNWNHVTlJbE4wY21sdVp5SWdMejQ4Um1sbGJHUWdUbUZ0WlQwaWFXNTJkRzlmZEhKdUlpQlVlWEJsUFNKVGRISnBibWNpSUM4K1BDOVdhV1YzUGp3dlJHRjBZVk5sZEQ0PQ==</Resource>
+/// Y2lJQzgrUEVacFpXeGtJRTVoYldVOUltbHVkblJ2WDJaaGVDSWdWSGx3WlQwaVUzUnlhVzVuSWlBdlBqeEdhV1ZzWkNCT1lXMWxQU0pwYm5aMGIxOXRiMkpwYkdVaUlGUjVjR1U5SWxOMGNtbHVaeUlnTHo0OFJtbGxiR1FnVG1GdFpUMGlhVzUyZEc5ZlpXMWhhV3dpSUZSNWNHVTlJbE4wY21sdVp5SWdMejQ4Um1sbGJHUWdUbUZ0WlQwaWFXNTJkRzlmZEhKdUlpQlVlWEJsUFNKVGRISnBibWNpSUM4K1BFWnBaV3hrSUU1aGJXVTlJbk5oYkY5aWNtRnVZMmhqYkdsdWFXTmZaRzlqYm04aUlGUjVjR1U5SWxOMGNtbHVaeUlnTHo0OFJtbGxiR1FnVG1GdFpUMGlZbkpoYm1Ob1kyeHBibWxqWDJSbGNIUWlJRlI1Y0dVOUlsTjBjbWx1WnlJZ0x6NDhSbWxsYkdRZ1RtRnRa
+/// VDBpWW5KaGJtTm9ZMnhwYm1salgyTmhkR1ZuYjNKNUlpQlVlWEJsUFNKVGRISnBibWNpSUM4K1BFWnBaV3hrSUU1aGJXVTlJbUp5WVc1amFHTnNhVzVwWTE5a1pYTmpJaUJVZVhCbFBTSlRkSEpwYm1jaUlDOCtQRVpwWld4a0lFNWhiV1U5SW1KeVlXNWphR05zYVc1cFkxOTBaWGgwSWlCVWVYQmxQU0pUZEhKcGJtY2lJQzgrUEM5V2FXVjNQand2UkdGMFlWTmxkRDQ9</Resource>
 ///     <Resource Name="XtraReportSerialization.Report1">
 /// zsrvvgEAAACRAAAAbFN5c3RlbS5SZXNvdXJjZXMuUmVzb3VyY2VSZWFkZXIsIG1zY29ybGliLCBWZXJzaW9uPTQuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjc3YTVjNTYxOTM0ZTA4OSNTeXN0ZW0uUmVzb3VyY2VzLlJ1bnRpbWVSZXNvdXJjZVNldAIAAAABAAAAAAAAAFBBRFBBRFBuAj7uAAAAAOcAAAAmYwBoAF8AbABvAGcAbwAuAEkAbQBhAGcAZQBTAG8AdQByAGMAZQAAAAAAAfD7AWlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFSZ0FBQUJ4Q0FJQUFBQ0JZQ3Y5QUFBQUFYTlNSMElBcnM0YzZRQUFBQVJuUVUxQkFBQ3hqd3Y4WVFVQUFGNGRTVVJCVkhoZTdYMEhlRlRGK3Y3Wmx0NTdzaTA5cElCQUtLTFM1YUtpMkJEcG5kQkJ4V3NY
 /// RVFRVXVDb0Mwa1N3MFpVaVRjRkNyd0VCR3kyTjlMS2I3WDNuLzh4OFp5ZVQzU1Fta2Z2NzMzdWZ2TTg4Y0hKMit2bmVtVysrYVJ4cUtaekVJUnQyRG9RY3lJU3dRM1liZGc0amNoanRDTm5yZkJvUk1wb1JNcnNDOGEvdFZ1eElGQmFFTEhXL0dwM0lDREZiOEU4T0ozSHdoditWUk1ISFNYNHdJNXNaQjdaaVo3TmhSOEQ3SWY2ZHlPYkVhYlNoRFhjZm5QdUx2MFFia2RyUUJnKzBra2gyNUxCakNZWVhXTkFKQytvNXB4TTdJQkxRQUFqR0U0a0EzdkJFY2pxd1kvenpJTTk4bkJBV2ZtWGloRi81bDhTVEFXSG55aTBodHNPQlhSdmE4RzlBRzVIYTBJYTdnSllUaVlBWFRTTEFGcVN4SUEyd3dZQnNCdnlTcUZSRWVYUDVCSUNrNDFBMnpEMmVmdlZVcnpvdkx1OTJCN0x6Nmg4
@@ -192,6 +193,7 @@ namespace XtraReportSerialization {
         private DevExpress.XtraReports.UI.XRTableRow tblDocInfo_r5;
         private DevExpress.XtraReports.UI.XRTableCell tblDocInfo_cap5;
         private DevExpress.XtraReports.UI.XRTableCell tblDocInfo_val5;
+        private DevExpress.XtraReports.UI.XRLabel lblBranchClinic;
         private DevExpress.XtraReports.UI.GroupHeaderBand GroupHeader_Columns;
         private DevExpress.XtraReports.UI.XRTable tblHeader;
         private DevExpress.XtraReports.UI.XRTableRow tblHeader_row;
@@ -333,6 +335,7 @@ namespace XtraReportSerialization {
             this.tblDocInfo_r5 = new DevExpress.XtraReports.UI.XRTableRow();
             this.tblDocInfo_cap5 = new DevExpress.XtraReports.UI.XRTableCell();
             this.tblDocInfo_val5 = new DevExpress.XtraReports.UI.XRTableCell();
+            this.lblBranchClinic = new DevExpress.XtraReports.UI.XRLabel();
             this.tblHeader = new DevExpress.XtraReports.UI.XRTable();
             this.tblHeader_row = new DevExpress.XtraReports.UI.XRTableRow();
             this.tblHeader_c0 = new DevExpress.XtraReports.UI.XRTableCell();
@@ -434,10 +437,11 @@ namespace XtraReportSerialization {
                         this.invoicedTo,
                         this.capShipTo,
                         this.shipTo,
-                        this.tblDocInfo});
+                        this.tblDocInfo,
+                        this.lblBranchClinic});
             this.GroupHeader_Document.GroupFields.AddRange(new DevExpress.XtraReports.UI.GroupField[] {
                         new DevExpress.XtraReports.UI.GroupField("FycodeDocTypeDocNo", DevExpress.XtraReports.UI.XRColumnSortOrder.Ascending)});
-            this.GroupHeader_Document.HeightF = 108F;
+            this.GroupHeader_Document.HeightF = 124F;
             this.GroupHeader_Document.KeepTogether = true;
             this.GroupHeader_Document.Level = 1;
             this.GroupHeader_Document.Name = "GroupHeader_Document";
@@ -727,6 +731,22 @@ namespace XtraReportSerialization {
             this.tblDocInfo_val3.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopRight;
             this.tblDocInfo_val3.Weight = 93.67D;
             // 
+            // lblBranchClinic
+            // 
+            this.lblBranchClinic.AllowMarkupText = true;
+            this.lblBranchClinic.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(IsNullOrEmpty([branchclinic_text]), \'\', \'<b>Department / Branch:</b> \' + [branchclinic_text])")});
+            this.lblBranchClinic.Font = new DevExpress.Drawing.DXFont("DejaVu Sans Condensed", 9F);
+            this.lblBranchClinic.LocationFloat = new DevExpress.Utils.PointFloat(508.33F, 106F);
+            this.lblBranchClinic.Multiline = true;
+            this.lblBranchClinic.Name = "lblBranchClinic";
+            this.lblBranchClinic.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 0, 0, 0, 100F);
+            this.lblBranchClinic.SizeF = new System.Drawing.SizeF(198.67F, 15F);
+            this.lblBranchClinic.StylePriority.UseFont = false;
+            this.lblBranchClinic.StylePriority.UsePadding = false;
+            this.lblBranchClinic.StylePriority.UseTextAlignment = false;
+            this.lblBranchClinic.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
+            // 
             // tblDocInfo_r4
             // 
             this.tblDocInfo_r4.Cells.AddRange(new DevExpress.XtraReports.UI.XRTableCell[] {
@@ -782,7 +802,7 @@ namespace XtraReportSerialization {
             // tblDocInfo_val5
             // 
             this.tblDocInfo_val5.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(IsNullOrEmpty([sal_ref]), Iif(IsNullOrEmpty([sal_ref1]), \'N/A\', [sal_ref1]), [sal_ref])")});
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(IsNullOrEmpty([sal_refno]), \'N/A\', [sal_refno])")});
             this.tblDocInfo_val5.Font = new DevExpress.Drawing.DXFont("DejaVu Sans Condensed", 9F);
             this.tblDocInfo_val5.Multiline = true;
             this.tblDocInfo_val5.Name = "tblDocInfo_val5";
