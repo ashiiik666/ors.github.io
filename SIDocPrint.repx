@@ -427,7 +427,7 @@ namespace XtraReportSerialization {
             // 
             this.PageHeader.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
                         this.subCompanyHeader});
-            this.PageHeader.HeightF = 185F;
+            this.PageHeader.HeightF = 174F;
             this.PageHeader.Name = "PageHeader";
             // 
             // GroupHeader_Document
@@ -441,7 +441,7 @@ namespace XtraReportSerialization {
                         this.lblBranchClinic});
             this.GroupHeader_Document.GroupFields.AddRange(new DevExpress.XtraReports.UI.GroupField[] {
                         new DevExpress.XtraReports.UI.GroupField("FycodeDocTypeDocNo", DevExpress.XtraReports.UI.XRColumnSortOrder.Ascending)});
-            this.GroupHeader_Document.HeightF = 124F;
+            this.GroupHeader_Document.HeightF = 130F;
             this.GroupHeader_Document.KeepTogether = true;
             this.GroupHeader_Document.Level = 1;
             this.GroupHeader_Document.Name = "GroupHeader_Document";
