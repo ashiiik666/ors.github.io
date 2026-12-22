@@ -359,7 +359,7 @@ namespace XtraReportSerialization {
             // xrRefCap
             // 
             this.xrRefCap.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(IsNullOrEmpty(Iif(Contains(Upper(ToStr([rp_mode])), \'CHEQUE\'), ToStr([rp_cheque_no]), ToStr([rp_refno]))), \'\', Iif(Contains(Upper(ToStr([rp_mode])), \'CHEQUE\'), \'Cheque No :\', \'Reference No :\'))")});
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(IsNullOrEmpty(Iif(Contains(Upper(ToStr([rp_mode])), \'CHEQUE\'), ToStr([rp_cheque_no]), ToStr([rp_ref_no]))), \'\', Iif(Contains(Upper(ToStr([rp_mode])), \'CHEQUE\'), \'Cheque No :\', \'Reference No :\'))")});
             this.xrRefCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
             this.xrRefCap.LocationFloat = new DevExpress.Utils.PointFloat(310F, 234F);
             this.xrRefCap.Name = "xrRefCap";
@@ -370,7 +370,7 @@ namespace XtraReportSerialization {
             // xrRef
             // 
             this.xrRef.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(Contains(Upper(ToStr([rp_mode])), \'CHEQUE\'), ToStr([rp_cheque_no]), ToStr([rp_refno]))")});
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(Contains(Upper(ToStr([rp_mode])), \'CHEQUE\'), ToStr([rp_cheque_no]), ToStr([rp_ref_no]))")});
             this.xrRef.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
             this.xrRef.LocationFloat = new DevExpress.Utils.PointFloat(430F, 234F);
             this.xrRef.Name = "xrRef";
