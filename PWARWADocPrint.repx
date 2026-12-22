@@ -187,7 +187,7 @@ namespace XtraReportSerialization {
             // 
             // TopMargin
             // 
-            this.TopMargin.HeightF = 50F;
+            this.TopMargin.HeightF = 37F;
             this.TopMargin.Name = "TopMargin";
             // 
             // GroupHeader1
@@ -243,7 +243,7 @@ namespace XtraReportSerialization {
             // 
             this.xrLogo.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleRight;
             this.xrLogo.ImageSource = new DevExpress.XtraPrinting.Drawing.ImageSource("img", resources.GetString("xrLogo.ImageSource"));
-            this.xrLogo.LocationFloat = new DevExpress.Utils.PointFloat(567F, 4F);
+            this.xrLogo.LocationFloat = new DevExpress.Utils.PointFloat(547F, 4F);
             this.xrLogo.Name = "xrLogo";
             this.xrLogo.SizeF = new System.Drawing.SizeF(160F, 65F);
             this.xrLogo.Sizing = DevExpress.XtraPrinting.ImageSizeMode.ZoomImage;
@@ -251,7 +251,7 @@ namespace XtraReportSerialization {
             // xrCompany
             // 
             this.xrCompany.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrCompany.LocationFloat = new DevExpress.Utils.PointFloat(350F, 70F);
+            this.xrCompany.LocationFloat = new DevExpress.Utils.PointFloat(330F, 70F);
             this.xrCompany.Name = "xrCompany";
             this.xrCompany.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrCompany.SizeF = new System.Drawing.SizeF(377F, 16F);
@@ -261,7 +261,7 @@ namespace XtraReportSerialization {
             // xrCompAddr
             // 
             this.xrCompAddr.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8F);
-            this.xrCompAddr.LocationFloat = new DevExpress.Utils.PointFloat(350F, 86F);
+            this.xrCompAddr.LocationFloat = new DevExpress.Utils.PointFloat(330F, 86F);
             this.xrCompAddr.Multiline = true;
             this.xrCompAddr.Name = "xrCompAddr";
             this.xrCompAddr.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -296,7 +296,7 @@ namespace XtraReportSerialization {
             // xrDateCap
             // 
             this.xrDateCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrDateCap.LocationFloat = new DevExpress.Utils.PointFloat(330F, 180F);
+            this.xrDateCap.LocationFloat = new DevExpress.Utils.PointFloat(310F, 180F);
             this.xrDateCap.Name = "xrDateCap";
             this.xrDateCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrDateCap.SizeF = new System.Drawing.SizeF(120F, 18F);
@@ -308,7 +308,7 @@ namespace XtraReportSerialization {
             this.xrDate.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
                         new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "FormatString(\'{0:dd/MM/yyyy}\', [rp_docdate])")});
             this.xrDate.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrDate.LocationFloat = new DevExpress.Utils.PointFloat(450F, 180F);
+            this.xrDate.LocationFloat = new DevExpress.Utils.PointFloat(430F, 180F);
             this.xrDate.Name = "xrDate";
             this.xrDate.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrDate.SizeF = new System.Drawing.SizeF(277F, 18F);
@@ -317,7 +317,7 @@ namespace XtraReportSerialization {
             // xrAccCap
             // 
             this.xrAccCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrAccCap.LocationFloat = new DevExpress.Utils.PointFloat(330F, 198F);
+            this.xrAccCap.LocationFloat = new DevExpress.Utils.PointFloat(310F, 198F);
             this.xrAccCap.Name = "xrAccCap";
             this.xrAccCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrAccCap.SizeF = new System.Drawing.SizeF(120F, 18F);
@@ -329,7 +329,7 @@ namespace XtraReportSerialization {
             this.xrAccount.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
                         new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(IsNullOrEmpty([depositbank]), [chequebank], [depositbank])")});
             this.xrAccount.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrAccount.LocationFloat = new DevExpress.Utils.PointFloat(450F, 198F);
+            this.xrAccount.LocationFloat = new DevExpress.Utils.PointFloat(430F, 198F);
             this.xrAccount.Name = "xrAccount";
             this.xrAccount.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrAccount.SizeF = new System.Drawing.SizeF(277F, 18F);
@@ -338,7 +338,7 @@ namespace XtraReportSerialization {
             // xrModeCap
             // 
             this.xrModeCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrModeCap.LocationFloat = new DevExpress.Utils.PointFloat(330F, 216F);
+            this.xrModeCap.LocationFloat = new DevExpress.Utils.PointFloat(310F, 216F);
             this.xrModeCap.Name = "xrModeCap";
             this.xrModeCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrModeCap.SizeF = new System.Drawing.SizeF(120F, 18F);
@@ -350,7 +350,7 @@ namespace XtraReportSerialization {
             this.xrMode.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
                         new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[rp_mode]")});
             this.xrMode.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrMode.LocationFloat = new DevExpress.Utils.PointFloat(450F, 216F);
+            this.xrMode.LocationFloat = new DevExpress.Utils.PointFloat(430F, 216F);
             this.xrMode.Name = "xrMode";
             this.xrMode.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrMode.SizeF = new System.Drawing.SizeF(277F, 18F);
@@ -361,7 +361,7 @@ namespace XtraReportSerialization {
             this.xrRefCap.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
                         new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(IsNullOrEmpty(Iif(Contains(Upper(ToStr([rp_mode])), \'CHEQUE\'), ToStr([rp_cheque_no]), ToStr([rp_ref_no]))), \'\', Iif(Contains(Upper(ToStr([rp_mode])), \'CHEQUE\'), \'Cheque No :\', \'Reference No :\'))")});
             this.xrRefCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrRefCap.LocationFloat = new DevExpress.Utils.PointFloat(330F, 234F);
+            this.xrRefCap.LocationFloat = new DevExpress.Utils.PointFloat(310F, 234F);
             this.xrRefCap.Name = "xrRefCap";
             this.xrRefCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrRefCap.SizeF = new System.Drawing.SizeF(120F, 18F);
@@ -372,7 +372,7 @@ namespace XtraReportSerialization {
             this.xrRef.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
                         new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(Contains(Upper(ToStr([rp_mode])), \'CHEQUE\'), ToStr([rp_cheque_no]), ToStr([rp_ref_no]))")});
             this.xrRef.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrRef.LocationFloat = new DevExpress.Utils.PointFloat(450F, 234F);
+            this.xrRef.LocationFloat = new DevExpress.Utils.PointFloat(430F, 234F);
             this.xrRef.Name = "xrRef";
             this.xrRef.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrRef.SizeF = new System.Drawing.SizeF(277F, 18F);
@@ -381,7 +381,7 @@ namespace XtraReportSerialization {
             // xrAmtCap
             // 
             this.xrAmtCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrAmtCap.LocationFloat = new DevExpress.Utils.PointFloat(330F, 252F);
+            this.xrAmtCap.LocationFloat = new DevExpress.Utils.PointFloat(310F, 252F);
             this.xrAmtCap.Name = "xrAmtCap";
             this.xrAmtCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrAmtCap.SizeF = new System.Drawing.SizeF(120F, 18F);
@@ -393,7 +393,7 @@ namespace XtraReportSerialization {
             this.xrAmt.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
                         new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", resources.GetString("xrAmt.ExpressionBindings"))});
             this.xrAmt.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrAmt.LocationFloat = new DevExpress.Utils.PointFloat(450F, 252F);
+            this.xrAmt.LocationFloat = new DevExpress.Utils.PointFloat(430F, 252F);
             this.xrAmt.Name = "xrAmt";
             this.xrAmt.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrAmt.SizeF = new System.Drawing.SizeF(277F, 18F);
@@ -405,7 +405,7 @@ namespace XtraReportSerialization {
             this.xrAllocSub.Name = "xrAllocSub";
             this.xrAllocSub.ReportSourceUrl = "~\\DOCREPORTS\\AllocSubReport.repx";
             this.xrAllocSub.Scripts.OnBeforePrint = "xrAllocSub_BeforePrint";
-            this.xrAllocSub.SizeF = new System.Drawing.SizeF(727F, 24F);
+            this.xrAllocSub.SizeF = new System.Drawing.SizeF(707F, 24F);
             // 
             // Detail
             // 
@@ -481,7 +481,7 @@ namespace XtraReportSerialization {
             this.xrSubCap.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
                         new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", resources.GetString("xrSubCap.ExpressionBindings"))});
             this.xrSubCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F);
-            this.xrSubCap.LocationFloat = new DevExpress.Utils.PointFloat(500F, 10F);
+            this.xrSubCap.LocationFloat = new DevExpress.Utils.PointFloat(480F, 10F);
             this.xrSubCap.Name = "xrSubCap";
             this.xrSubCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrSubCap.SizeF = new System.Drawing.SizeF(130F, 20F);
@@ -495,7 +495,7 @@ namespace XtraReportSerialization {
             this.xrSubtotal.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
                         new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", resources.GetString("xrSubtotal.ExpressionBindings"))});
             this.xrSubtotal.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F);
-            this.xrSubtotal.LocationFloat = new DevExpress.Utils.PointFloat(630F, 10F);
+            this.xrSubtotal.LocationFloat = new DevExpress.Utils.PointFloat(610F, 10F);
             this.xrSubtotal.Name = "xrSubtotal";
             this.xrSubtotal.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrSubtotal.SizeF = new System.Drawing.SizeF(97F, 20F);
@@ -508,7 +508,7 @@ namespace XtraReportSerialization {
             this.xrAdvCap.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
                         new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", resources.GetString("xrAdvCap.ExpressionBindings"))});
             this.xrAdvCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F);
-            this.xrAdvCap.LocationFloat = new DevExpress.Utils.PointFloat(500F, 30F);
+            this.xrAdvCap.LocationFloat = new DevExpress.Utils.PointFloat(480F, 30F);
             this.xrAdvCap.Name = "xrAdvCap";
             this.xrAdvCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrAdvCap.SizeF = new System.Drawing.SizeF(130F, 20F);
@@ -519,7 +519,7 @@ namespace XtraReportSerialization {
             this.xrAdv.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
                         new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", resources.GetString("xrAdv.ExpressionBindings"))});
             this.xrAdv.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F);
-            this.xrAdv.LocationFloat = new DevExpress.Utils.PointFloat(630F, 30F);
+            this.xrAdv.LocationFloat = new DevExpress.Utils.PointFloat(610F, 30F);
             this.xrAdv.Name = "xrAdv";
             this.xrAdv.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrAdv.SizeF = new System.Drawing.SizeF(97F, 20F);
@@ -528,7 +528,7 @@ namespace XtraReportSerialization {
             // xrTotCap
             // 
             this.xrTotCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrTotCap.LocationFloat = new DevExpress.Utils.PointFloat(500F, 50F);
+            this.xrTotCap.LocationFloat = new DevExpress.Utils.PointFloat(480F, 50F);
             this.xrTotCap.Name = "xrTotCap";
             this.xrTotCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrTotCap.SizeF = new System.Drawing.SizeF(130F, 20F);
@@ -541,7 +541,7 @@ namespace XtraReportSerialization {
                         new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[rp_curr_docno] + \' \' + FormatString(\'{0:#,##0.00}\', Abs(sumSum([rpdet_amount])))" +
                                 "")});
             this.xrTotal.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrTotal.LocationFloat = new DevExpress.Utils.PointFloat(630F, 50F);
+            this.xrTotal.LocationFloat = new DevExpress.Utils.PointFloat(610F, 50F);
             this.xrTotal.Name = "xrTotal";
             this.xrTotal.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrTotal.SizeF = new System.Drawing.SizeF(97F, 20F);
@@ -576,7 +576,7 @@ namespace XtraReportSerialization {
             this.xrChequeSub.Name = "xrChequeSub";
             this.xrChequeSub.ReportSourceUrl = "~\\DOCREPORTS\\ChequeSubReport.repx";
             this.xrChequeSub.Scripts.OnBeforePrint = "xrChequeSub_BeforePrint";
-            this.xrChequeSub.SizeF = new System.Drawing.SizeF(727F, 80F);
+            this.xrChequeSub.SizeF = new System.Drawing.SizeF(707F, 80F);
             // 
             // xrTerms
             // 
@@ -587,7 +587,7 @@ namespace XtraReportSerialization {
             this.xrTerms.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
             this.xrTerms.Name = "xrTerms";
             this.xrTerms.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrTerms.SizeF = new System.Drawing.SizeF(727F, 18F);
+            this.xrTerms.SizeF = new System.Drawing.SizeF(707F, 18F);
             this.xrTerms.Text = "T  E  R  M  S";
             this.xrTerms.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             // 
@@ -662,7 +662,7 @@ namespace XtraReportSerialization {
             // 
             // BottomMargin
             // 
-            this.BottomMargin.HeightF = 50F;
+            this.BottomMargin.HeightF = 31.4F;
             this.BottomMargin.Name = "BottomMargin";
             // 
             // sqlDataSource1
@@ -736,7 +736,7 @@ namespace XtraReportSerialization {
             this.DataMember = "usp_PWARWA_DocPrint";
             this.DataSource = this.sqlDataSource1;
             this.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
-            this.Margins = new DevExpress.Drawing.DXMargins(50F, 50F, 50F, 50F);
+            this.Margins = new DevExpress.Drawing.DXMargins(59.5F, 60.5F, 37F, 31.4F);
             this.Name = "PWARWADocPrint";
             this.PageHeight = 1169;
             this.PageWidth = 827;
