@@ -551,11 +551,11 @@ namespace XtraReportSerialization {
             // capShipTo
             // 
             this.capShipTo.Font = new DevExpress.Drawing.DXFont("DejaVu Sans Condensed", 9F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.capShipTo.LocationFloat = new DevExpress.Utils.PointFloat(213F, 0F);
+            this.capShipTo.LocationFloat = new DevExpress.Utils.PointFloat(245F, 0F);
             this.capShipTo.Multiline = true;
             this.capShipTo.Name = "capShipTo";
             this.capShipTo.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 0, 0, 0, 100F);
-            this.capShipTo.SizeF = new System.Drawing.SizeF(205F, 15F);
+            this.capShipTo.SizeF = new System.Drawing.SizeF(173F, 15F);
             this.capShipTo.StylePriority.UseBackColor = false;
             this.capShipTo.StylePriority.UseBorderColor = false;
             this.capShipTo.StylePriority.UseBorders = false;
@@ -571,11 +571,11 @@ namespace XtraReportSerialization {
             this.shipTo.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
                         new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[SAL_SHIP_TO_ADDRESS]")});
             this.shipTo.Font = new DevExpress.Drawing.DXFont("DejaVu Sans Condensed", 9F);
-            this.shipTo.LocationFloat = new DevExpress.Utils.PointFloat(213F, 15F);
+            this.shipTo.LocationFloat = new DevExpress.Utils.PointFloat(245F, 15F);
             this.shipTo.Multiline = true;
             this.shipTo.Name = "shipTo";
             this.shipTo.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 0, 0, 0, 100F);
-            this.shipTo.SizeF = new System.Drawing.SizeF(205F, 15F);
+            this.shipTo.SizeF = new System.Drawing.SizeF(173F, 15F);
             this.shipTo.StylePriority.UseBackColor = false;
             this.shipTo.StylePriority.UseBorderColor = false;
             this.shipTo.StylePriority.UseBorders = false;
