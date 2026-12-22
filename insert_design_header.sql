@@ -4,10 +4,9 @@ GO
 /*
 	Design header rows (DSG_*) for the payment form (PV10).
 	Rows that already exist (same DSG_DOCTYPE + DSG_DOCNO) are skipped, so the script can be run more than once.
-	Table name assumed: DESIGN_HEADER - change it in the two places below if yours is different.
 	Run this BEFORE insert_design_details.sql when the target database is empty.
 */
-INSERT INTO DESIGN_HEADER
+INSERT INTO DESIGN_CONTROL_HEADER
 (
 	DSG_DOCTYPE,
 	DSG_DOCNO,
@@ -91,7 +90,7 @@ FROM	(VALUES
 		(N'DSGNEW', 70088, N'frmPaymentsWithAllocation2', NULL, 0, 0, NULL, NULL, 1, N'en-US', N'Kiran.Facts', '2023-04-27 14:49:22', N'PV10')
 	) AS v (DSG_DOCTYPE, DSG_DOCNO, DSG_FORM_NAME, DSG_FORM_TEXT, DSG_ISLOCAL, DSG_USER_CATEGORY, DSG_USER, DSG_ROLE, DSG_CULTURE_INDIPENDENT, DSG_CULTURE, DSG_CREATED_BY, DSG_CREATED_TS, DSG_FORM_DOCTYPE)
 WHERE	NOT EXISTS (	SELECT	1
-						FROM	DESIGN_HEADER x
+						FROM	DESIGN_CONTROL_HEADER x
 						WHERE	x.DSG_DOCTYPE = v.DSG_DOCTYPE
 						  AND	x.DSG_DOCNO = v.DSG_DOCNO)
 GO

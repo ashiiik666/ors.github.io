@@ -4,9 +4,8 @@ GO
 /*
 	Design details rows (DSGDET_*). Rows that already exist (same DOCNO + DOCTYPE + DOCSRNO) are skipped,
 	so the script can be run more than once.
-	Table name assumed: DESIGN_DETAILS - change it in the two places below if yours is different.
 */
-INSERT INTO DESIGN_DETAILS
+INSERT INTO DESIGN_CONTROL_DETAILS
 (
 	DSGDET_DOCNO,
 	DSGDET_DOCTYPE,
@@ -115,7 +114,7 @@ FROM	(VALUES
 		(70088, N'DSGNEW', 5, N'273', 0, N'Location.Y', N'chkPaidTo')
 	) AS v (DSGDET_DOCNO, DSGDET_DOCTYPE, DSGDET_DOCSRNO, DSGDET_VALUE, DSGDET_IS_STREAM, DSGDET_PATH, DSGDET_CTRL_NAME)
 WHERE	NOT EXISTS (	SELECT	1
-						FROM	DESIGN_DETAILS x
+						FROM	DESIGN_CONTROL_DETAILS x
 						WHERE	x.DSGDET_DOCNO = v.DSGDET_DOCNO
 						  AND	x.DSGDET_DOCTYPE = v.DSGDET_DOCTYPE
 						  AND	x.DSGDET_DOCSRNO = v.DSGDET_DOCSRNO)
