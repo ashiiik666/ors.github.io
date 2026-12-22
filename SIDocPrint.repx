@@ -517,7 +517,7 @@ namespace XtraReportSerialization {
             this.capInvoicedTo.Multiline = true;
             this.capInvoicedTo.Name = "capInvoicedTo";
             this.capInvoicedTo.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 0, 0, 0, 100F);
-            this.capInvoicedTo.SizeF = new System.Drawing.SizeF(225F, 15F);
+            this.capInvoicedTo.SizeF = new System.Drawing.SizeF(205F, 15F);
             this.capInvoicedTo.StylePriority.UseBackColor = false;
             this.capInvoicedTo.StylePriority.UseBorderColor = false;
             this.capInvoicedTo.StylePriority.UseBorders = false;
@@ -538,7 +538,7 @@ namespace XtraReportSerialization {
             this.invoicedTo.Multiline = true;
             this.invoicedTo.Name = "invoicedTo";
             this.invoicedTo.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 0, 0, 0, 100F);
-            this.invoicedTo.SizeF = new System.Drawing.SizeF(225F, 15F);
+            this.invoicedTo.SizeF = new System.Drawing.SizeF(205F, 15F);
             this.invoicedTo.StylePriority.UseBackColor = false;
             this.invoicedTo.StylePriority.UseBorderColor = false;
             this.invoicedTo.StylePriority.UseBorders = false;
@@ -551,11 +551,11 @@ namespace XtraReportSerialization {
             // capShipTo
             // 
             this.capShipTo.Font = new DevExpress.Drawing.DXFont("DejaVu Sans Condensed", 9F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.capShipTo.LocationFloat = new DevExpress.Utils.PointFloat(234.72F, 0F);
+            this.capShipTo.LocationFloat = new DevExpress.Utils.PointFloat(213F, 0F);
             this.capShipTo.Multiline = true;
             this.capShipTo.Name = "capShipTo";
             this.capShipTo.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 0, 0, 0, 100F);
-            this.capShipTo.SizeF = new System.Drawing.SizeF(254.17F, 15F);
+            this.capShipTo.SizeF = new System.Drawing.SizeF(205F, 15F);
             this.capShipTo.StylePriority.UseBackColor = false;
             this.capShipTo.StylePriority.UseBorderColor = false;
             this.capShipTo.StylePriority.UseBorders = false;
@@ -571,11 +571,11 @@ namespace XtraReportSerialization {
             this.shipTo.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
                         new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[SAL_SHIP_TO_ADDRESS]")});
             this.shipTo.Font = new DevExpress.Drawing.DXFont("DejaVu Sans Condensed", 9F);
-            this.shipTo.LocationFloat = new DevExpress.Utils.PointFloat(234.72F, 15F);
+            this.shipTo.LocationFloat = new DevExpress.Utils.PointFloat(213F, 15F);
             this.shipTo.Multiline = true;
             this.shipTo.Name = "shipTo";
             this.shipTo.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 0, 0, 0, 100F);
-            this.shipTo.SizeF = new System.Drawing.SizeF(254.17F, 15F);
+            this.shipTo.SizeF = new System.Drawing.SizeF(205F, 15F);
             this.shipTo.StylePriority.UseBackColor = false;
             this.shipTo.StylePriority.UseBorderColor = false;
             this.shipTo.StylePriority.UseBorders = false;
@@ -588,7 +588,7 @@ namespace XtraReportSerialization {
             // tblDocInfo
             // 
             this.tblDocInfo.Borders = DevExpress.XtraPrinting.BorderSide.None;
-            this.tblDocInfo.LocationFloat = new DevExpress.Utils.PointFloat(508.33F, 0F);
+            this.tblDocInfo.LocationFloat = new DevExpress.Utils.PointFloat(426F, 0F);
             this.tblDocInfo.Name = "tblDocInfo";
             this.tblDocInfo.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 0, 1, 1, 100F);
             this.tblDocInfo.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] {
@@ -598,7 +598,7 @@ namespace XtraReportSerialization {
                         this.tblDocInfo_r4,
                         this.tblDocInfo_r3,
                         this.tblDocInfo_r5});
-            this.tblDocInfo.SizeF = new System.Drawing.SizeF(198.67F, 105F);
+            this.tblDocInfo.SizeF = new System.Drawing.SizeF(278F, 105F);
             this.tblDocInfo.StylePriority.UseBorders = false;
             this.tblDocInfo.StylePriority.UsePadding = false;
             // 
@@ -644,7 +644,7 @@ namespace XtraReportSerialization {
             this.tblDocInfo_cap0.StylePriority.UseFont = false;
             this.tblDocInfo_cap0.StylePriority.UseTextAlignment = false;
             this.tblDocInfo_cap0.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
-            this.tblDocInfo_cap0.Weight = 90D;
+            this.tblDocInfo_cap0.Weight = 95D;
             // 
             // tblDocInfo_val0
             // 
@@ -656,7 +656,7 @@ namespace XtraReportSerialization {
             this.tblDocInfo_val0.StylePriority.UseFont = false;
             this.tblDocInfo_val0.StylePriority.UseTextAlignment = false;
             this.tblDocInfo_val0.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopRight;
-            this.tblDocInfo_val0.Weight = 108.67D;
+            this.tblDocInfo_val0.Weight = 183D;
             // 
             // tblDocInfo_cap1
             // 
@@ -668,7 +668,7 @@ namespace XtraReportSerialization {
             this.tblDocInfo_cap1.StylePriority.UseFont = false;
             this.tblDocInfo_cap1.StylePriority.UseTextAlignment = false;
             this.tblDocInfo_cap1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
-            this.tblDocInfo_cap1.Weight = 90D;
+            this.tblDocInfo_cap1.Weight = 95D;
             // 
             // tblDocInfo_val1
             // 
@@ -681,7 +681,7 @@ namespace XtraReportSerialization {
             this.tblDocInfo_val1.StylePriority.UseTextAlignment = false;
             this.tblDocInfo_val1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopRight;
             this.tblDocInfo_val1.TextFormatString = "{0:dd/MM/yyyy}";
-            this.tblDocInfo_val1.Weight = 108.67D;
+            this.tblDocInfo_val1.Weight = 183D;
             // 
             // tblDocInfo_cap2
             // 
@@ -693,7 +693,7 @@ namespace XtraReportSerialization {
             this.tblDocInfo_cap2.StylePriority.UseFont = false;
             this.tblDocInfo_cap2.StylePriority.UseTextAlignment = false;
             this.tblDocInfo_cap2.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
-            this.tblDocInfo_cap2.Weight = 90D;
+            this.tblDocInfo_cap2.Weight = 95D;
             // 
             // tblDocInfo_val2
             // 
@@ -705,7 +705,7 @@ namespace XtraReportSerialization {
             this.tblDocInfo_val2.StylePriority.UseFont = false;
             this.tblDocInfo_val2.StylePriority.UseTextAlignment = false;
             this.tblDocInfo_val2.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopRight;
-            this.tblDocInfo_val2.Weight = 108.67D;
+            this.tblDocInfo_val2.Weight = 183D;
             // 
             // tblDocInfo_cap3
             // 
@@ -717,7 +717,7 @@ namespace XtraReportSerialization {
             this.tblDocInfo_cap3.StylePriority.UseFont = false;
             this.tblDocInfo_cap3.StylePriority.UseTextAlignment = false;
             this.tblDocInfo_cap3.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
-            this.tblDocInfo_cap3.Weight = 90D;
+            this.tblDocInfo_cap3.Weight = 95D;
             // 
             // tblDocInfo_val3
             // 
@@ -729,7 +729,7 @@ namespace XtraReportSerialization {
             this.tblDocInfo_val3.StylePriority.UseFont = false;
             this.tblDocInfo_val3.StylePriority.UseTextAlignment = false;
             this.tblDocInfo_val3.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopRight;
-            this.tblDocInfo_val3.Weight = 108.67D;
+            this.tblDocInfo_val3.Weight = 183D;
             // 
             // lblBranchClinic
             // 
@@ -737,11 +737,11 @@ namespace XtraReportSerialization {
             this.lblBranchClinic.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
                         new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(IsNullOrEmpty([sal_branchclinic_docno]), \'\', \'<b>\' + ToStr([branchclinic_dept]) + \' - \' + ToStr([branchclinic_category]) + \':</b> \' + ToStr([branchclinic_desc]))")});
             this.lblBranchClinic.Font = new DevExpress.Drawing.DXFont("DejaVu Sans Condensed", 9F);
-            this.lblBranchClinic.LocationFloat = new DevExpress.Utils.PointFloat(508.33F, 106F);
+            this.lblBranchClinic.LocationFloat = new DevExpress.Utils.PointFloat(426F, 106F);
             this.lblBranchClinic.Multiline = true;
             this.lblBranchClinic.Name = "lblBranchClinic";
             this.lblBranchClinic.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 0, 0, 0, 100F);
-            this.lblBranchClinic.SizeF = new System.Drawing.SizeF(198.67F, 15F);
+            this.lblBranchClinic.SizeF = new System.Drawing.SizeF(278F, 15F);
             this.lblBranchClinic.StylePriority.UseFont = false;
             this.lblBranchClinic.StylePriority.UsePadding = false;
             this.lblBranchClinic.StylePriority.UseTextAlignment = false;
@@ -765,7 +765,7 @@ namespace XtraReportSerialization {
             this.tblDocInfo_cap4.StylePriority.UseFont = false;
             this.tblDocInfo_cap4.StylePriority.UseTextAlignment = false;
             this.tblDocInfo_cap4.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
-            this.tblDocInfo_cap4.Weight = 90D;
+            this.tblDocInfo_cap4.Weight = 95D;
             // 
             // tblDocInfo_val4
             // 
@@ -777,7 +777,7 @@ namespace XtraReportSerialization {
             this.tblDocInfo_val4.StylePriority.UseFont = false;
             this.tblDocInfo_val4.StylePriority.UseTextAlignment = false;
             this.tblDocInfo_val4.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopRight;
-            this.tblDocInfo_val4.Weight = 108.67D;
+            this.tblDocInfo_val4.Weight = 183D;
             // 
             // tblDocInfo_r5
             // 
@@ -797,7 +797,7 @@ namespace XtraReportSerialization {
             this.tblDocInfo_cap5.StylePriority.UseFont = false;
             this.tblDocInfo_cap5.StylePriority.UseTextAlignment = false;
             this.tblDocInfo_cap5.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
-            this.tblDocInfo_cap5.Weight = 90D;
+            this.tblDocInfo_cap5.Weight = 95D;
             // 
             // tblDocInfo_val5
             // 
@@ -809,7 +809,7 @@ namespace XtraReportSerialization {
             this.tblDocInfo_val5.StylePriority.UseFont = false;
             this.tblDocInfo_val5.StylePriority.UseTextAlignment = false;
             this.tblDocInfo_val5.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopRight;
-            this.tblDocInfo_val5.Weight = 108.67D;
+            this.tblDocInfo_val5.Weight = 183D;
             // 
             // tblHeader
             // 
