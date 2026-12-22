@@ -420,7 +420,7 @@ namespace XtraReportSerialization {
             // 
             // TopMargin
             // 
-            this.TopMargin.HeightF = 37F;
+            this.TopMargin.HeightF = 49.2F;
             this.TopMargin.Name = "TopMargin";
             // 
             // PageHeader
@@ -1806,7 +1806,7 @@ namespace XtraReportSerialization {
             this.DataMember = "usp_SI_DocPrint";
             this.DataSource = this.sqlDataSource1;
             this.Font = new DevExpress.Drawing.DXFont("DejaVu Sans Condensed", 9F);
-            this.Margins = new DevExpress.Drawing.DXMargins(59.5F, 60.5F, 37F, 31.4F);
+            this.Margins = new DevExpress.Drawing.DXMargins(59.5F, 60.5F, 49.2F, 31.4F);
             this.Name = "SIDocPrintNoBank";
             this.PageHeight = 1169;
             this.PageWidth = 827;
