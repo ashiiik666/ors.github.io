@@ -1,2 +1,733 @@
-<?xml version="1.0" encoding="utf-8"?>
-<XtraReportsLayoutSerializer SerializerVersion="23.1.5.0" Ref="1" ControlType="DevExpress.XtraReports.UI.XtraReport, DevExpress.XtraReports.v23.1, Version=23.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Name="PWARWADocPrint" PageWidth="827" PageHeight="1169" Version="23.1" DataMember="usp_PWARWA_DocPrint" DataSource="#Ref-68" Font="Segoe UI, 9.75pt" ScriptLanguage="CSharp" ScriptsSource='decimal grpTotal;&#10;&#10;private void xrGroupHeader_BeforePrint(object sender, System.ComponentModel.CancelEventArgs e) {&#10;    grpTotal = 0m;&#10;}&#10;&#10;private void xrDetail_BeforePrint(object sender, System.ComponentModel.CancelEventArgs e) {&#10;    object v = GetCurrentColumnValue("rpdet_amount");&#10;    if (v != null &amp;&amp; v != System.DBNull.Value) grpTotal += System.Convert.ToDecimal(v);&#10;}&#10;&#10;private void xrAllocSub_BeforePrint(object sender, System.ComponentModel.CancelEventArgs e) {&#10;        XRSubreport sub = (XRSubreport)sender;&#10;        XtraReport r = sub.ReportSource;&#10;        if (r == null) throw new System.Exception("Sub report not loaded: check the DOCREPORTS path");&#10;        {&#10;            r.Parameters["pFyCode"].Value = GetCurrentColumnValue("rp_fycode");&#10;            r.Parameters["pDocType"].Value = GetCurrentColumnValue("rp_doctype");&#10;            r.Parameters["pDocNo"].Value = System.Convert.ToString(GetCurrentColumnValue("rp_docno"));&#10;        }&#10;}&#10;&#10;private void xrChequeSub_BeforePrint(object sender, System.ComponentModel.CancelEventArgs e) {&#10;        XRSubreport sub = (XRSubreport)sender;&#10;        XtraReport r = sub.ReportSource;&#10;        if (r == null) throw new System.Exception("Sub report not loaded: check the DOCREPORTS path");&#10;        {&#10;            r.Parameters["pFyCode"].Value = GetCurrentColumnValue("rp_fycode");&#10;            r.Parameters["pDocType"].Value = GetCurrentColumnValue("rp_doctype");&#10;            r.Parameters["pDocNo"].Value = System.Convert.ToString(GetCurrentColumnValue("rp_docno"));&#10;        }&#10;}&#10;&#10;private void xrWords_BeforePrint(object sender, System.ComponentModel.CancelEventArgs e) {&#10;    try { ((XRLabel)sender).Text = ToWords(grpTotal); } catch { ((XRLabel)sender).Text = ""; }&#10;}&#10;&#10;private static string[] ones = { "", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen" };&#10;private static string[] tens = { "", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety" };&#10;&#10;private static string Below1000(long n) {&#10;    string s = "";&#10;    if (n &gt;= 100) { s += ones[n / 100] + " Hundred"; n %= 100; if (n &gt; 0) s += " "; }&#10;    if (n &gt;= 20) { s += tens[n / 10]; if (n % 10 &gt; 0) s += " " + ones[n % 10]; }&#10;    else if (n &gt; 0) s += ones[n];&#10;    return s;&#10;}&#10;&#10;private static string NumberWords(long n) {&#10;    if (n == 0) return "Zero";&#10;    string[] sc = { "", " Thousand", " Million", " Billion" };&#10;    string s = ""; int i = 0;&#10;    while (n &gt; 0) {&#10;        long part = n % 1000;&#10;        if (part &gt; 0) s = Below1000(part) + sc[i] + (s.Length &gt; 0 ? " " + s : "");&#10;        n /= 1000; i++;&#10;    }&#10;    return s;&#10;}&#10;&#10;private static string ToWords(decimal amount) {&#10;    amount = System.Math.Abs(amount);&#10;    long dirhams = (long)System.Math.Floor(amount);&#10;    long fils = (long)System.Math.Round((amount - dirhams) * 100m);&#10;    string s = NumberWords(dirhams) + " Dirhams";&#10;    if (fils &gt; 0) s += " and " + NumberWords(fils) + " Fils";&#10;    return s + " only";&#10;}&#10;' Margins="50, 50, 50, 50" PaperKind="A4"><ComponentStorage><Item1 Ref="68" ObjectType="DevExpress.DataAccess.Sql.SqlDataSource,DevExpress.DataAccess.v23.1" Name="sqlDataSource1" Base64="PFNxbERhdGFTb3VyY2UgTmFtZT0ic3FsRGF0YVNvdXJjZTEiPjxDb25uZWN0aW9uIE5hbWU9ImxvY2FsaG9zdF9GQUNUU0VSUE1PREVSTlZFTkRJTkdfQ29ubmVjdGlvbiIgUHJvdmlkZXJLZXk9Ik1TU3FsU2VydmVyIj48UGFyYW1ldGVycz48UGFyYW1ldGVyIE5hbWU9InNlcnZlciIgVmFsdWU9IllPVVJfU0VSVkVSX05BTUUiIC8+PFBhcmFtZXRlciBOYW1lPSJkYXRhYmFzZSIgVmFsdWU9IkZBQ1RTRVJQTU9ERVJOVkVORElORyIgLz48UGFyYW1ldGVyIE5hbWU9InVzZUludGVncmF0ZWRTZWN1cml0eSIgVmFsdWU9IkZhbHNlIiAvPjxQYXJhbWV0ZXIgTmFtZT0icmVhZCBvbmx5IiBWYWx1ZT0iMSIgLz48UGFyYW1ldGVyIE5hbWU9ImdlbmVyYXRlQ29ubmVjdGlvbkhlbHBlciIgVmFsdWU9ImZhbHNlIiAvPjxQYXJhbWV0ZXIgTmFtZT0idXNlcmlkIiBWYWx1ZT0iIiAvPjxQYXJhbWV0ZXIgTmFtZT0icGFzc3dvcmQiIFZhbHVlPSIiIC8+PC9QYXJhbWV0ZXJzPjwvQ29ubmVjdGlvbj48UXVlcnkgVHlwZT0iU3RvcmVkUHJvY1F1ZXJ5IiBOYW1lPSJ1c3BfUFdBUldBX0RvY1ByaW50Ij48UHJvY05hbWU+dXNwX1BXQVJXQV9Eb2NQcmludDwvUHJvY05hbWU+PFBhcmFtZXRlciBOYW1lPSJAc3RyRnlDb2RlIiBUeXBlPSJTeXN0ZW0uU3RyaW5nIj5DRlk8L1BhcmFtZXRlcj48UGFyYW1ldGVyIE5hbWU9IkBzdHJEb2NUeXBlIiBUeXBlPSJTeXN0ZW0uU3RyaW5nIj5QVjIxPC9QYXJhbWV0ZXI+PFBhcmFtZXRlciBOYW1lPSJAc3RyWG1sRG9jRGV0YWlscyIgVHlwZT0iU3lzdGVtLlN0cmluZyI+Jmx0O0ZBQ1RTJmd0OyZsdDtQQVJBTUVURVJTJmd0OyZsdDtDT0xVTU4xJmd0O1BWMjEmbHQ7L0NPTFVNTjEmZ3Q7Jmx0O0NPTFVNTjImZ3Q7NTYxMyZsdDsvQ09MVU1OMiZndDsmbHQ7Q09MVU1OMyZndDtEZWZhdWx0Jmx0Oy9DT0xVTU4zJmd0OyZsdDsvUEFSQU1FVEVSUyZndDsmbHQ7L0ZBQ1RTJmd0OzwvUGFyYW1ldGVyPjxQYXJhbWV0ZXIgTmFtZT0iQHN0ckxvZ2luSUQiIFR5cGU9IlN5c3RlbS5TdHJpbmciPkZBQ1RTPC9QYXJhbWV0ZXI+PC9RdWVyeT48Q29ubmVjdGlvbk9wdGlvbnMgQ2xvc2VDb25uZWN0aW9uPSJ0cnVlIiBDb21tYW5kVGltZW91dD0iMCIgLz48L1NxbERhdGFTb3VyY2U+" /></ComponentStorage><Parameters><Item1 Ref="56" Description="strFyCode" ValueInfo="CFY" Name="strFyCode" Visible="false" /><Item2 Ref="57" Description="strDocType" ValueInfo="PV21" Name="strDocType" Visible="false" /><Item3 Ref="58" Description="strXmlDocDetails" ValueInfo="" Name="strXmlDocDetails" Visible="false" /><Item4 Ref="59" Description="strLoginID" ValueInfo="FACTS" Name="strLoginID" Visible="false" /></Parameters><Bands><Item1 Ref="60" ControlType="TopMarginBand" Name="TopMargin" HeightF="50" ></Item1><Item2 Ref="61" ControlType="GroupHeaderBand" Name="GroupHeader1" HeightF="290" ><GroupFields><Item1 Ref="65" FieldName="rp_docno" /></GroupFields><Scripts Ref="66" OnBeforePrint="xrGroupHeader_BeforePrint" /><Controls><Item1 Ref="3" ControlType="XRLabel" Name="xrTitle" TextAlignment="MiddleLeft" SizeF="330, 26" LocationFloat="0, 20" Font="Segoe UI, 14pt, style=Bold" Padding="2,2,0,0,100"><ExpressionBindings><Item1 Ref="4" EventName="BeforePrint" PropertyName="Text" Expression="Iif([dm_source_doctype] = 'PWA', 'PAYMENT', 'PAYMENT RECEIPT')" /></ExpressionBindings></Item1><Item2 Ref="5" ControlType="XRLabel" Name="xrDocNo" TextAlignment="MiddleLeft" SizeF="330, 18" LocationFloat="0, 46" Font="Segoe UI, 8.25pt, style=Bold" Padding="2,2,0,0,100"><ExpressionBindings><Item1 Ref="6" EventName="BeforePrint" PropertyName="Text" Expression="'# ' + Iif([dm_source_doctype] = 'PWA', 'PAY-', 'REC-') + [rp_docno]" /></ExpressionBindings></Item2><Item3 Ref="2" ControlType="XRPictureBox" Name="xrLogo" SizeF="160, 65" LocationFloat="567, 4" Sizing="ZoomImage" ImageAlignment="MiddleRight" ImageSource="img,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" /><Item4 Ref="7" ControlType="XRLabel" Name="xrCompany" TextAlignment="MiddleRight" SizeF="377, 16" LocationFloat="350, 70" Font="Segoe UI, 8.25pt, style=Bold" Padding="2,2,0,0,100" Text="MODERN VENDING MACHINES L.L.C" /><Item5 Ref="8" ControlType="XRLabel" Name="xrCompAddr" TextAlignment="TopRight" SizeF="377, 84" LocationFloat="350, 86" Font="Segoe UI, 8pt" Padding="2,2,0,0,100" Text="P.O.Box:120691&#10;Al Qusais Industrial Area 1&#10;Tel: 04 2676393&#10;Dubai&#10;United Arab Emirates&#10;TRN : 100001866100003" Multiline="true" /><Item6 Ref="9" ControlType="XRLabel" Name="xrCustCap" TextAlignment="MiddleLeft" SizeF="320, 16" LocationFloat="0, 120" Font="Segoe UI, 8.25pt, style=Bold" Padding="2,2,0,0,100"><ExpressionBindings><Item1 Ref="10" EventName="BeforePrint" PropertyName="Text" Expression="Iif([dm_source_doctype] = 'PWA', 'Supplier:', 'Customer:')" /></ExpressionBindings></Item6><Item7 Ref="11" ControlType="XRLabel" Name="xrCustomer" TextAlignment="TopLeft" SizeF="320, 100" LocationFloat="0, 136" Font="Segoe UI, 8pt" Padding="2,2,0,0,100" Multiline="true"><ExpressionBindings><Item1 Ref="12" EventName="BeforePrint" PropertyName="Text" Expression="[acmst_address]" /></ExpressionBindings></Item7><Item8 Ref="13" ControlType="XRLabel" Name="xrDateCap" TextAlignment="MiddleRight" SizeF="120, 18" LocationFloat="330, 180" Font="Segoe UI, 9pt, style=Bold" Padding="2,2,0,0,100" Text="Date :" /><Item9 Ref="14" ControlType="XRLabel" Name="xrDate" TextAlignment="MiddleRight" SizeF="277, 18" LocationFloat="450, 180" Font="Segoe UI, 9pt, style=Bold" Padding="2,2,0,0,100"><ExpressionBindings><Item1 Ref="15" EventName="BeforePrint" PropertyName="Text" Expression="FormatString('{0:dd/MM/yyyy}', [rp_docdate])" /></ExpressionBindings></Item9><Item10 Ref="16" ControlType="XRLabel" Name="xrAccCap" TextAlignment="MiddleRight" SizeF="120, 18" LocationFloat="330, 198" Font="Segoe UI, 9pt, style=Bold" Padding="2,2,0,0,100" Text="Account :" /><Item11 Ref="17" ControlType="XRLabel" Name="xrAccount" TextAlignment="MiddleRight" SizeF="277, 18" LocationFloat="450, 198" Font="Segoe UI, 9pt, style=Bold" Padding="2,2,0,0,100"><ExpressionBindings><Item1 Ref="18" EventName="BeforePrint" PropertyName="Text" Expression="Iif(IsNullOrEmpty([depositbank]), [chequebank], [depositbank])" /></ExpressionBindings></Item11><Item12 Ref="19" ControlType="XRLabel" Name="xrModeCap" TextAlignment="MiddleRight" SizeF="120, 18" LocationFloat="330, 216" Font="Segoe UI, 9pt, style=Bold" Padding="2,2,0,0,100" Text="Payment Method :" /><Item13 Ref="20" ControlType="XRLabel" Name="xrMode" TextAlignment="MiddleRight" SizeF="277, 18" LocationFloat="450, 216" Font="Segoe UI, 9pt, style=Bold" Padding="2,2,0,0,100"><ExpressionBindings><Item1 Ref="21" EventName="BeforePrint" PropertyName="Text" Expression="[rp_mode]" /></ExpressionBindings></Item13><Item14 Ref="22" ControlType="XRLabel" Name="xrAmtCap" TextAlignment="MiddleRight" SizeF="120, 18" LocationFloat="330, 234" Font="Segoe UI, 9pt, style=Bold" Padding="2,2,0,0,100" Text="Amount :" /><Item15 Ref="23" ControlType="XRLabel" Name="xrAmt" TextAlignment="MiddleRight" SizeF="277, 18" LocationFloat="450, 234" Font="Segoe UI, 9pt, style=Bold" Padding="2,2,0,0,100"><ExpressionBindings><Item1 Ref="24" EventName="BeforePrint" PropertyName="Text" Expression="[rp_curr_docno] + ' ' + FormatString('{0:#,##0.00}', Abs(Iif(IsNull([rp_total_fcamount]) Or [rp_total_fcamount] = 0, Iif(IsNull([rp_total_amount]) Or [rp_total_amount] = 0, Iif(IsNull([rp_fcamount]) Or [rp_fcamount] = 0, Iif(IsNull([rp_amount]) Or [rp_amount] = 0, [rpdet_amount], [rp_amount]), [rp_fcamount]), [rp_total_amount]), [rp_total_fcamount])))" /></ExpressionBindings></Item15><Item16 Ref="25" ControlType="XRSubreport" Name="xrAllocSub" LocationFloat="0, 262" SizeF="727, 24" CanGrow="true" ReportSourceUrl="~\DOCREPORTS\AllocSubReport.repx"><Scripts Ref="26" OnBeforePrint="xrAllocSub_BeforePrint" /></Item16></Controls></Item2><Item3 Ref="62" ControlType="DetailBand" Name="Detail" HeightF="0" ><Scripts Ref="67" OnBeforePrint="xrDetail_BeforePrint" /></Item3><Item4 Ref="63" ControlType="GroupFooterBand" Name="GroupFooter1" HeightF="390" ><Controls><Item1 Ref="27" ControlType="XRLabel" Name="xrNarrCap" TextAlignment="MiddleLeft" SizeF="380, 16" LocationFloat="0, 10" Font="Segoe UI, 8.25pt, style=Bold" Padding="2,2,0,0,100" Text="Narration" /><Item2 Ref="28" ControlType="XRLabel" Name="xrNarr" TextAlignment="TopLeft" SizeF="380, 32" LocationFloat="0, 26" Font="Segoe UI, 8pt" Padding="2,2,0,0,100" Multiline="true"><ExpressionBindings><Item1 Ref="29" EventName="BeforePrint" PropertyName="Text" Expression="[rp_narration]" /></ExpressionBindings></Item2><Item3 Ref="30" ControlType="XRLabel" Name="xrSubCap" TextAlignment="MiddleRight" SizeF="130, 20" LocationFloat="500, 10" Font="Segoe UI, 8.25pt" Padding="2,2,0,0,100"><ExpressionBindings><Item1 Ref="31" EventName="BeforePrint" PropertyName="Text" Expression="Iif(Abs(Iif(IsNull([rp_adv_fcamount]) Or [rp_adv_fcamount] = 0, Iif(IsNull([rp_adv_amount]) Or [rp_adv_amount] = 0, Iif(IsNull([rpdet_adv_fcamount]) Or [rpdet_adv_fcamount] = 0, 0, [rpdet_adv_fcamount]), [rp_adv_amount]), [rp_adv_fcamount])) &gt; 0, 'Settled Amount', 'Subtotal')" /></ExpressionBindings></Item3><Item4 Ref="32" ControlType="XRLabel" Name="xrSubtotal" TextAlignment="MiddleRight" SizeF="97, 20" LocationFloat="630, 10" Font="Segoe UI, 8.25pt" Padding="2,2,0,0,100" Borders="Bottom" BorderWidth="1" BorderColor="Black"><ExpressionBindings><Item1 Ref="33" EventName="BeforePrint" PropertyName="Text" Expression="FormatString('{0:#,##0.00}', Abs(sumSum([rpdet_amount])) - Abs(Iif(IsNull([rp_adv_fcamount]) Or [rp_adv_fcamount] = 0, Iif(IsNull([rp_adv_amount]) Or [rp_adv_amount] = 0, Iif(IsNull([rpdet_adv_fcamount]) Or [rpdet_adv_fcamount] = 0, 0, [rpdet_adv_fcamount]), [rp_adv_amount]), [rp_adv_fcamount])))" /></ExpressionBindings><Summary Ref="34" Running="Group" /></Item4><Item5 Ref="35" ControlType="XRLabel" Name="xrAdvCap" TextAlignment="MiddleRight" SizeF="130, 20" LocationFloat="500, 30" Font="Segoe UI, 8.25pt" Padding="2,2,0,0,100"><ExpressionBindings><Item1 Ref="36" EventName="BeforePrint" PropertyName="Text" Expression="Iif(Abs(Iif(IsNull([rp_adv_fcamount]) Or [rp_adv_fcamount] = 0, Iif(IsNull([rp_adv_amount]) Or [rp_adv_amount] = 0, Iif(IsNull([rpdet_adv_fcamount]) Or [rpdet_adv_fcamount] = 0, 0, [rpdet_adv_fcamount]), [rp_adv_amount]), [rp_adv_fcamount])) &gt; 0, 'Advance / On Account', '')" /></ExpressionBindings></Item5><Item6 Ref="37" ControlType="XRLabel" Name="xrAdv" TextAlignment="MiddleRight" SizeF="97, 20" LocationFloat="630, 30" Font="Segoe UI, 8.25pt" Padding="2,2,0,0,100"><ExpressionBindings><Item1 Ref="38" EventName="BeforePrint" PropertyName="Text" Expression="Iif(Abs(Iif(IsNull([rp_adv_fcamount]) Or [rp_adv_fcamount] = 0, Iif(IsNull([rp_adv_amount]) Or [rp_adv_amount] = 0, Iif(IsNull([rpdet_adv_fcamount]) Or [rpdet_adv_fcamount] = 0, 0, [rpdet_adv_fcamount]), [rp_adv_amount]), [rp_adv_fcamount])) &gt; 0, FormatString('{0:#,##0.00}', Abs(Iif(IsNull([rp_adv_fcamount]) Or [rp_adv_fcamount] = 0, Iif(IsNull([rp_adv_amount]) Or [rp_adv_amount] = 0, Iif(IsNull([rpdet_adv_fcamount]) Or [rpdet_adv_fcamount] = 0, 0, [rpdet_adv_fcamount]), [rp_adv_amount]), [rp_adv_fcamount]))), '')" /></ExpressionBindings></Item6><Item7 Ref="39" ControlType="XRLabel" Name="xrTotCap" TextAlignment="MiddleRight" SizeF="130, 20" LocationFloat="500, 50" Font="Segoe UI, 8.25pt, style=Bold" Padding="2,2,0,0,100" Text="Total" /><Item8 Ref="40" ControlType="XRLabel" Name="xrTotal" TextAlignment="MiddleRight" SizeF="97, 20" LocationFloat="630, 50" Font="Segoe UI, 8.25pt, style=Bold" Padding="2,2,0,0,100"><ExpressionBindings><Item1 Ref="41" EventName="BeforePrint" PropertyName="Text" Expression="[rp_curr_docno] + ' ' + FormatString('{0:#,##0.00}', Abs(sumSum([rpdet_amount])))" /></ExpressionBindings><Summary Ref="42" Running="Group" /></Item8><Item9 Ref="43" ControlType="XRLabel" Name="xrWordsCap" TextAlignment="MiddleLeft" SizeF="380, 16" LocationFloat="0, 74" Font="Segoe UI, 8.25pt, style=Bold" Padding="2,2,0,0,100" Text="Amount in words:" /><Item10 Ref="44" ControlType="XRLabel" Name="xrWords" TextAlignment="TopLeft" SizeF="380, 34" LocationFloat="0, 90" Font="Segoe UI, 8pt" Padding="2,2,0,0,100" Text="" Multiline="true"><Scripts Ref="45" OnBeforePrint="xrWords_BeforePrint" /></Item10><Item11 Ref="46" ControlType="XRSubreport" Name="xrChequeSub" LocationFloat="0, 125" SizeF="727, 80" CanGrow="false" ReportSourceUrl="~\DOCREPORTS\ChequeSubReport.repx"><Scripts Ref="47" OnBeforePrint="xrChequeSub_BeforePrint" /></Item11><Item12 Ref="48" ControlType="XRLabel" Name="xrTerms" TextAlignment="MiddleLeft" SizeF="727, 18" LocationFloat="0, 220" Font="Segoe UI, 7.5pt, style=Bold" Padding="2,2,0,0,100" Borders="Bottom" BorderWidth="1" BorderColor="Black" Text="T  E  R  M  S" /><Item13 Ref="49" ControlType="XRLabel" Name="xrRecv" TextAlignment="MiddleLeft" SizeF="230, 18" LocationFloat="0, 272" Font="Segoe UI, 8pt" Padding="2,2,0,0,100" Text="RECEIVED CASH / CHEQUE:" /><Item14 Ref="50" ControlType="XRLabel" Name="xrRecvLine" TextAlignment="MiddleLeft" SizeF="230, 18" LocationFloat="230, 272" Font="Segoe UI, 9pt" Padding="2,2,0,0,100" Borders="Bottom" BorderWidth="1" BorderColor="Black" Text="" /><Item15 Ref="51" ControlType="XRLabel" Name="xrSign" TextAlignment="MiddleLeft" SizeF="230, 18" LocationFloat="0, 290" Font="Segoe UI, 8pt" Padding="2,2,0,0,100" Text="SIGNATURE" /><Item16 Ref="52" ControlType="XRLabel" Name="xrNameCap" TextAlignment="MiddleLeft" SizeF="70, 18" LocationFloat="0, 324" Font="Segoe UI, 8pt, style=Bold" Padding="2,2,0,0,100" Text="NAME :" /><Item17 Ref="53" ControlType="XRLabel" Name="xrNameLine" TextAlignment="MiddleLeft" SizeF="220, 18" LocationFloat="70, 324" Font="Segoe UI, 9pt" Padding="2,2,0,0,100" Borders="Bottom" BorderWidth="1" BorderColor="Black" Text="" /><Item18 Ref="54" ControlType="XRLabel" Name="xrMobCap" TextAlignment="MiddleLeft" SizeF="70, 18" LocationFloat="0, 354" Font="Segoe UI, 8pt, style=Bold" Padding="2,2,0,0,100" Text="MOBILE :" /><Item19 Ref="55" ControlType="XRLabel" Name="xrMobLine" TextAlignment="MiddleLeft" SizeF="220, 18" LocationFloat="70, 354" Font="Segoe UI, 9pt" Padding="2,2,0,0,100" Borders="Bottom" BorderWidth="1" BorderColor="Black" Text="" /></Controls></Item4><Item5 Ref="64" ControlType="BottomMarginBand" Name="BottomMargin" HeightF="50" ></Item5></Bands></XtraReportsLayoutSerializer>
+/// <XRTypeInfo>
+///   <AssemblyFullName>DevExpress.XtraReports.v23.1, Version=23.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a</AssemblyFullName>
+///   <AssemblyLocation>C:\WINDOWS\Microsoft.Net\assembly\GAC_MSIL\DevExpress.XtraReports.v23.1\v4.0_23.1.5.0__b88d1754d700e49a\DevExpress.XtraReports.v23.1.dll</AssemblyLocation>
+///   <TypeName>DevExpress.XtraReports.UI.XtraReport</TypeName>
+///   <Localization>en-US</Localization>
+///   <Version>23.1</Version>
+///   <Resources>
+///     <Resource Name="XtraReportSerialization.PWARWADocPrint">
+/// zsrvvgEAAACRAAAAbFN5c3RlbS5SZXNvdXJjZXMuUmVzb3VyY2VSZWFkZXIsIG1zY29ybGliLCBWZXJzaW9uPTQuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjc3YTVjNTYxOTM0ZTA4OSNTeXN0ZW0uUmVzb3VyY2VzLlJ1bnRpbWVSZXNvdXJjZVNldAIAAAAHAAAAAAAAAFBBRFBBRFCSgu+VSF5ywXBu0c5HxxXk2VNVFmC6thyXlStvKwAAAAAAAADQAAAANAEAAJsAAABgAAAA+QAAAF8CAAAmJAB0AGgAaQBzAC4AUwBjAHIAaQBwAHQAcwBTAG8AdQByAGMAZQAAAAAAMHgAcgBBAGQAdgAuAEUAeABwAHIAZQBzAHMAaQBvAG4AQgBpAG4AZABpAG4AZwBzANQLAAA2eAByAEEAZAB2AEMAYQBwAC4ARQB4AHAAcgBlAHMAcwBpAG8AbgBCAGkA
+/// bgBkAGkAbgBnAHMA3g0AADB4AHIAQQBtAHQALgBFAHgAcAByAGUAcwBzAGkAbwBuAEIAaQBuAGQAaQBuAGcAcwDzDgAAJHgAcgBMAG8AZwBvAC4ASQBtAGEAZwBlAFMAbwB1AHIAYwBlAFcQAAA2eAByAFMAdQBiAEMAYQBwAC4ARQB4AHAAcgBlAHMAcwBpAG8AbgBCAGkAbgBkAGkAbgBnAHMAEkgAADp4AHIAUwB1AGIAdABvAHQAYQBsAC4ARQB4AHAAcgBlAHMAcwBpAG8AbgBCAGkAbgBkAGkAbgBnAHMAKUkAAAHRF2RlY2ltYWwgZ3JwVG90YWw7Cgpwcml2YXRlIHZvaWQgeHJHcm91cEhlYWRlcl9CZWZvcmVQcmludChvYmplY3Qgc2VuZGVyLCBTeXN0ZW0uQ29tcG9uZW50TW9kZWwuQ2FuY2VsRXZlbnRBcmdzIGUpIHsKICAgIGdycFRvdGFsID0gMG07Cn0KCnBy
+/// aXZhdGUgdm9pZCB4ckRldGFpbF9CZWZvcmVQcmludChvYmplY3Qgc2VuZGVyLCBTeXN0ZW0uQ29tcG9uZW50TW9kZWwuQ2FuY2VsRXZlbnRBcmdzIGUpIHsKICAgIG9iamVjdCB2ID0gR2V0Q3VycmVudENvbHVtblZhbHVlKCJycGRldF9hbW91bnQiKTsKICAgIGlmICh2ICE9IG51bGwgJiYgdiAhPSBTeXN0ZW0uREJOdWxsLlZhbHVlKSBncnBUb3RhbCArPSBTeXN0ZW0uQ29udmVydC5Ub0RlY2ltYWwodik7Cn0KCnByaXZhdGUgdm9pZCB4ckFsbG9jU3ViX0JlZm9yZVByaW50KG9iamVjdCBzZW5kZXIsIFN5c3RlbS5Db21wb25lbnRNb2RlbC5DYW5jZWxFdmVudEFyZ3MgZSkgewogICAgICAgIFhSU3VicmVwb3J0IHN1YiA9IChYUlN1YnJlcG9ydClzZW5kZXI7
+/// CiAgICAgICAgWHRyYVJlcG9ydCByID0gc3ViLlJlcG9ydFNvdXJjZTsKICAgICAgICBpZiAociA9PSBudWxsKSB0aHJvdyBuZXcgU3lzdGVtLkV4Y2VwdGlvbigiU3ViIHJlcG9ydCBub3QgbG9hZGVkOiBjaGVjayB0aGUgRE9DUkVQT1JUUyBwYXRoIik7CiAgICAgICAgewogICAgICAgICAgICByLlBhcmFtZXRlcnNbInBGeUNvZGUiXS5WYWx1ZSA9IEdldEN1cnJlbnRDb2x1bW5WYWx1ZSgicnBfZnljb2RlIik7CiAgICAgICAgICAgIHIuUGFyYW1ldGVyc1sicERvY1R5cGUiXS5WYWx1ZSA9IEdldEN1cnJlbnRDb2x1bW5WYWx1ZSgicnBfZG9jdHlwZSIpOwogICAgICAgICAgICByLlBhcmFtZXRlcnNbInBEb2NObyJdLlZhbHVlID0gU3lzdGVtLkNvbnZlcnQu
+/// VG9TdHJpbmcoR2V0Q3VycmVudENvbHVtblZhbHVlKCJycF9kb2NubyIpKTsKICAgICAgICB9Cn0KCnByaXZhdGUgdm9pZCB4ckNoZXF1ZVN1Yl9CZWZvcmVQcmludChvYmplY3Qgc2VuZGVyLCBTeXN0ZW0uQ29tcG9uZW50TW9kZWwuQ2FuY2VsRXZlbnRBcmdzIGUpIHsKICAgICAgICBYUlN1YnJlcG9ydCBzdWIgPSAoWFJTdWJyZXBvcnQpc2VuZGVyOwogICAgICAgIFh0cmFSZXBvcnQgciA9IHN1Yi5SZXBvcnRTb3VyY2U7CiAgICAgICAgaWYgKHIgPT0gbnVsbCkgdGhyb3cgbmV3IFN5c3RlbS5FeGNlcHRpb24oIlN1YiByZXBvcnQgbm90IGxvYWRlZDogY2hlY2sgdGhlIERPQ1JFUE9SVFMgcGF0aCIpOwogICAgICAgIHsKICAgICAgICAgICAgci5QYXJhbWV0
+/// ZXJzWyJwRnlDb2RlIl0uVmFsdWUgPSBHZXRDdXJyZW50Q29sdW1uVmFsdWUoInJwX2Z5Y29kZSIpOwogICAgICAgICAgICByLlBhcmFtZXRlcnNbInBEb2NUeXBlIl0uVmFsdWUgPSBHZXRDdXJyZW50Q29sdW1uVmFsdWUoInJwX2RvY3R5cGUiKTsKICAgICAgICAgICAgci5QYXJhbWV0ZXJzWyJwRG9jTm8iXS5WYWx1ZSA9IFN5c3RlbS5Db252ZXJ0LlRvU3RyaW5nKEdldEN1cnJlbnRDb2x1bW5WYWx1ZSgicnBfZG9jbm8iKSk7CiAgICAgICAgfQp9Cgpwcml2YXRlIHZvaWQgeHJXb3Jkc19CZWZvcmVQcmludChvYmplY3Qgc2VuZGVyLCBTeXN0ZW0uQ29tcG9uZW50TW9kZWwuQ2FuY2VsRXZlbnRBcmdzIGUpIHsKICAgIHRyeSB7ICgoWFJMYWJlbClzZW5kZXIp
+/// LlRleHQgPSBUb1dvcmRzKGdycFRvdGFsKTsgfSBjYXRjaCB7ICgoWFJMYWJlbClzZW5kZXIpLlRleHQgPSAiIjsgfQp9Cgpwcml2YXRlIHN0YXRpYyBzdHJpbmdbXSBvbmVzID0geyAiIiwgIk9uZSIsICJUd28iLCAiVGhyZWUiLCAiRm91ciIsICJGaXZlIiwgIlNpeCIsICJTZXZlbiIsICJFaWdodCIsICJOaW5lIiwgIlRlbiIsICJFbGV2ZW4iLCAiVHdlbHZlIiwgIlRoaXJ0ZWVuIiwgIkZvdXJ0ZWVuIiwgIkZpZnRlZW4iLCAiU2l4dGVlbiIsICJTZXZlbnRlZW4iLCAiRWlnaHRlZW4iLCAiTmluZXRlZW4iIH07CnByaXZhdGUgc3RhdGljIHN0cmluZ1tdIHRlbnMgPSB7ICIiLCAiIiwgIlR3ZW50eSIsICJUaGlydHkiLCAiRm9ydHkiLCAiRmlmdHkiLCAiU2l4
+/// dHkiLCAiU2V2ZW50eSIsICJFaWdodHkiLCAiTmluZXR5IiB9OwoKcHJpdmF0ZSBzdGF0aWMgc3RyaW5nIEJlbG93MTAwMChsb25nIG4pIHsKICAgIHN0cmluZyBzID0gIiI7CiAgICBpZiAobiA+PSAxMDApIHsgcyArPSBvbmVzW24gLyAxMDBdICsgIiBIdW5kcmVkIjsgbiAlPSAxMDA7IGlmIChuID4gMCkgcyArPSAiICI7IH0KICAgIGlmIChuID49IDIwKSB7IHMgKz0gdGVuc1tuIC8gMTBdOyBpZiAobiAlIDEwID4gMCkgcyArPSAiICIgKyBvbmVzW24gJSAxMF07IH0KICAgIGVsc2UgaWYgKG4gPiAwKSBzICs9IG9uZXNbbl07CiAgICByZXR1cm4gczsKfQoKcHJpdmF0ZSBzdGF0aWMgc3RyaW5nIE51bWJlcldvcmRzKGxvbmcgbikgewogICAgaWYgKG4gPT0g
+/// MCkgcmV0dXJuICJaZXJvIjsKICAgIHN0cmluZ1tdIHNjID0geyAiIiwgIiBUaG91c2FuZCIsICIgTWlsbGlvbiIsICIgQmlsbGlvbiIgfTsKICAgIHN0cmluZyBzID0gIiI7IGludCBpID0gMDsKICAgIHdoaWxlIChuID4gMCkgewogICAgICAgIGxvbmcgcGFydCA9IG4gJSAxMDAwOwogICAgICAgIGlmIChwYXJ0ID4gMCkgcyA9IEJlbG93MTAwMChwYXJ0KSArIHNjW2ldICsgKHMuTGVuZ3RoID4gMCA/ICIgIiArIHMgOiAiIik7CiAgICAgICAgbiAvPSAxMDAwOyBpKys7CiAgICB9CiAgICByZXR1cm4gczsKfQoKcHJpdmF0ZSBzdGF0aWMgc3RyaW5nIFRvV29yZHMoZGVjaW1hbCBhbW91bnQpIHsKICAgIGFtb3VudCA9IFN5c3RlbS5NYXRoLkFicyhhbW91bnQp
+/// OwogICAgbG9uZyBkaXJoYW1zID0gKGxvbmcpU3lzdGVtLk1hdGguRmxvb3IoYW1vdW50KTsKICAgIGxvbmcgZmlscyA9IChsb25nKVN5c3RlbS5NYXRoLlJvdW5kKChhbW91bnQgLSBkaXJoYW1zKSAqIDEwMG0pOwogICAgc3RyaW5nIHMgPSBOdW1iZXJXb3JkcyhkaXJoYW1zKSArICIgRGlyaGFtcyI7CiAgICBpZiAoZmlscyA+IDApIHMgKz0gIiBhbmQgIiArIE51bWJlcldvcmRzKGZpbHMpICsgIiBGaWxzIjsKICAgIHJldHVybiBzICsgIiBvbmx5IjsKfQoBhwRJaWYoQWJzKElpZihJc051bGwoW3JwX2Fkdl9mY2Ftb3VudF0pIE9yIFtycF9hZHZfZmNhbW91bnRdID0gMCwgSWlmKElzTnVsbChbcnBfYWR2X2Ftb3VudF0pIE9yIFtycF9hZHZfYW1vdW50XSA9
+/// IDAsIElpZihJc051bGwoW3JwZGV0X2Fkdl9mY2Ftb3VudF0pIE9yIFtycGRldF9hZHZfZmNhbW91bnRdID0gMCwgMCwgW3JwZGV0X2Fkdl9mY2Ftb3VudF0pLCBbcnBfYWR2X2Ftb3VudF0pLCBbcnBfYWR2X2ZjYW1vdW50XSkpID4gMCwgRm9ybWF0U3RyaW5nKCd7MDojLCMjMC4wMH0nLCBBYnMoSWlmKElzTnVsbChbcnBfYWR2X2ZjYW1vdW50XSkgT3IgW3JwX2Fkdl9mY2Ftb3VudF0gPSAwLCBJaWYoSXNOdWxsKFtycF9hZHZfYW1vdW50XSkgT3IgW3JwX2Fkdl9hbW91bnRdID0gMCwgSWlmKElzTnVsbChbcnBkZXRfYWR2X2ZjYW1vdW50XSkgT3IgW3JwZGV0X2Fkdl9mY2Ftb3VudF0gPSAwLCAwLCBbcnBkZXRfYWR2X2ZjYW1vdW50XSksIFtycF9hZHZfYW1v
+/// dW50XSksIFtycF9hZHZfZmNhbW91bnRdKSkpLCAnJykBkgJJaWYoQWJzKElpZihJc051bGwoW3JwX2Fkdl9mY2Ftb3VudF0pIE9yIFtycF9hZHZfZmNhbW91bnRdID0gMCwgSWlmKElzTnVsbChbcnBfYWR2X2Ftb3VudF0pIE9yIFtycF9hZHZfYW1vdW50XSA9IDAsIElpZihJc051bGwoW3JwZGV0X2Fkdl9mY2Ftb3VudF0pIE9yIFtycGRldF9hZHZfZmNhbW91bnRdID0gMCwgMCwgW3JwZGV0X2Fkdl9mY2Ftb3VudF0pLCBbcnBfYWR2X2Ftb3VudF0pLCBbcnBfYWR2X2ZjYW1vdW50XSkpID4gMCwgJ0FkdmFuY2UgLyBPbiBBY2NvdW50JywgJycpAeECW3JwX2N1cnJfZG9jbm9dICsgJyAnICsgRm9ybWF0U3RyaW5nKCd7MDojLCMjMC4wMH0nLCBBYnMoSWlmKElz
+/// TnVsbChbcnBfdG90YWxfZmNhbW91bnRdKSBPciBbcnBfdG90YWxfZmNhbW91bnRdID0gMCwgSWlmKElzTnVsbChbcnBfdG90YWxfYW1vdW50XSkgT3IgW3JwX3RvdGFsX2Ftb3VudF0gPSAwLCBJaWYoSXNOdWxsKFtycF9mY2Ftb3VudF0pIE9yIFtycF9mY2Ftb3VudF0gPSAwLCBJaWYoSXNOdWxsKFtycF9hbW91bnRdKSBPciBbcnBfYW1vdW50XSA9IDAsIFtycGRldF9hbW91bnRdLCBbcnBfYW1vdW50XSksIFtycF9mY2Ftb3VudF0pLCBbcnBfdG90YWxfYW1vdW50XSksIFtycF90b3RhbF9mY2Ftb3VudF0pKSkBuG8vOWovNEFBUVNrWkpSZ0FCQVFFQVlBQmdBQUQvMndCREFBSUJBUUlCQVFJQ0FnSUNBZ0lDQXdVREF3TURBd1lFQkFNRkJ3WUhCd2NHQndjSUNR
+/// c0pDQWdLQ0FjSENnMEtDZ3NNREF3TUJ3a09EdzBNRGdzTURBei8yd0JEQVFJQ0FnTURBd1lEQXdZTUNBY0lEQXdNREF3TURBd01EQXdNREF3TURBd01EQXdNREF3TURBd01EQXdNREF3TURBd01EQXdNREF3TURBd01EQXdNREF6L3dBQVJDQUJ4QVJnREFTSUFBaEVCQXhFQi84UUFId0FBQVFVQkFRRUJBUUVBQUFBQUFBQUFBQUVDQXdRRkJnY0lDUW9MLzhRQXRSQUFBZ0VEQXdJRUF3VUZCQVFBQUFGOUFRSURBQVFSQlJJaE1VRUdFMUZoQnlKeEZES0JrYUVJSTBLeHdSVlMwZkFrTTJKeWdna0tGaGNZR1JvbEppY29LU28wTlRZM09EazZRMFJGUmtkSVNVcFRWRlZXVjFoWldtTmtaV1puYUdscWMzUjFkbmQ0ZVhxRGhJV0doNGlKaXBLVGxKV1dsNWlabXFLanBLV21w
+/// NmlwcXJLenRMVzJ0N2k1dXNMRHhNWEd4OGpKeXRMVDFOWFcxOWpaMnVIaTQrVGw1dWZvNmVyeDh2UDA5ZmIzK1BuNi84UUFId0VBQXdFQkFRRUJBUUVCQVFBQUFBQUFBQUVDQXdRRkJnY0lDUW9MLzhRQXRSRUFBZ0VDQkFRREJBY0ZCQVFBQVFKM0FBRUNBeEVFQlNFeEJoSkJVUWRoY1JNaU1vRUlGRUtSb2JIQkNTTXpVdkFWWW5MUkNoWWtOT0VsOFJjWUdSb21KeWdwS2pVMk56ZzVPa05FUlVaSFNFbEtVMVJWVmxkWVdWcGpaR1ZtWjJocGFuTjBkWFozZUhsNmdvT0VoWWFIaUltS2twT1VsWmFYbUptYW9xT2twYWFucUttcXNyTzB0YmEzdUxtNndzUEV4Y2JIeU1uSzB0UFUxZGJYMk5uYTR1UGs1ZWJuNk9ucTh2UDA5ZmIzK1BuNi85b0FEQU1CQUFJUkF4RUFQd0Q5
+/// L0tLS0tBQ2lxZXN5eVFhWGRTUnNWZFlIWlNPeENuRmZ6aytDditDb254MitJdWl6YXRiL0FCYzhhMjhjbW9YZHVZVnVsSWdNVTdwdCs3N1Y1T2I1dEhMNFJxVkl1U2J0cGJSL1B2cjl4K2srR2ZocmllTk1aV3dPRHhFS1ZTbkZUdFBtOTZON08zS244TGF2ZTI2dDFQNlFxSy9MRC9naG4rM3I0MitLUHg1OFVlQWZpRjR1MVh4UkpxdW5McWVqUzZqS0hraWVJNG1qWEFIQlZsYkgrelg2bktkeTF0bHVZMDhiUVZlbm90Vlo3cXg1WEgzQStONFR6aWVUNDZTbEtLakpTamZsa3BLNmF1azlIZFBUZE1XaWpOZmp6L3dXSi80S0pmRVRRUDJ6cjN3ZjhQZkhXdGVGOUc4RzJFTnRlSnBzcW9MbTlreTdseVFjbFZLcjdZcWMwelNuZ0tQdHFpdnFra3QveDhqbzhPL0Q3SDhZNW84
+/// cndFb3djWU9jcFN2eXBLeTFzbTlXMGxwMVAyR29yK2ZuOW4zL0FJS1NmR3EzL2F4K0RtajZ0OFV2RjJyV2ZpenhqWjZUTFl6M0srWGN4T1NaQXcyOGdBYy9XdjZCcVdWWmxISFVmYlFpNHE5dGJhL2NWNGpjQTF1RU16amxPS3J3cTFPUlRmSnpXanpOMlQ1a3RXbGYwYTdoUlJSWHBud0lVVVVVQUZGRkZBQlJSUm1nQW9vb29BS0tLS0FDaWlqTkFCUlJSUUFVVVVab0FLS00wVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFGWFhQK1FMZWY5Y0gvd0RRVFg4ZS93Q3hYOFRQdFh4SytKWGc2YVQ1cmZXN3ZVN0pXUGJ6bVdSUVArK1QrSnIrd2pYUCtRTGVmOWNIL3dEUVRYOE4vZy80bXQ4SXYyeTc3V3R4VzNqOFJYY04xencwTWs3cStmb0RuOEs4dk9zRjlhd1U2UzN0ZGVxMVgr
+/// UitqZUV2Rm4rcnZGV0V6S2J0VDV1U2YrQ2Z1eWZ5dnplcVIrcHY3S1B4dm0vWnQvYWU4Q2VPSTVESEZvZXJSQzh4L0hheW55NWdmYmF4UDRWL1NQcDk5RHFWaERjMjhpeVFYRWF5eHVEd3lzTWdqOERYOHU5N2JSM2NFa1NzSGltVENzT2pLd3lDSy9lMy9na0grME0zN1JIN0NYZys4dXAvUDFqdzlHMmc2aVNjdDV0djhxay83eWJEK05mSThGWXkwNTRXWFgzbDZxeWY2ZmNmMHg5TExoZjJtRXdmRU5KYXdib3pmbEs4b1AwVFUxLzI4ajZFK0l2amV6K0duZ0xXdkVXb1NySFk2Rll6WDg3RTRBU05DNS9sWDgwM2ovNGdYdnhmK0lYaUR4ZHFMR1MrOFVhblBxY3BicVBNY2xSK0M0RmZzNS93WGsrUGpmQ1g5aUc2OFBXczNsNnA4UXI2UFJvZ0RodklCOHljai9nS2dmOEFB
+/// cS9FSFh2RUZyNE84T1grclhSQzJlazJ6M0w1NCtWRnlCL0tzdU1zVTZtSmhoWWZaVi9tOXZ3L005RDZLL0RzTURrbUw0aXhQdSsxbHlwdnBUcHE4bjZPVDEvd2VSeG53RytKYStKUCtDMTM3Ty9ocTNrM1cvaHZ4TmFlYUFlRFBJZHpma05vL092Nnk2L2k0LzRKSytLN2p4ei9BTUZpZmd2ck4wMjY0MVB4dkJjT2ZUYzVPUHc2Vi9hRGY2aERwVmhOZFhNMGNGdmJSdExMSzdiVmpSUmxtSjdBQUU1cjduTGNJc0xoWVVGMFd2cjEvRS9qL2p6aWFweER4Qmk4NG50Vm0zRmRvTFNDK1VVa1Z2RTNpalRmQmVoWFdxYXhmMldsNlpZeG1XNHU3dWRZWVlFSFZtZGlBbzl5YStNZmlyL3djWS9zYi9DRFhKTk4xRDQwNkpxTjNESVk1QnBOcmNhZ2lrZjdjVWJJUjdnbXZ3Qy80TDEv
+/// OEZyL0FCcC93VTkvYVAxTHdQNFAxRFVyUDRPK0h0UmJUdEUwZXlabGJ4Qk1yN1B0YzZyekl6dC9xME9RcWtZRzRrMTcvd0RzUi84QUJtdjhUUGpsOEtySHhOOFZmSDFqOE1MclZvRXVMYlJJTk9PbzM5c3JESUZ4ODZKRzJDTW9DeEI0UFBGZHg4aWZ0ait6VC93VzIvWlovYTExKzMwandYOFl2Q3R6ck4zZ1E2ZmZ1K25YRXBKd0ZWWjFUYzNzTW12cXBXM3FDT1FlUWZXdjVQOEEvZ3E5L3dBR3hIeFkvd0NDYkh3MHV2aVA0ZDE2MStKbmdIU1NyYWxkMk5xMXJxR2pybkFtbGd5MllnY1pkR08zSXlBT2ErdXYrRFdML2d1dDRtOFQvRWpUZjJhZmk1cmx6cmx2cWNUTDRKMW0ra01sMUJMR3BZMkVraDVkQ2lreGs1SUtsYzRJd0FmdVYrMGYrMHY0Ri9aSCtGVjU0MitJM2lP
+/// eThLK0ZyQ1NPS2ZVTHNONWNidWNJdnlnbkpQSFN2bTMvQUlpRi93QmpUL292UGhIL0FMNXVQL2pkZVovOEhWWTNmOEVadkh2QS93Q1FscHZYL3J1Sy9uZi9BT0NPUC9CSlRVditDdS94cDhUZURkTDhaYWY0Tm44T2FTTlZhZTd0SHVWdUFaQW13QlNNWXpuSm9BL3AxMFgvQUlML0FQN0hPdmFuSGFRZkhyd1dzMHh3cGxlYUpQeFprQUg0bXZwdjRRL0hEd2IrMEI0UWo4UWVCL0ZHZytMdEZtT0V2ZEt2WTdxSFBvV1FuQjlqelg4Ny93QVJmK0RKejR1YUw0VnVycnczOFd2QTJ1YXBDalBGWTNGbmNXYTNCQTRVU2ZNRko5U01mU3ZnWDlsajlySDQ2ZjhBQkMzOXVXNGgyNnQ0ZDFud3RxUXMvRlBoVzZsUDJQV0lBZm5qa1hPMWd5SGRIS3ZJeXJBNDZnSDlvZzZWOGovRUgv
+/// Z3UxK3lYOExQSFdyK0d2RUh4czhMYVpybWczYjJWL2FTclB2dDVrT0dRNGp4a0hqaXZmLzJhUDJnTkEvYXArQVhoSDRqZUY1L3RHZ2VNdExoMVN6WS9lVlpGQktOL3RLY3FmY0d2NHlQK0NsZWlmOEpGL3dBRlJmaS9weXlMQjl2OGQzdHVISXlFMzNKWE9QYk9hQVA2b3Y4QWlJWC9BR05QK2k4K0VmOEF2bTQvK04wZjhSQy83R24vQUVYbndqLzN6Y2YvQUJ1dnlmMFQvZ3lYOFlhNW9sbmV4L0hQd3lxM2tFYzRCMFdmamNvYkgzdmVyWC9FRUg0eS93Q2k2ZUdmL0JMUC93REZVQWZ1NSt5OSsxMThPZjIwZmh3M2kvNFgrS3RQOFgrRzF1bnNqZldZY1JpWk1iaytZQTVHUjI3MTR6OFdQK0M0UDdLbndOK0p1dWVEL0ZueG04TTZMNGw4TjNiV09wV0U2emVaYXpMOTVHd2hH
+/// UjdFMVIvNElyLzhFMGRUL3dDQ1UvN0lML0RIVlBGRmo0dXVIMW01MVFYdHJhdGJ4aFpkdUV3eEp5TnZYM3IrV3ovZ3QzRDUzL0JYdjlvQ1A3dS94cGRybkhUTENnRCtvSC9pSVgvWTAvNkx6NFIvNzV1UC9qZGJuZ1AvQUlMbi9zamZFZlV2c3VsL0hyd0Q1NVlJQmRYaHRWSlBUNXBWVWZyWDQ3K0Qvd0RneXE4WmVOUEEyajYxYi9HL3d6R05Xc1lMMVkzMGFmNUJKR3I3U1EzYmRpdm4vd0Q0S2MvOEd0dnhXLzRKMS9zMzZqOFU3ZnhmNGQrSUhodncrVWJXb3JHM2x0cnJUb21ZTDUrMThoNHd4VUhCQkdjNElvQS9xdThQK0liRHhab3RycVdsM3RwcVduM3NZbHQ3cTFsV2FHZEQwWlhVa01ENmcxNWorMWwrM044Si93Qmhid3pwV3NmRmp4cnBYZ25UZGN1bXNyR2UrRGxi
+/// bVZWM2xGMktUa0x6WDRNLzhHZDMvQlJ2eGJvWDdTbXBmczhhNXF0NXFmZzN4RnBseHF1aHdYRXBkZEl2SU1OSXNXYzdVa1RPVkdCdVVIcVRuNlEvNFBiRnoreHI4SGVPUjR3dU8zVC9BRU5xQVAxSy9aTC9BT0NnL3dBR2YyN0lOWWsrRXZ4QTBMeHQvd0FJKzZKcUNXVHNKTFhlTXFTcnFEdE9EeUJqSXgxcjJhdjRzLzhBZ2pIL0FNRkp0Vi80SmZmdHhlSFBIa2NseEo0VTFCMTByeFRZb3h4ZWFmSXczdGpvWGpPSkZQcXVPOWYyYitCL0cybC9FandicFhpRFE3NkRVdEcxeTBpdnJHNmhiZEhjUXlLSFIxUG9WSU5BSHpoOFgvOEFndEoreS84QUFUNHY2cjRCOFgvR0R3MW9maS9RN3RiSyswMllUR1cybWJhUWpiVUl6OHc3OTYrbnRNMUdIV05PdDd1MmtXYTN1bzFtaWtY
+/// bzZNQVZJK29JTmZ4NS93REJkcEZIL0JkMzR2Y0Q1dkY5cm5qcis2dDYvcjArRm4vSk1mRG4vWUx0di9SUzBBYjFGRkZBQlJSUlFBVVVVVUFWZGMvNUF0NS8xd2YvQU5CTmZ3YS9HWnNmRi94Wi93QmhtOC85SHZYOTVXdWY4Z1c4L3dDdUQvOEFvSnIrRFA0MGY4bGk4V2Y5aG04LzlIdlFCK3MzaVA0TTNud2MrR2Z3bW11Sm51clh4dDRDMHZ4Slp6c2NseExIaVJNOXlyQWo2WXI3eS80TjMvajcvd0FJbjhjdkdYdzN2Sjl0cjRxczExblQwWnVQdE1QeVNxbzlTaEIvNERYTS90RmZzN254dC93UWovWmgrSkZsYm1TKzhCZUZ0Tml2V1ZjczFqY1JJalpQb3I3RDdaTmZLZjdMZnhzbS9acy9hUjhHZVBZZk9rWHczcUN6M01VUithNXRtQldXTWY3eWsxK1c0cVA5bVoxN1Jh
+/// UnZmL3QyVy8zYS9jai9BRVM0YnFmOFJBOEtaWU9vK2V1cWJwdnY3V2pad2ZyTktEYi9BTHo4ejZoLzRMNmZIci9oWi83WmxqNFB0cHZNMDM0ZWFXcVNLclpUN1pjNGQvOEFnU3hoQlh3aCswUjhGSnZHdi9CUEQ0M2VOM21rdGRQOEZmMlhaeGxlQmRYRnpjQUdQUDhBc29Na2U0cnNmalg4VGJqNHIvRjN4bDQwMUJtYTQ4U2FyY2FvKzdxaU14S0ovd0FCWEFyNmgvNEtIL3M0Tit6di93QUd2MnROZTIvazY1NHkxWFQvQUJEcUlJd3dhYWRmTFEvN3NZUVZ0azhYbUdjU3hNdmhUY3Z1MGl2eWZ5UFA4VHNTdUIvQytqa1ZDWExXcVFqUjAzdkpjOWVYby9lajVjNlB4dC80SXRmOHBXdmdMLzJOMXAvTTEvVngvd0FGdFBpdmZmQlAvZ2xIOGRmRVdteUdHK3QvQzF4YlJTQnRw
+/// VHp5c0JJUHJpUTRyK1VmL2dpMS93QXBXdmdML3dCamRhZnpOZjFZZjhGeHZoZmZmR0wvQUlKTWZIZlF0Tmo4NjlsOEx6M1VhQUVsaEFWbmJBOWRzWnI5TVA4QVAwL21vLzROb3YyZjlOL2FILzRMQS9ETzAxaXpUVU5QOE5mYWZFVHdPb1pIa3RveTBSWUgrN0lVYjZxSy9zRnhYOGYvQVB3Yk1mSDdUZjJmditDd1h3MXVkWHZJN0RUL0FCTXQxNGVhZVJncUxKY1JFUkFrL3dCNlJVWDZzSy9zQXpRQmorUC9BQVJwdnhLOENhMTRkMWkyanZOSjE2eG0wKzhna0dWbWhsUW82bjZxeHIrSTN3bGQzZjdJUC9CUm5UMzBlZDF1UGgvNCtSTFo0aVZMTGIzMjBEOFZYSDQxL2JsNDc4WjZkOE9mQk9zZUlOV3VvN1BTOURzWnIrOG5rTzFZWVlrTHV4UG9GVW12NGlkQ1c0L2F2LzRL
+/// SDJuOWp3czAzajd4NnJXcVJEY1FMaStCVWo2SzJmd29BL3BxL3dDRG96VS83Yi80SWxlTUx6YnMrMlhXbFQ3Zjd1NlZUajlhL01ML0FJTXFQK1Q3ZmlaLzJLQy8rbEsxK25mL0FBZEZhWWRGL3dDQ0kvaSt6TGJ6WjNXbFFsdjcyMlZSbjlLL01UL2d5by81UHMrSm4vWW9MLzZVclFCL1REWDh6ZjhBd2VuZkNMVC9BQWorM2Q4T2ZGbG5aZVRkZUx2Q1pYVUp3dUJjU1cwN1Jway8zaEdWSDBBcittVE5melMvOEhyUHhPcy9FWDdidnd3OEwyMTc1MXg0YjhKdk5lVzRiL2ozZTR1V1pNajFLS0Q5TVVBZm8zL3dhTS9FeTg4ZC93REJJYlI5TnZKak0zaGZ4RHFPbndrc1NWaU1nbFZmb041QTlxL25QLzRLVTYwUERuL0JVbjR2YWcwZm5DdzhlWHR5WTg0MzdMb3RqUGJPTVYv
+/// UlAvd2FHL0RxNzhHLzhFamRQMUs2aGFFZUpmRW1vM3NBWUVGNDFjUkJ2b1NoeFg4Ny93RHdVVjArSFZ2K0NyZnhXdExtUHpMZTYrSU4xREttY2IwYTdJWVo5d2FBUDFtMEgvZzlydGREMEt4c2wrQkV6Q3p0NDRNLzI4T2RxaGYrZWZ0Vm8vOEFCNy9iL3dEUkI1di9BQWZEL3dDTjE5MStFUDhBZzJjL1l4MWp3bHBkM044SlU4MjZzNFpYUDlyM2ZMTWlrLzhBTFQzclJQOEF3YkZmc1hFZjhrbFgvd0FHOTMvOGNvQStuUDJCUDJxZitHM3YyTi9oNzhXQm81MEgvaE90S1hVLzdQTTNuZlpNdXk3ZCtCdSs3bk9CMXIrUkgvZ3R6SXNYL0JYMzQvczMzVjhhM2JISHN3cit4NzRBZkFmd3YrekQ4Ry9EdmdEd1hwMzlrK0ZmQ3RvTExUYlB6R2s4aUlFbkc1aVdQSkp5VDNyK09I
+/// L2d0eWdtL3dDQ3YzeC9SdnV2NDF1d2NmN3dvQS9hejRlZjhIanY3UFBnYjRhZUh0SGJ3VjhTTGk0MG5UTGF6a0t3UUJXYU9KVVlnNyttUWErWWYrQ3hYL0IxbDRaL2JaL1k5OFMvQ0g0WCtBOWQwbVB4dEN0bnErcmE1SkZpSzEzaDNqaGpRazcyS2dibUlBQlBCTmU2L0VmL0FJTTMvaFQ4Ui8yWGJUV3ZocjQzOFlhTjQ4dnRGZzFDeVRWWm9yblQ3bTRlQlg4cVFCRlpGWmpqY3JmTG5vUlg0cGZzK2VMYlAvZ25YKzJwY1d2eGorRUdoZkVHUHdsZnk2VDRnOEtlSVkyQ295dUZkbzhFQVNLQVNoWUZUa1pCQm9BL1I3L2d6cy9ZSjhWK05mMnZkUytQRjlwdDNZK0IvQnVsM09tV041TkdVajFTK25BUXBFVDk0UnB1TEVjQWxSblBGZlZuL0I3WC93QW1hZkI3L3NiNS93RDBq
+/// YXYxTy9ZSytPL3d6L2FUL1pNOEYrTVBoREhwdHI0QjFTd1U2ZFpXVUNXNjZidDRlM2FKY0NPU05nVlpmVVo3NXI4c2YrRDJ2L2t6WDRQZjlqZlAvd0NrYlVBZmlaRC9BTUU3dFE4VGY4RXRWL2FPOFB6MzJvUmFINHRsOE4rSnJEeVFZOU9oWkVhM3VsSTVLc3piR3owSlU5Ni9aci9nMEYvNEt0LzhMSytITjUrelA0MDFMZHJYaE9GOVE4SHpUeVphN3NNNW10Qm5xWVNkeWorNHgvdTF1ZjhBQnBmOEcvRDM3US8vQUFTRitLbmdieFpwOE9xZUhQRlhpRzcwM1VMV1JRVmtpa3RrVTR6MEl6a0hzUUQycjhiUDJwUGdWOFJ2K0NFLy9CVVpyWFRybTR0dForSDJzUjYxNGIxTGxZOVdzR1l0RTN1cng1amNldThVQWRiL0FNRjIvd0RsTzk4WGYreHZ0UDhBMFhiMS9YbjhMUDhB
+/// a21QaHYvc0YyMy9vcGEvaTkvNEtFL3RTNkgrMnovd1V2MTc0cmVIWWJxMTAzeHZxOWhxSDJhNFhiSmFTK1hBa3NYdUZkV0FQY1lOZjJoZkN6L2ttUGh2L0FMQmR0LzZLV2dEZW9vb29BS0tLS0FDaWlpZ0Nycm4vQUNCYnovcmcvd0Q2Q2EvZ3orTkgvSll2Rm4vWVp2UC9BRWU5ZjNuNmg1YjJVeXpZV0ZrWU9TMjBCY2NuUGJqdlg1UTYzL3didGY4QUJPN3hIcTk3ZlhHdHExeGZUeVR5bGZpQUYrZG1KYkEzOGNrOFZNcEpiczJvNGVyVi9oUmNyZGszK1I5UmY4RTRQaFhZZkhML0FJSWxmQ1h3ZnFrYXlXUGlUNGIybGhJQ09GMzJ3QWI2aHNINml2eEQ4VGVETlErSEhpdlYvRGVxeHZGcW5oeTltMHk2UmhnaDRuSzUvRUFHdjZGUGdMNHYrQy83Tm53WDhMK0FmQ3Zqcndq
+/// YmVIUENHbnhhWHBzVS9pQ0NhUklJMTJxR2N2bGpqdWE4RytPdjdCMzdJdjdSSHhiMWp4dDRoOFZhSXV1YTg2eTNyV2ZpMkszaGxjS0YzN0ErQVNBTW52WHl2RW1VUEg4azZFbzgwYnJWMjAvSHIrYlA2TDhCL0V5UEIwOFZoczJvMVpVS3lqSmNrT1pxY2RObTRxMG90M2Q5NHhQeWMvWkQrQTAzN1R2N1VuZ2Z3TEhHMGx2ckdwSkxxQkgvQUN6czRUNWt4UHNWWEg0MStrdi9BQWRPYWZEcFgvQkZYeHJhMjhheDI5dGY2WEZFaWpBUkZuVUFENkFWNjUreXIreW4reXgreHY4QUVpNDhXZUMvRm5oNlBXN2l6YXg4Njk4VXczSWlpWWd0c0RQOHBPQmsxMmY3YVhnLzludjl2djRBNmw4TmZpTjQyOE0zdmhYVkpvYmllS3k4U3cyc3hlSnR5RU9yNUdEVzNEdVYvVUtNbFdrdWVU
+/// MXM3cXkyN2ViK1o1bmpwNGdQakxNNkU4dG8xWTRlakN5VTQyYm5KM2s3SnlXeWpGYS9aODdIOG12L0FBUmFIL0cxcjRDLzlqZGFmek5mMnFhdnBOdHIybFhWamVRUlhWbmV4UEJQREl1NUpZMkJWbEk3Z2drWTk2L01qNEMvOEVNZjJCLzJidmpONGE4ZStGOWV0N2Z4RjRUdm85UjArU2Z4MnMwYVRJY3FXUXZoaDdHdjBGLzRhaCtHdi9SUVBCWC9BSU83Yi80dXZvdmF3N28vRGY3UHhmOEF6NmwvNEMvOGorVVgvZ3VYL3dBRWF2SFgvQkt2OXB6VVBFbmgreTFPNitFK3VhazJvK0dkZnRGYkdsTVg4eGJXWjEvMWNzUjRWampjQUNPY2dmV3Y3REgvQUFlWmVNUGhCOEo5UDhNL0dYNGZ0OFFOUTBpM1czaDEvVEwxYlM4dlZVQUtiaU5nVVo4RGwxSTNIa2pQTmZ2aDR6K05Q
+/// d2QrSTNobTgwWHhCNHMrSE90NlBxRVppdXJHKzFLMHVMZTRROW1SbUtrZlVWOE1mRjcvQUlJWWY4RTYvakJyc21vVGFmNEw4UHpTdVpKRTBMeGFMR0ptUFg1QktWSDBBQW85ckR1Zy9zN0Yvd0RQcVgvZ0wveVB5SS80SzZmOEhRL3hGLzRLTmZDKysrRzNnM3c2dnd6K0grcllUVlZXNyswNmxyTVlJSWlra0FDeHhaSEtKbmR4azQ0cjZFLzROVi8rQ0lYaWJVL2k5cFg3UzN4UTBXNjBYdy80ZlZwUEJtblgwUmpuMVM2WUZmdHBROGlHTlMyd2tmTXh5T0Z5ZjBoL1pwLzRKTmZzQS9zcTYvYTZ4NGQwWDRaNmxyRml3ZTN2ZGQxNkxVNUlXSFFnU3lGTSsrMnZzdUg5cHY0WjI4U3h4K1B2QThjY1lDcXE2emJCVkE2QURmMG85ckR1Zy9zN0YvOEFQcVgvQUlDLzhqNGovd0NE
+/// cXIvbERMNDgvd0N3bHB2L0FLUEZmejEvOEVWditDdHgvd0NDUW54eDhVZU5GOEVwNDRieEhvNDBvV3phZ2JMN1BpUVNiOTJ4czlNWXhYOVYzN1Vkbit6eisyZjhINzN3RjhTUEVmZ1h4SDRWMUNhT2VleWsxK0dOWGVOdHlIS1NBOEhuclh5eC93QU9TLzhBZ25ML0FOQ3o4T1AvQUFxMi93RGo5SHRZZDBIOW5Zdi9BSjlTL3dEQVgva2ZCUGpmL2c5NzhUWGZoeTdqOE8vQW5SYkhWWkVLMjl4ZmEvSmNRd3RqaG1qV0pDMlBUY0svTnI0VmZCNzQrZjhBQmZmL0FJS0FYVjk1VjU0aThWZUw3NUp0YzFyN09WMDd3L2FBaGR6SDdzY1VVZUFrZWNuQUF5VG12NkpOSC80SXZmOEFCT2JSZFNqdVY4SmZDKzVhTGtSM0hpWXlSdDlWTStEK05mVEh3UDhBaXgreTMrekw0TlR3NzRB
+/// OFhmQkh3Ym84UEgyVFN0YjArM1ZpT012dGtCWmg2c1NhcU00eTJaald3OVdsYjJzWEcvZE5mbWVqZnNyZnM1NkQreVArenA0TitHdmhtUHk5RDhHYVhEcHRzVDk2WFl1R2tiL2Fac3NmYzEvR2gvd1VxMW4vQUlSei9ncVI4WHRROHZ6djdQOEFIbDdjK1huRy9aZEZzWjk4WXIreHdmdHlmQlhIL0pYdmhqLzRWRmwvOGNyNHUrSlAvQk5IL2dtNzhYUGlEclhpbnhBL3doMURYUEVONUpmMzl5M2phTlRQTkl4WjJ3TGdBWkpKNHFqRStGZEIvd0NEM0diUTlEc3JKZjJmNFdXenQ0NEEzL0NUbm5hb1hQOEFxUGFyWC9FY0xjZjlHK3cvK0ZPZi9qRmZZdjhBdzZOLzRKaS84Ky93Zi84QUM0VC9BT1NhUCtIUnYvQk1YL24zK0QvL0FJWENmL0pOQUhzUC9CRC9BUDRMQlNmOEZo
+/// L2hCNDI4VlNlQjE4RC9BUENJYXpGcFFnWFVmdG91dDhBbDM1Mkp0eG5HTUd2NWtmOEFndHAveW1DK1BuL1k3WFgvQUtFSy9xUy9ZeThQL3NkLzhFKy9DdXRhTDhKUEdYd3A4SjZiNGd1MXZyK0dMeGZiVGVmTXFiRmJMekVqQzhZRmVQOEF4bC80SjEvOEU1djJnUGlyci9qYnhaY2ZDUFZ2RXZpZTlmVU5Tdkc4YlJvMXpPNXl6RUxjQURKN0FDZ0Q3cytBUC9KQ1BCUC9BR0FiSC8wbmpyOFUvd0RnN3EvNEpEZjhKdjRWVDlwN3dEcGU3Vk5EaVN6OGIydHZIemNXb3dzVi9nZFdqeUVjL3dCMHFUOTAxK3ZuaDc5c2I0RitGZEFzZExzZml4OE1iZXgwMjNqdGJlSWVLTElpT05GQ3F2TXVlQUFLaThWL3RjL0FUeDE0WTFEUmRZK0tId3AxTFNkV3Q1TFM4dFovRXRpOGR6RElw
+/// VjBZZVp5Q3BJb0EvbmcvNE5QL0FQZ3JIL3d5aCsweko4RVBHV3FlUjRBK0tGd0JwY2s4bUl0SjFqQVdNZ25oVW5BQ0hvTjJ3MTlxZjhIdGYvSm1ud2UvN0crZi93QkkycjNTUC9nazEvd1RMdDcxYmkzaitFZHJQSEo1c2NrUGpsVWFKZ2NncVJjOFlQVEhURmU4ZnRiZUMvMk52MjZQaDc0YzhML0ZUeGw4TGZGbWkrRTVSUHBrVno0eXQxYUNUeS9LM0ZsbkJZbEJnbGljMEFmSC93RHdaZy84bzQvR1gvWTRUZjhBb21PdlJ2OEFnNS8vQU9DVXYvRGZQN0c4bmp6d25wMzJqNG5mQ2VDVy9zbGlUTTJxNmY4QWV1TFgxSkFIbUlQVlNQNHEralAyTzRmMlJmMkIvQUY5NFgrRlBqYjRWZUZkRTFLOE4vYzIwWGk2MmxFa3hVTHV5OHhQUUFmaFhya243Yi93VWxSbGI0dWZEQmxZ
+/// WUlQaWV4SUkvd0MvbEFIOE9QdzlWaytJZWhCczdocU51Q0QyL2VyWDk0bndzLzVKajRjLzdCZHQvd0NpbHI4OHZFWC9BQVMrL3dDQ2FmaWp4dGVlSUxxSDROalU5UXZXdjVXaThhUnhvWm1mZVNFRnhnQXNjNEF4elg2UGVHNExPMThQMk1Xbk5HMm54VzhhV3JSdnZReEJRRUt0M0czR0Qzb0F1MFVVVUFGRkZGQUJSUlJRQlYxTFRvOVVzNXJlNFFTVzl4RzBVcU4wZFdCQkg0aXZuVi8rQ1EzN05yTVQvd0FLajhNTnpuSlIvd0Q0cXZwR1RsdWVuODYvTC84QTRKMWZ0TWZFajRLZjhGdGYyZ3YyYlBpZDQwMXp4Um8rcld5ZUx2QUw2dE41alFXak1IZUNJNDZCWmR1UCttQjk2NTZtRG9WNUtOV0NsdTFkSitiMy9yUTliSytJTTB5dU01WmJpYWxIbXR6Y2s1UXYydnl0WHRm
+/// cnRjK3J6L3dTRi9ac0EvNUpINFcvNzl2L0FQRlU0ZjhBQklUOW1zai9BSkpINFcvNzl2OEEvRlY4cS9zZWZ0Sy9FVDl1Ny9ndkw4WjdqU2ZHbXVXdndNK0FsZ25oMWRHdDV0dW42dnF6NVIzY1l3eFZsbVBYamFsZnAyZ3dvckJaVmd1VlM5akhYWDRWL2wxM1BZZmlCeFFwT1A4QWFWZlQvcDlVL3dEa2o1dS80ZEIvczEvOUVqOExmOSszL3dEaXFhZitDUXY3TnY4QTBTTHd0LzN3L3dEOFZYMHBYNXMvOEhRUDdRM2o3OW03OWdqd3pySHc2OGJhdDRCMXJVUEcrbjZiTnFtbnplVTYyOGlUQmd4L3VBaFdJLzJhaVdXNEpXL2N3MWFYd3JxMHUzbVV1UDhBaWgvOHpLdjMvalZPbXY4QU1mU2YvRG9UOW0zSC9KSXZDMy9mdC84QTRxbC80ZEJmczEvOUVqOEwvd0RmRW4veFZm
+/// bS80SS9ZMitMT3Nhem9ubGY4RlNvYnk0dkpyY3BaSmMyN1NUc3hVK1VCNS9KSk9BTWM1NmRxL2FyUzdhU3kwMjNobG1hNG1oaVJIbEk1a1lBQXQrSjVyVCt5Y0VsZjJVUC9BQUZmNUVmOFJCNG8yL3RLdi80T3FmOEF5Ujg2L3dERG9QOEFaci82Skg0Vy93Qy9iLzhBeFZIL0FBNkQvWnIvQU9pUitGdisvYi8vQUJWZlNWRkwreThGL3dBK1lmOEFnSy95SC94RURpai9BS0dWZi93ZFUvOEFrajVyUC9CSWI5bXNEL2trZmhiL0FMNGYvd0NLb1gvZ2tMK3pZZjhBbWtmaGYvdjIvd0Q4Vlg1Ui93REJNNy9ndDE4UXZoWC9BTUZrdmlSOE1makY0cTF6WGZoWDQyOFkzM2hyUU5RMU03cmJRTlNqbmI3UENrbUFGUjFLeGxjOEVvY2RhK3hmK0NaZjdTZnhBK0pmL0JicjlzdndQ
+/// NGk4WWEzclBnL3dXOWovQUdGcEYxTHV0ZEszc2QzbExqNWMwNDVUZ21vdjJNTlZmNFY2OXY2MENmaUJ4Ukhtdm1WZlJwZnhxblYydjhSOU0vOEFEb1A5bXY4QTZKSDRXLzc5di84QUZVZjhPZy8yYS84QW9rZmhiL3YyL3dEOFZYMGxSUy9zdkJmOCtZZitBci9JUCtJZ2NVZjlES3YvQU9EcW4veVI4MXlmOEVndjJiR1VqL2hVZmhmREFqN2o4Zy84Q3JoWC93Q0RlNzlqZVYyWnZnTDRQM01TeE9Kdi9pNnhmK0RqVDQ1K01mMmNQK0NVM2pqeFo0RDhTYXA0VThTYWZlV0syK282Zko1Yzhhdk9xc0EzdURpdmgveFgreXYrM1IrekIreE5ZL3RKK0QvMnV0WjhmWEdrK0g3ZnhUZStGdFowNE5iM2RvMGF5eXhBc1dERlZKNmhTUXB3UWNWclF3OUNncE9sQlJXbDJrbCtYelBM
+/// elhQczF6UDJhekhFMUsxcjh2UE9VN1h0ZTNNM2E5bGUyOWtmZkkvNE42LzJORC96UVh3ZCtVMy9BTVhTL3dERVBUK3hyLzBRWHdkK1UzL3hkZXVmOEUzdjJ3N2Y5dm45aVg0ZS9GaUt6VFRaL0ZtbUpQZTJhTnVXMXVsSlNaRlBkUTZ0ajJJcjNLdXlVWEY4clBFaks2dWo0dmIvQUlON1AyTlIvd0EwRjhHLytSdi9BSXVnZjhHOXY3R3B4L3hZWHdkZyswMy9BTVhYMmM2N2pYNW4rRnYybHZpRmRmOEFCME40aitGc25qSFhHK0hOcjhOWTlWaThPbWIvQUVGTGt4eGZ2UW1QdlpKT2ZlcGpyTlI5ZndWLzBIMGI5UHhhWDZuc24vRVBUK3hyL3dCRUY4SGZsTi84WFIveEQwL3NhLzhBUkJmQjM1VGYvRjE5bkFZRkZBSHhoL3hEMS9zYTUvNUlMNFAvQUNtLytMcEQvd0FHOW43
+/// R29QOEF5UVh3ZC81Ry93RGk2bi80TDdmR1B4VjhBdjhBZ2xKOFZmRm5ndlh0UjhNK0pOSnRZR3ROUnNaUExudHlaNDFPMXUyUVNQeHI0cS80SjMvOEZqdkdmN1ZQL0JHRDQzYVA0cDEzVnRIL0FHZ2ZnejRWdVpwNytVZVRxRjViTkdXdHI4QWo3MzhMSEdNaFQvRlVjMTFOcjdPcFhMckZkOUQ3Ty80aDdmMk04LzhBSkJmQi93Q1UzL3hkT0gvQnZWK3hxZjhBbWd2Zzc4cHYvaTYzZitDSG54VDhTZkhEL2dsTjhHZkZuaS9XOVE4UmVKTmEwUXozMm8zMG5tVDNUK2RJTXMzYzRBSDRWOVkxcktMakxsWm5HVjFjK01mK0llbjlqWC9vZ3ZnNzhwdi9BSXVrL3dDSWV2OEFZMS82SUw0UC9LYi9BT0xyN1ByOHJmOEFncVQrMVY4YnYydFArQ2szaG45alA5bi9BTVlOOE0zWFNC
+/// NGk4ZGVNSVk5MTNaV3JEY0lZVDFCMkVjS1ZKWjFHNEFHcDNhaXQzL3c1WFM3UG9KditEZXI5alhIL0FDUVh3ZjEvNmJmL0FCZGZZZmh2dzdaZUVQRHVuNlRwdHZIWjZicGR0SGFXc0VmM1lZbzFDSWc5Z29BL0N2eVk4TS9zTy90Z2Y4RXdmMm0vaDVxM3d6K052aWo5cFQ0ZTY1cWkyUGpidzM0cjFDS0c0MCtGeU4xekc4MHJiY0FrZ3FRUXlnRUVOWDY1QjhtanBjWFd3NmlpaWdZVVVVVUFGRkZGQUNGTTErUG4vQnkxYzYzK3dqKzBGOEEvMnl2Qm1reGFsckhnTzh1ZkRHclFPV1NLN2d1SVpUQUpXWG5hQ1poejNJRmZzSldmNGw4SjZYNHkwdHJIV05OMC9WYkdRaG10N3kzU2VKaU9RU3JBamo2Vk1rN3ByZGYxK1JTYTFUMlo4S2Y4RzRuN0sxNSt6djhBOEUzZEg4U2E5
+/// YStUNHorTVYvY2VPTmJkeCs4WTNiYm9GYlBQRU93ODkyTmZmYW5LMUhiMmNWcGJ4d3d4eHhReEtFU05GMnFpamdBQWRBUFFWSldrNUp1NjI2ZW5RemltbHJ2K3ZVSy9LSC9nNy9tc1l2OEFnbXI0VGJVOXphZi9BTUxCMHo3VXFnNWFJUnpsd01kOW9OZnE5V1g0cDhGYVA0NDA0V2V0YVRwbXNXYXVKQkJmV3FYRVlZZEcydUNNajFyS3BIbXQ1TlA3bW4raHBHVnZ1ZjRxeC9QbjhNLzJqUDhBZ2p4NEs4VCtITllzZkMzaStEWHRJdWJXN3Q1ZjdNMUZsanVZMlZsWWpmZzRjQStsZjBKYUhyRVBpRFJyTyt0V0xXdDdBbHhDU05wS09vWlNSOUNLNXBmMmMvaDZyQmg0RDhHQmxJSUkwUzI0UC9mRmRqRkNzS2hWVlZWUUFBQmdBQ3RHOURQbDF1T296UlIxcEZINEcvc2Evc0JX
+/// di9CVEg5bWY5dkQ0ZXd6TGFlS05MK01OenIzaEsvOEF1dllhcEVqbU1oK3FySnQ4dHNIb3dQWVZyZjhBQnFuOFZ2SG54ai80S0gvdFA2eDhVWXpEOFFsMGpUTERXMWEyOGlUejdhVjRDWFgrL3dEdXhrOXp6M3I5eXRDOEhhVDRXbHVwTkwwdlRkTmUvbDgrNmExdGtoTnpKL2ZjcUJ1YjNPVFRkSjhENkxvR3RYdXBXT2thWFk2anFUYnJ5NnQ3Ukk1cnMrc2pxQXovQVBBaWFjWHkyOUV2bWtsZit2SUt2dnEzbmY1WHZZMUIwb29vcEFmblgvd2RQdUIvd1JqK0ltZTk5cHdIdi9wSzE4ai9BQkcvNE9LZmdsNDYvd0NDVnkvQkw0WVd2amp4ejhXdGE4RXdlRWJQU0xmdy9NcW01a3QxdDVHTDg1VmNzUnRCSndQdy9iM3hGNFgwM3hocFVsaHEybjJPcVdNcEJlM3ZMZFo0WHgw
+/// eXJBZzQrbFpIaDc0TCtEL0NPcExlYVQ0VDhNNlhlSjkyZTAwdUNHVmZveXFEVThpYWxHVzB2OHJGdVh3dGJxLzRuejUvd1JWL1pTMTc5aW4vQUlKbS9DejRmZUtvdnMvaWJUZE0rMWFwYmJnMzJTZWQybGFISTdwdkNuM0JyNnBwQXVLV3RKeTVwT1RNb3g1VllhNXdhL0pYd2RNdi9FWUY0cVgrSS9DYUlkTy9sd212MXJLNXJNVHdUbzBmaWR0YlhTZE1YV25qOGx0UUZxbjJwby83aGx4dTIrMmNWTWRKcWZyK0thL1VyZUxYcCtEVC9RMDErN1MwQVlvb0ErRVArRGxSd3Y4QXdSaitNMlQvQU11bHNQOEF5WmlyODVQK0N2bjdMUGpqNEdmc1dmQ2Y5cnY0Ui91OVExWDRZV1BnbjRrV3d0L05qdjhBVGJpeWpoUzVrajZISENNM1lpTnM4VisvbXY4QWh2VHZGZWxUV0dxV0Zu
+/// cVZqY0RFdHRkd3JOREtQOXBHQkIvRVVsMTRXMDIrMEp0TG0wK3htMHQ0dklhemVCV3QyajZiREdSdDIrMk1WbjdQU1htMStDYWErYVpYTjd5ZlpQOEFGcC9oWStQUCtEZWxzLzhBQkdiNEM0LzZGOGovQU1qeTE5cERwVlBRL0QxajRZMHFHdzAyenM5T3NiWmRrTnZhd3JEREVQUlZVQUFmUVZjSEZiVkpjMG5JemhIbFZnSndLL0czL2dvTjR2dmYrQ1JYL0JkclJmMnBmRTJnYXpxZndUK0ovaHRmRGV2NnJwdHMxd2RBdWtVSUhrQTZBN1VZRGpjTjRISXhYN0pWUjhSZUY5TjhYNk5QcHVyYWZZNnBwOTB1MmExdTRGbmhsSG95TUNEK0lxZFZKVFc2ditLc3l0MDR2ci93NS9OSi93QUZNZkh2d0MvYTEvYlo4SytJUDJYZkhYeGkrSlh4VitJSGplejFiVzlOMDgzSjBleXRE
+/// SW05VVFxcktRVkhIS3FNNUlHSy9waXNrYUswaFZoaGxSUVFleHhYSWZDdjltejRlL0E2U2FUd2I0SjhLK0Y1TGhpMHNtbDZYRGF2Sm5ybGtVRS9UTmRwc0dLRlpSNVVKNnk1bU9vb29vR0ZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBSC8vWgGUAklpZihBYnMoSWlmKElzTnVsbChbcnBfYWR2X2ZjYW1vdW50XSkgT3IgW3JwX2Fkdl9mY2Ftb3VudF0gPSAwLCBJ
+/// aWYoSXNOdWxsKFtycF9hZHZfYW1vdW50XSkgT3IgW3JwX2Fkdl9hbW91bnRdID0gMCwgSWlmKElzTnVsbChbcnBkZXRfYWR2X2ZjYW1vdW50XSkgT3IgW3JwZGV0X2Fkdl9mY2Ftb3VudF0gPSAwLCAwLCBbcnBkZXRfYWR2X2ZjYW1vdW50XSksIFtycF9hZHZfYW1vdW50XSksIFtycF9hZHZfZmNhbW91bnRdKSkgPiAwLCAnU2V0dGxlZCBBbW91bnQnLCAnU3VidG90YWwnKQGpAkZvcm1hdFN0cmluZygnezA6IywjIzAuMDB9JywgQWJzKHN1bVN1bShbcnBkZXRfYW1vdW50XSkpIC0gQWJzKElpZihJc051bGwoW3JwX2Fkdl9mY2Ftb3VudF0pIE9yIFtycF9hZHZfZmNhbW91bnRdID0gMCwgSWlmKElzTnVsbChbcnBfYWR2X2Ftb3VudF0pIE9yIFtycF9hZHZfYW1v
+/// dW50XSA9IDAsIElpZihJc051bGwoW3JwZGV0X2Fkdl9mY2Ftb3VudF0pIE9yIFtycGRldF9hZHZfZmNhbW91bnRdID0gMCwgMCwgW3JwZGV0X2Fkdl9mY2Ftb3VudF0pLCBbcnBfYWR2X2Ftb3VudF0pLCBbcnBfYWR2X2ZjYW1vdW50XSkpKQ==</Resource>
+///   </Resources>
+/// </XRTypeInfo>
+namespace XtraReportSerialization {
+    
+    public class PWARWADocPrint : DevExpress.XtraReports.UI.XtraReport {
+        private DevExpress.XtraReports.UI.TopMarginBand TopMargin;
+        private DevExpress.XtraReports.UI.GroupHeaderBand GroupHeader1;
+        private DevExpress.XtraReports.UI.XRLabel xrTitle;
+        private DevExpress.XtraReports.UI.XRLabel xrDocNo;
+        private DevExpress.XtraReports.UI.XRPictureBox xrLogo;
+        private DevExpress.XtraReports.UI.XRLabel xrCompany;
+        private DevExpress.XtraReports.UI.XRLabel xrCompAddr;
+        private DevExpress.XtraReports.UI.XRLabel xrCustCap;
+        private DevExpress.XtraReports.UI.XRLabel xrCustomer;
+        private DevExpress.XtraReports.UI.XRLabel xrDateCap;
+        private DevExpress.XtraReports.UI.XRLabel xrDate;
+        private DevExpress.XtraReports.UI.XRLabel xrAccCap;
+        private DevExpress.XtraReports.UI.XRLabel xrAccount;
+        private DevExpress.XtraReports.UI.XRLabel xrModeCap;
+        private DevExpress.XtraReports.UI.XRLabel xrMode;
+        private DevExpress.XtraReports.UI.XRLabel xrRefCap;
+        private DevExpress.XtraReports.UI.XRLabel xrRef;
+        private DevExpress.XtraReports.UI.XRLabel xrAmtCap;
+        private DevExpress.XtraReports.UI.XRLabel xrAmt;
+        private DevExpress.XtraReports.UI.XRSubreport xrAllocSub;
+        private DevExpress.XtraReports.UI.DetailBand Detail;
+        private DevExpress.XtraReports.UI.GroupFooterBand GroupFooter1;
+        private DevExpress.XtraReports.UI.XRLabel xrNarrCap;
+        private DevExpress.XtraReports.UI.XRLabel xrNarr;
+        private DevExpress.XtraReports.UI.XRLabel xrSubCap;
+        private DevExpress.XtraReports.UI.XRLabel xrSubtotal;
+        private DevExpress.XtraReports.UI.XRLabel xrAdvCap;
+        private DevExpress.XtraReports.UI.XRLabel xrAdv;
+        private DevExpress.XtraReports.UI.XRLabel xrTotCap;
+        private DevExpress.XtraReports.UI.XRLabel xrTotal;
+        private DevExpress.XtraReports.UI.XRLabel xrWordsCap;
+        private DevExpress.XtraReports.UI.XRLabel xrWords;
+        private DevExpress.XtraReports.UI.XRSubreport xrChequeSub;
+        private DevExpress.XtraReports.UI.XRLabel xrTerms;
+        private DevExpress.XtraReports.UI.XRLabel xrSign;
+        private DevExpress.XtraReports.UI.XRLabel xrNameCap;
+        private DevExpress.XtraReports.UI.XRLabel xrNameLine;
+        private DevExpress.XtraReports.UI.XRLabel xrMobCap;
+        private DevExpress.XtraReports.UI.XRLabel xrMobLine;
+        private DevExpress.XtraReports.UI.XRLabel xrSignLine;
+        private DevExpress.XtraReports.UI.BottomMarginBand BottomMargin;
+        private DevExpress.DataAccess.Sql.SqlDataSource sqlDataSource1;
+        private DevExpress.XtraReports.Parameters.Parameter strFyCode;
+        private DevExpress.XtraReports.Parameters.Parameter strDocType;
+        private DevExpress.XtraReports.Parameters.Parameter strXmlDocDetails;
+        private DevExpress.XtraReports.Parameters.Parameter strLoginID;
+        private System.Resources.ResourceManager _resources;
+        private string _resourceString;
+        public PWARWADocPrint() {
+            this._resourceString = DevExpress.XtraReports.Serialization.XRResourceManager.GetResourceFor("XtraReportSerialization.PWARWADocPrint");
+            this.InitializeComponent();
+        }
+        private System.Resources.ResourceManager resources {
+            get {
+                if (_resources == null) {
+                    this._resources = new DevExpress.XtraReports.Serialization.XRResourceManager(this._resourceString);
+                }
+                return this._resources;
+            }
+        }
+        private void InitializeComponent() {
+            DevExpress.XtraReports.UI.XRSummary summary1 = new DevExpress.XtraReports.UI.XRSummary();
+            DevExpress.XtraReports.UI.XRSummary summary2 = new DevExpress.XtraReports.UI.XRSummary();
+            DevExpress.DataAccess.ConnectionParameters.MsSqlConnectionParameters msSqlConnectionParameters1 = new DevExpress.DataAccess.ConnectionParameters.MsSqlConnectionParameters();
+            DevExpress.DataAccess.Sql.StoredProcQuery storedProcQuery1 = new DevExpress.DataAccess.Sql.StoredProcQuery();
+            DevExpress.DataAccess.Sql.QueryParameter queryParameter1 = new DevExpress.DataAccess.Sql.QueryParameter();
+            DevExpress.DataAccess.Sql.QueryParameter queryParameter2 = new DevExpress.DataAccess.Sql.QueryParameter();
+            DevExpress.DataAccess.Sql.QueryParameter queryParameter3 = new DevExpress.DataAccess.Sql.QueryParameter();
+            DevExpress.DataAccess.Sql.QueryParameter queryParameter4 = new DevExpress.DataAccess.Sql.QueryParameter();
+            this.TopMargin = new DevExpress.XtraReports.UI.TopMarginBand();
+            this.GroupHeader1 = new DevExpress.XtraReports.UI.GroupHeaderBand();
+            this.xrTitle = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrDocNo = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrLogo = new DevExpress.XtraReports.UI.XRPictureBox();
+            this.xrCompany = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrCompAddr = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrCustCap = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrCustomer = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrDateCap = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrDate = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrAccCap = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrAccount = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrModeCap = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrMode = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrRefCap = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrRef = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrAmtCap = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrAmt = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrAllocSub = new DevExpress.XtraReports.UI.XRSubreport();
+            this.Detail = new DevExpress.XtraReports.UI.DetailBand();
+            this.GroupFooter1 = new DevExpress.XtraReports.UI.GroupFooterBand();
+            this.xrNarrCap = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrNarr = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrSubCap = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrSubtotal = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrAdvCap = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrAdv = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrTotCap = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrTotal = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrWordsCap = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrWords = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrChequeSub = new DevExpress.XtraReports.UI.XRSubreport();
+            this.xrTerms = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrSign = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrNameCap = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrNameLine = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrMobCap = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrMobLine = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrSignLine = new DevExpress.XtraReports.UI.XRLabel();
+            this.BottomMargin = new DevExpress.XtraReports.UI.BottomMarginBand();
+            this.sqlDataSource1 = new DevExpress.DataAccess.Sql.SqlDataSource();
+            this.strFyCode = new DevExpress.XtraReports.Parameters.Parameter();
+            this.strDocType = new DevExpress.XtraReports.Parameters.Parameter();
+            this.strXmlDocDetails = new DevExpress.XtraReports.Parameters.Parameter();
+            this.strLoginID = new DevExpress.XtraReports.Parameters.Parameter();
+            ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
+            // 
+            // TopMargin
+            // 
+            this.TopMargin.HeightF = 50F;
+            this.TopMargin.Name = "TopMargin";
+            // 
+            // GroupHeader1
+            // 
+            this.GroupHeader1.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+                        this.xrTitle,
+                        this.xrDocNo,
+                        this.xrLogo,
+                        this.xrCompany,
+                        this.xrCompAddr,
+                        this.xrCustCap,
+                        this.xrCustomer,
+                        this.xrDateCap,
+                        this.xrDate,
+                        this.xrAccCap,
+                        this.xrAccount,
+                        this.xrModeCap,
+                        this.xrMode,
+                        this.xrRefCap,
+                        this.xrRef,
+                        this.xrAmtCap,
+                        this.xrAmt,
+                        this.xrAllocSub});
+            this.GroupHeader1.GroupFields.AddRange(new DevExpress.XtraReports.UI.GroupField[] {
+                        new DevExpress.XtraReports.UI.GroupField("rp_docno", DevExpress.XtraReports.UI.XRColumnSortOrder.Ascending)});
+            this.GroupHeader1.HeightF = 308F;
+            this.GroupHeader1.Name = "GroupHeader1";
+            this.GroupHeader1.Scripts.OnBeforePrint = "xrGroupHeader_BeforePrint";
+            // 
+            // xrTitle
+            // 
+            this.xrTitle.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif([dm_source_doctype] = \'PWA\', \'PAYMENT\', \'PAYMENT RECEIPT\')")});
+            this.xrTitle.Font = new DevExpress.Drawing.DXFont("Segoe UI", 14F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrTitle.LocationFloat = new DevExpress.Utils.PointFloat(0F, 20F);
+            this.xrTitle.Name = "xrTitle";
+            this.xrTitle.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrTitle.SizeF = new System.Drawing.SizeF(330F, 26F);
+            this.xrTitle.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // xrDocNo
+            // 
+            this.xrDocNo.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "\'# \' + Iif([dm_source_doctype] = \'PWA\', \'PAY-\', \'REC-\') + [rp_docno]")});
+            this.xrDocNo.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrDocNo.LocationFloat = new DevExpress.Utils.PointFloat(0F, 46F);
+            this.xrDocNo.Name = "xrDocNo";
+            this.xrDocNo.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrDocNo.SizeF = new System.Drawing.SizeF(330F, 18F);
+            this.xrDocNo.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // xrLogo
+            // 
+            this.xrLogo.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleRight;
+            this.xrLogo.ImageSource = new DevExpress.XtraPrinting.Drawing.ImageSource("img", resources.GetString("xrLogo.ImageSource"));
+            this.xrLogo.LocationFloat = new DevExpress.Utils.PointFloat(567F, 4F);
+            this.xrLogo.Name = "xrLogo";
+            this.xrLogo.SizeF = new System.Drawing.SizeF(160F, 65F);
+            this.xrLogo.Sizing = DevExpress.XtraPrinting.ImageSizeMode.ZoomImage;
+            // 
+            // xrCompany
+            // 
+            this.xrCompany.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrCompany.LocationFloat = new DevExpress.Utils.PointFloat(350F, 70F);
+            this.xrCompany.Name = "xrCompany";
+            this.xrCompany.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrCompany.SizeF = new System.Drawing.SizeF(377F, 16F);
+            this.xrCompany.Text = "MODERN VENDING MACHINES L.L.C";
+            this.xrCompany.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrCompAddr
+            // 
+            this.xrCompAddr.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8F);
+            this.xrCompAddr.LocationFloat = new DevExpress.Utils.PointFloat(350F, 86F);
+            this.xrCompAddr.Multiline = true;
+            this.xrCompAddr.Name = "xrCompAddr";
+            this.xrCompAddr.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrCompAddr.SizeF = new System.Drawing.SizeF(377F, 84F);
+            this.xrCompAddr.Text = "P.O.Box:120691\nAl Qusais Industrial Area 1\nTel: 04 2676393\nDubai\nUnited Arab Emir" +
+                "ates\nTRN : 100001866100003";
+            this.xrCompAddr.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopRight;
+            // 
+            // xrCustCap
+            // 
+            this.xrCustCap.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif([dm_source_doctype] = \'PWA\', \'Supplier:\', \'Customer:\')")});
+            this.xrCustCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrCustCap.LocationFloat = new DevExpress.Utils.PointFloat(0F, 120F);
+            this.xrCustCap.Name = "xrCustCap";
+            this.xrCustCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrCustCap.SizeF = new System.Drawing.SizeF(320F, 16F);
+            this.xrCustCap.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // xrCustomer
+            // 
+            this.xrCustomer.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[acmst_address]")});
+            this.xrCustomer.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8F);
+            this.xrCustomer.LocationFloat = new DevExpress.Utils.PointFloat(0F, 136F);
+            this.xrCustomer.Multiline = true;
+            this.xrCustomer.Name = "xrCustomer";
+            this.xrCustomer.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrCustomer.SizeF = new System.Drawing.SizeF(320F, 100F);
+            this.xrCustomer.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
+            // 
+            // xrDateCap
+            // 
+            this.xrDateCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrDateCap.LocationFloat = new DevExpress.Utils.PointFloat(330F, 180F);
+            this.xrDateCap.Name = "xrDateCap";
+            this.xrDateCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrDateCap.SizeF = new System.Drawing.SizeF(120F, 18F);
+            this.xrDateCap.Text = "Date :";
+            this.xrDateCap.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrDate
+            // 
+            this.xrDate.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "FormatString(\'{0:dd/MM/yyyy}\', [rp_docdate])")});
+            this.xrDate.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrDate.LocationFloat = new DevExpress.Utils.PointFloat(450F, 180F);
+            this.xrDate.Name = "xrDate";
+            this.xrDate.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrDate.SizeF = new System.Drawing.SizeF(277F, 18F);
+            this.xrDate.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrAccCap
+            // 
+            this.xrAccCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrAccCap.LocationFloat = new DevExpress.Utils.PointFloat(330F, 198F);
+            this.xrAccCap.Name = "xrAccCap";
+            this.xrAccCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrAccCap.SizeF = new System.Drawing.SizeF(120F, 18F);
+            this.xrAccCap.Text = "Account :";
+            this.xrAccCap.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrAccount
+            // 
+            this.xrAccount.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(IsNullOrEmpty([depositbank]), [chequebank], [depositbank])")});
+            this.xrAccount.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrAccount.LocationFloat = new DevExpress.Utils.PointFloat(450F, 198F);
+            this.xrAccount.Name = "xrAccount";
+            this.xrAccount.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrAccount.SizeF = new System.Drawing.SizeF(277F, 18F);
+            this.xrAccount.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrModeCap
+            // 
+            this.xrModeCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrModeCap.LocationFloat = new DevExpress.Utils.PointFloat(330F, 216F);
+            this.xrModeCap.Name = "xrModeCap";
+            this.xrModeCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrModeCap.SizeF = new System.Drawing.SizeF(120F, 18F);
+            this.xrModeCap.Text = "Payment Method :";
+            this.xrModeCap.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrMode
+            // 
+            this.xrMode.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[rp_mode]")});
+            this.xrMode.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrMode.LocationFloat = new DevExpress.Utils.PointFloat(450F, 216F);
+            this.xrMode.Name = "xrMode";
+            this.xrMode.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrMode.SizeF = new System.Drawing.SizeF(277F, 18F);
+            this.xrMode.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrRefCap
+            // 
+            this.xrRefCap.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(IsNullOrEmpty(Iif(Contains(Upper(ToStr([rp_mode])), \'CHEQUE\'), ToStr([rp_cheque_no]), ToStr([rp_ref_no]))), \'\', Iif(Contains(Upper(ToStr([rp_mode])), \'CHEQUE\'), \'Cheque No :\', \'Reference No :\'))")});
+            this.xrRefCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrRefCap.LocationFloat = new DevExpress.Utils.PointFloat(330F, 234F);
+            this.xrRefCap.Name = "xrRefCap";
+            this.xrRefCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrRefCap.SizeF = new System.Drawing.SizeF(120F, 18F);
+            this.xrRefCap.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrRef
+            // 
+            this.xrRef.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(Contains(Upper(ToStr([rp_mode])), \'CHEQUE\'), ToStr([rp_cheque_no]), ToStr([rp_ref_no]))")});
+            this.xrRef.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrRef.LocationFloat = new DevExpress.Utils.PointFloat(450F, 234F);
+            this.xrRef.Name = "xrRef";
+            this.xrRef.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrRef.SizeF = new System.Drawing.SizeF(277F, 18F);
+            this.xrRef.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrAmtCap
+            // 
+            this.xrAmtCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrAmtCap.LocationFloat = new DevExpress.Utils.PointFloat(330F, 252F);
+            this.xrAmtCap.Name = "xrAmtCap";
+            this.xrAmtCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrAmtCap.SizeF = new System.Drawing.SizeF(120F, 18F);
+            this.xrAmtCap.Text = "Amount :";
+            this.xrAmtCap.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrAmt
+            // 
+            this.xrAmt.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", resources.GetString("xrAmt.ExpressionBindings"))});
+            this.xrAmt.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrAmt.LocationFloat = new DevExpress.Utils.PointFloat(450F, 252F);
+            this.xrAmt.Name = "xrAmt";
+            this.xrAmt.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrAmt.SizeF = new System.Drawing.SizeF(277F, 18F);
+            this.xrAmt.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrAllocSub
+            // 
+            this.xrAllocSub.LocationFloat = new DevExpress.Utils.PointFloat(0F, 280F);
+            this.xrAllocSub.Name = "xrAllocSub";
+            this.xrAllocSub.ReportSourceUrl = "~\\DOCREPORTS\\AllocSubReport.repx";
+            this.xrAllocSub.Scripts.OnBeforePrint = "xrAllocSub_BeforePrint";
+            this.xrAllocSub.SizeF = new System.Drawing.SizeF(727F, 24F);
+            // 
+            // Detail
+            // 
+            this.Detail.HeightF = 0F;
+            this.Detail.Name = "Detail";
+            this.Detail.Scripts.OnBeforePrint = "xrDetail_BeforePrint";
+            // 
+            // GroupFooter1
+            // 
+            this.GroupFooter1.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+                        this.xrNarrCap,
+                        this.xrNarr,
+                        this.xrSubCap,
+                        this.xrSubtotal,
+                        this.xrAdvCap,
+                        this.xrAdv,
+                        this.xrTotCap,
+                        this.xrTotal,
+                        this.xrWordsCap,
+                        this.xrWords,
+                        this.xrChequeSub,
+                        this.xrTerms,
+                        this.xrSign,
+                        this.xrNameCap,
+                        this.xrNameLine,
+                        this.xrMobCap,
+                        this.xrMobLine,
+                        this.xrSignLine});
+            this.GroupFooter1.HeightF = 345F;
+            this.GroupFooter1.Name = "GroupFooter1";
+            // 
+            // xrNarrCap
+            // 
+            this.xrNarrCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrNarrCap.LocationFloat = new DevExpress.Utils.PointFloat(0F, 10F);
+            this.xrNarrCap.Name = "xrNarrCap";
+            this.xrNarrCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrNarrCap.SizeF = new System.Drawing.SizeF(380F, 16F);
+            this.xrNarrCap.Text = "Narration";
+            this.xrNarrCap.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // xrNarr
+            // 
+            this.xrNarr.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[rp_narration]")});
+            this.xrNarr.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8F);
+            this.xrNarr.LocationFloat = new DevExpress.Utils.PointFloat(0F, 26F);
+            this.xrNarr.Multiline = true;
+            this.xrNarr.Name = "xrNarr";
+            this.xrNarr.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrNarr.SizeF = new System.Drawing.SizeF(380F, 32F);
+            this.xrNarr.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
+            // 
+            // xrSubCap
+            // 
+            this.xrSubCap.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", resources.GetString("xrSubCap.ExpressionBindings"))});
+            this.xrSubCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F);
+            this.xrSubCap.LocationFloat = new DevExpress.Utils.PointFloat(500F, 10F);
+            this.xrSubCap.Name = "xrSubCap";
+            this.xrSubCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrSubCap.SizeF = new System.Drawing.SizeF(130F, 20F);
+            this.xrSubCap.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrSubtotal
+            // 
+            this.xrSubtotal.BorderColor = System.Drawing.Color.Black;
+            this.xrSubtotal.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
+            this.xrSubtotal.BorderWidth = 1F;
+            this.xrSubtotal.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", resources.GetString("xrSubtotal.ExpressionBindings"))});
+            this.xrSubtotal.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F);
+            this.xrSubtotal.LocationFloat = new DevExpress.Utils.PointFloat(630F, 10F);
+            this.xrSubtotal.Name = "xrSubtotal";
+            this.xrSubtotal.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrSubtotal.SizeF = new System.Drawing.SizeF(97F, 20F);
+            summary1.Running = DevExpress.XtraReports.UI.SummaryRunning.Group;
+            this.xrSubtotal.Summary = summary1;
+            this.xrSubtotal.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrAdvCap
+            // 
+            this.xrAdvCap.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", resources.GetString("xrAdvCap.ExpressionBindings"))});
+            this.xrAdvCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F);
+            this.xrAdvCap.LocationFloat = new DevExpress.Utils.PointFloat(500F, 30F);
+            this.xrAdvCap.Name = "xrAdvCap";
+            this.xrAdvCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrAdvCap.SizeF = new System.Drawing.SizeF(130F, 20F);
+            this.xrAdvCap.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrAdv
+            // 
+            this.xrAdv.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", resources.GetString("xrAdv.ExpressionBindings"))});
+            this.xrAdv.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F);
+            this.xrAdv.LocationFloat = new DevExpress.Utils.PointFloat(630F, 30F);
+            this.xrAdv.Name = "xrAdv";
+            this.xrAdv.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrAdv.SizeF = new System.Drawing.SizeF(97F, 20F);
+            this.xrAdv.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrTotCap
+            // 
+            this.xrTotCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrTotCap.LocationFloat = new DevExpress.Utils.PointFloat(500F, 50F);
+            this.xrTotCap.Name = "xrTotCap";
+            this.xrTotCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrTotCap.SizeF = new System.Drawing.SizeF(130F, 20F);
+            this.xrTotCap.Text = "Total";
+            this.xrTotCap.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrTotal
+            // 
+            this.xrTotal.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+                        new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[rp_curr_docno] + \' \' + FormatString(\'{0:#,##0.00}\', Abs(sumSum([rpdet_amount])))" +
+                                "")});
+            this.xrTotal.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrTotal.LocationFloat = new DevExpress.Utils.PointFloat(630F, 50F);
+            this.xrTotal.Name = "xrTotal";
+            this.xrTotal.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrTotal.SizeF = new System.Drawing.SizeF(97F, 20F);
+            summary2.Running = DevExpress.XtraReports.UI.SummaryRunning.Group;
+            this.xrTotal.Summary = summary2;
+            this.xrTotal.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrWordsCap
+            // 
+            this.xrWordsCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrWordsCap.LocationFloat = new DevExpress.Utils.PointFloat(0F, 74F);
+            this.xrWordsCap.Name = "xrWordsCap";
+            this.xrWordsCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrWordsCap.SizeF = new System.Drawing.SizeF(380F, 16F);
+            this.xrWordsCap.Text = "Amount in words:";
+            this.xrWordsCap.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // xrWords
+            // 
+            this.xrWords.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8F);
+            this.xrWords.LocationFloat = new DevExpress.Utils.PointFloat(0F, 90F);
+            this.xrWords.Multiline = true;
+            this.xrWords.Name = "xrWords";
+            this.xrWords.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrWords.Scripts.OnBeforePrint = "xrWords_BeforePrint";
+            this.xrWords.SizeF = new System.Drawing.SizeF(380F, 34F);
+            this.xrWords.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
+            // 
+            // xrChequeSub
+            // 
+            this.xrChequeSub.LocationFloat = new DevExpress.Utils.PointFloat(0F, 125F);
+            this.xrChequeSub.Name = "xrChequeSub";
+            this.xrChequeSub.ReportSourceUrl = "~\\DOCREPORTS\\ChequeSubReport.repx";
+            this.xrChequeSub.Scripts.OnBeforePrint = "xrChequeSub_BeforePrint";
+            this.xrChequeSub.SizeF = new System.Drawing.SizeF(727F, 80F);
+            // 
+            // xrTerms
+            // 
+            this.xrTerms.BorderColor = System.Drawing.Color.Black;
+            this.xrTerms.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
+            this.xrTerms.BorderWidth = 1F;
+            this.xrTerms.Font = new DevExpress.Drawing.DXFont("Segoe UI", 7.5F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrTerms.LocationFloat = new DevExpress.Utils.PointFloat(0F, 220F);
+            this.xrTerms.Name = "xrTerms";
+            this.xrTerms.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrTerms.SizeF = new System.Drawing.SizeF(727F, 18F);
+            this.xrTerms.Text = "T  E  R  M  S";
+            this.xrTerms.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // xrSign
+            // 
+            this.xrSign.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrSign.LocationFloat = new DevExpress.Utils.PointFloat(0F, 312F);
+            this.xrSign.Name = "xrSign";
+            this.xrSign.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrSign.SizeF = new System.Drawing.SizeF(80F, 18F);
+            this.xrSign.Text = "SIGNATURE :";
+            this.xrSign.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // xrNameCap
+            // 
+            this.xrNameCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrNameCap.LocationFloat = new DevExpress.Utils.PointFloat(0F, 252F);
+            this.xrNameCap.Name = "xrNameCap";
+            this.xrNameCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrNameCap.SizeF = new System.Drawing.SizeF(80F, 18F);
+            this.xrNameCap.Text = "NAME :";
+            this.xrNameCap.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // xrNameLine
+            // 
+            this.xrNameLine.BorderColor = System.Drawing.Color.Black;
+            this.xrNameLine.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
+            this.xrNameLine.BorderDashStyle = DevExpress.XtraPrinting.BorderDashStyle.Dot;
+            this.xrNameLine.BorderWidth = 1F;
+            this.xrNameLine.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F);
+            this.xrNameLine.LocationFloat = new DevExpress.Utils.PointFloat(80F, 252F);
+            this.xrNameLine.Name = "xrNameLine";
+            this.xrNameLine.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrNameLine.SizeF = new System.Drawing.SizeF(240F, 18F);
+            this.xrNameLine.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // xrMobCap
+            // 
+            this.xrMobCap.Font = new DevExpress.Drawing.DXFont("Segoe UI", 8F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrMobCap.LocationFloat = new DevExpress.Utils.PointFloat(0F, 282F);
+            this.xrMobCap.Name = "xrMobCap";
+            this.xrMobCap.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrMobCap.SizeF = new System.Drawing.SizeF(80F, 18F);
+            this.xrMobCap.Text = "MOBILE :";
+            this.xrMobCap.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // xrMobLine
+            // 
+            this.xrMobLine.BorderColor = System.Drawing.Color.Black;
+            this.xrMobLine.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
+            this.xrMobLine.BorderDashStyle = DevExpress.XtraPrinting.BorderDashStyle.Dot;
+            this.xrMobLine.BorderWidth = 1F;
+            this.xrMobLine.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F);
+            this.xrMobLine.LocationFloat = new DevExpress.Utils.PointFloat(80F, 282F);
+            this.xrMobLine.Name = "xrMobLine";
+            this.xrMobLine.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrMobLine.SizeF = new System.Drawing.SizeF(240F, 18F);
+            this.xrMobLine.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // xrSignLine
+            // 
+            this.xrSignLine.BorderColor = System.Drawing.Color.Black;
+            this.xrSignLine.BorderDashStyle = DevExpress.XtraPrinting.BorderDashStyle.Dot;
+            this.xrSignLine.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
+            this.xrSignLine.BorderWidth = 1F;
+            this.xrSignLine.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9F);
+            this.xrSignLine.LocationFloat = new DevExpress.Utils.PointFloat(80F, 312F);
+            this.xrSignLine.Name = "xrSignLine";
+            this.xrSignLine.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrSignLine.SizeF = new System.Drawing.SizeF(240F, 18F);
+            this.xrSignLine.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // BottomMargin
+            // 
+            this.BottomMargin.HeightF = 50F;
+            this.BottomMargin.Name = "BottomMargin";
+            // 
+            // sqlDataSource1
+            // 
+            this.sqlDataSource1.ConnectionName = "localhost_FACTSERPMODERNVENDING_Connection";
+            msSqlConnectionParameters1.AuthorizationType = DevExpress.DataAccess.ConnectionParameters.MsSqlAuthorizationType.SqlServer;
+            msSqlConnectionParameters1.DatabaseName = "FACTSERPMODERNVENDING";
+            msSqlConnectionParameters1.ServerName = "YOUR_SERVER_NAME";
+            this.sqlDataSource1.ConnectionParameters = msSqlConnectionParameters1;
+            this.sqlDataSource1.Name = "sqlDataSource1";
+            storedProcQuery1.Name = "usp_PWARWA_DocPrint";
+            queryParameter1.Name = "@strFyCode";
+            queryParameter1.Type = typeof(string);
+            queryParameter1.ValueInfo = "CFY";
+            queryParameter2.Name = "@strDocType";
+            queryParameter2.Type = typeof(string);
+            queryParameter2.ValueInfo = "PV21";
+            queryParameter3.Name = "@strXmlDocDetails";
+            queryParameter3.Type = typeof(string);
+            queryParameter3.ValueInfo = "<FACTS><PARAMETERS><COLUMN1>PV21</COLUMN1><COLUMN2>5613</COLUMN2><COLUMN3>Default" +
+                "</COLUMN3></PARAMETERS></FACTS>";
+            queryParameter4.Name = "@strLoginID";
+            queryParameter4.Type = typeof(string);
+            queryParameter4.ValueInfo = "FACTS";
+            storedProcQuery1.Parameters.AddRange(new DevExpress.DataAccess.Sql.QueryParameter[] {
+                        queryParameter1,
+                        queryParameter2,
+                        queryParameter3,
+                        queryParameter4});
+            storedProcQuery1.StoredProcName = "usp_PWARWA_DocPrint";
+            this.sqlDataSource1.Queries.AddRange(new DevExpress.DataAccess.Sql.SqlQuery[] {
+                        storedProcQuery1});
+            // 
+            // strFyCode
+            // 
+            this.strFyCode.Description = "strFyCode";
+            this.strFyCode.Name = "strFyCode";
+            this.strFyCode.ValueInfo = "CFY";
+            this.strFyCode.Visible = false;
+            // 
+            // strDocType
+            // 
+            this.strDocType.Description = "strDocType";
+            this.strDocType.Name = "strDocType";
+            this.strDocType.ValueInfo = "PV21";
+            this.strDocType.Visible = false;
+            // 
+            // strXmlDocDetails
+            // 
+            this.strXmlDocDetails.Description = "strXmlDocDetails";
+            this.strXmlDocDetails.Name = "strXmlDocDetails";
+            this.strXmlDocDetails.Visible = false;
+            // 
+            // strLoginID
+            // 
+            this.strLoginID.Description = "strLoginID";
+            this.strLoginID.Name = "strLoginID";
+            this.strLoginID.ValueInfo = "FACTS";
+            this.strLoginID.Visible = false;
+            // 
+            // PWARWADocPrint
+            // 
+            this.Bands.AddRange(new DevExpress.XtraReports.UI.Band[] {
+                        this.TopMargin,
+                        this.GroupHeader1,
+                        this.Detail,
+                        this.GroupFooter1,
+                        this.BottomMargin});
+            this.ComponentStorage.AddRange(new System.ComponentModel.IComponent[] {
+                        this.sqlDataSource1});
+            this.DataMember = "usp_PWARWA_DocPrint";
+            this.DataSource = this.sqlDataSource1;
+            this.Font = new DevExpress.Drawing.DXFont("Segoe UI", 9.75F);
+            this.Margins = new DevExpress.Drawing.DXMargins(50F, 50F, 50F, 50F);
+            this.Name = "PWARWADocPrint";
+            this.PageHeight = 1169;
+            this.PageWidth = 827;
+            this.PaperKind = DevExpress.Drawing.Printing.DXPaperKind.A4;
+            this.Parameters.AddRange(new DevExpress.XtraReports.Parameters.Parameter[] {
+                        this.strFyCode,
+                        this.strDocType,
+                        this.strXmlDocDetails,
+                        this.strLoginID});
+            this.ScriptsSource = resources.GetString("$this.ScriptsSource");
+            this.Version = "23.1";
+            ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
+        }
+    }
+}
